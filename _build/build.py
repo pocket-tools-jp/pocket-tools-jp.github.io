@@ -190,7 +190,7 @@ def write_page(path, title, desc, h1, tag, body, crumbs=None, color="brand", ext
 %(body)s
   <footer>
     <a href="/neko/">猫</a>·<a href="/inu/">犬</a>·<a href="/kodomo/">子ども</a>·<a href="/">%(site)s</a><br>
-    <a href="%(base)s/pocket-tools-jp/">プライバシーポリシー・お問い合わせ</a><br><br>
+    <a href="%(base)s/pocket-tools-jp/privacy.html">プライバシーポリシー・お問い合わせ</a><br><br>
     運営: %(op)s｜最終更新 %(today)s
   </footer>
 </div>
