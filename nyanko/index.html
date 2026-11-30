@@ -1,24 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>にゃん甲ノート</title>
-<meta name="description" content="猫の甲状腺機能亢進症ケア記録アプリ。お薬・体重・検査値をワンタップで記録。">
-<meta property="og:title" content="にゃん甲ノート">
-<meta property="og:description" content="猫の甲状腺機能亢進症ケア記録アプリ。お薬・体重・検査値をワンタップで記録。">
-<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// iOS版公開後は APP_STORE_URL を設定すると自動で振り分け
-var PLAY_URL = "https://play.google.com/store/apps/details?id=co.steelstyle.nyanko";
-var APP_STORE_URL = "https://apps.apple.com/jp/app/id6808562981";
-var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-location.replace(isIOS && APP_STORE_URL ? APP_STORE_URL : PLAY_URL);
-</script>
-<meta http-equiv="refresh" content="1;url=https://play.google.com/store/apps/details?id=co.steelstyle.nyanko">
+<title>にゃん甲ノート｜猫の甲状腺機能亢進症の記録アプリ（お薬・体重・T4）</title>
+<meta name="description" content="猫の甲状腺機能亢進症のケアを記録するアプリ。甲状腺のお薬と体重を毎日記録し、T4と腎臓の検査値を並べて経過を見られます。獣医さんに見せるPDFも作れます。記録は無料・広告なし。">
+<link rel="canonical" href="https://omamorikarte.com/nyanko/">
+<link rel="alternate" hreflang="ja" href="https://omamorikarte.com/nyanko/">
+<link rel="alternate" hreflang="x-default" href="https://omamorikarte.com/nyanko/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="にゃん甲ノート｜猫の甲状腺機能亢進症の記録アプリ（お薬・体重・T4）">
+<meta property="og:description" content="猫の甲状腺機能亢進症のケアを記録するアプリ。甲状腺のお薬と体重を毎日記録し、T4と腎臓の検査値を並べて経過を見られます。獣医さんに見せるPDFも作れます。記録は無料・広告なし。">
+<meta property="og:url" content="https://omamorikarte.com/nyanko/">
+<meta property="og:site_name" content="おまもりカルテ">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "にゃん甲ノート", "operatingSystem": "iOS, Android", "applicationCategory": "HealthApplication", "description": "猫の甲状腺機能亢進症のケアを記録するアプリ。甲状腺のお薬と体重を毎日記録し、T4と腎臓の検査値を並べて経過を見られます。獣医さんに見せるPDFも作れます。記録は無料・広告なし。", "url": "https://omamorikarte.com/nyanko/", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "installUrl": ["https://apps.apple.com/jp/app/id6808562981", "https://play.google.com/store/apps/details?id=co.steelstyle.nyanko"], "publisher": {"@type": "Organization", "name": "おまもりカルテ（Steelstyle株式会社）", "alternateName": "Omamori Karte (Steelstyle K.K.)", "url": "https://omamorikarte.com/"}, "dateModified": "2026-11-18"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料でどこまで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "毎日の記録、リマインダー、直近14日のグラフは無料です。プレミアムは、2匹目以降の登録、長い期間のグラフ、PDFの書き出しのための任意の定期購入です。"}}, {"@type": "Question", "name": "お薬の量の判断はしてくれますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。にゃん甲ノートは記録のための道具で、診断やお薬の量の判断はしません。かかりつけの獣医さんにご相談ください。"}}, {"@type": "Question", "name": "腎臓の数値もいっしょに記録できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。T4 と並べて、クレアチニン・BUN・SDMA・リン・ALT を記録できます。"}}, {"@type": "Question", "name": "データはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "お使いのスマートフォンの中に保存されます。アカウント登録は不要です。"}}, {"@type": "Question", "name": "iPhoneとAndroidのどちらで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "App Store（iPhone）とGoogle Play（Android）の両方で配信しています。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "おまもりカルテ（Steelstyle株式会社）", "alternateName": "Omamori Karte (Steelstyle K.K.)", "url": "https://omamorikarte.com/"}</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  :root{--text:#4B4639;--muted:#8f857a;--line:#E9E4F4;--soft:#F5F2FB;--accent:#9B8CC4;--accent-dark:#3E3560}
+  body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Segoe UI",Roboto,"Noto Sans JP",sans-serif;color:var(--text);background:#fff;line-height:1.8}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+  header{padding:48px 0 8px;text-align:center}
+  .icon{width:84px;height:84px;border-radius:20px;background:linear-gradient(160deg,#B4A8DA,#9B8CC4);margin:0 auto 16px}
+  h1{font-size:28px;font-weight:800;color:var(--accent-dark);line-height:1.4}
+  .tag{color:var(--muted);font-size:15px;margin-top:6px}
+  .ctas{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .cta{display:inline-block;background:var(--accent);color:var(--accent-dark);font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:15px}
+  .cta.sub{background:#fff;border:2px solid var(--accent)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  h2.sec{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin:44px 0 14px;text-align:center}
+  .who{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14.5px}
+  .feat{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  .feat h3{font-size:16px;font-weight:800;color:var(--accent-dark)}
+  .feat p{font-size:14px;color:#6b6355;margin-top:4px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14px;color:#6b6355}
+  .plan ul{margin:6px 0 0 1.2em}
+  .tool{display:block;margin-top:14px;text-align:center;font-weight:700;color:var(--accent-dark)}
+  details{border-bottom:1px solid var(--line);padding:12px 2px}
+  summary{font-weight:700;cursor:pointer;font-size:15px}
+  details p{font-size:14px;color:#6b6355;margin-top:6px}
+  .disclaimer{font-size:12.5px;color:var(--muted);margin-top:28px}
+  footer{margin:40px 0 56px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:#2383e2;text-decoration:none;margin:0 8px}
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:3em 1em;">
-<p>にゃん甲ノート のストアページへ移動しています…</p>
-<p><a href="https://play.google.com/store/apps/details?id=co.steelstyle.nyanko">移動しない場合はこちら</a></p>
+<body>
+<div class="wrap">
+  <header>
+    <div class="icon" aria-hidden="true"></div>
+    <h1>にゃん甲ノート</h1>
+    <p class="tag">猫の甲状腺機能亢進症の記録アプリ</p>
+    <div class="ctas">
+      <a class="cta" href="https://apps.apple.com/jp/app/id6808562981?ct=site-nyanko">App Storeで見る</a>
+      <a class="cta sub" href="https://play.google.com/store/apps/details?id=co.steelstyle.nyanko&referrer=utm_source%3Dsite%26utm_medium%3Dnyanko">Google Playで見る</a>
+    </div>
+    <p class="note">記録は無料・広告なし・アカウント登録なし</p>
+  </header>
+
+  <h2 class="sec">どんな方に</h2>
+  <div class="who">甲状腺の病気の猫さんと暮らす方の、毎日の記録帳です。<br>甲状腺機能亢進症と診断された猫さんと暮らしていて、お薬や体重、検査の数値を記録している方に向けたアプリです。</div>
+
+  <h2 class="sec">できること</h2>
+  <div class="feat"><h3>甲状腺のお薬と体重を毎日</h3><p>甲状腺のお薬を、時刻と錠数（1/4錠きざみ）で記録できます。体重、食欲、飲水、おしっこ、嘔吐、ほかのお薬のチェックもいっしょに。</p></div>
+  <div class="feat"><h3>甲状腺と腎臓を並べて見る</h3><p>T4 と、クレアチニン・BUN・SDMA・リン・ALT を記録して、同じ期間で並べて経過を見られます。検査票の写真も残せます。</p></div>
+  <div class="feat"><h3>体重の変化をグラフで</h3><p>毎日の体重をグラフで見守れます。</p></div>
+  <div class="feat"><h3>獣医さんに見せるレポート</h3><p>毎日の記録と検査値をPDFにまとめて、受診のときに見せたり共有したりできます。</p></div>
+
+  <h2 class="sec">無料とプレミアム</h2>
+  <div class="plan"><strong>無料:</strong> 毎日の記録機能・リマインダー・直近14日のグラフは無料で使えます。<br><strong>プレミアム（任意の定期購入）:</strong><ul><li>2匹目以降の猫の登録</li><li>15日以上前のグラフ表示</li><li>獣医師向けPDFの書き出し（初回は無料）</li></ul>データはお使いのスマートフォンの中に保存されます。</div>
+
+  <h2 class="sec">よくある質問</h2>
+  <details><summary>無料でどこまで使えますか？</summary><p>毎日の記録、リマインダー、直近14日のグラフは無料です。プレミアムは、2匹目以降の登録、長い期間のグラフ、PDFの書き出しのための任意の定期購入です。</p></details>
+  <details><summary>お薬の量の判断はしてくれますか？</summary><p>いいえ。にゃん甲ノートは記録のための道具で、診断やお薬の量の判断はしません。かかりつけの獣医さんにご相談ください。</p></details>
+  <details><summary>腎臓の数値もいっしょに記録できますか？</summary><p>はい。T4 と並べて、クレアチニン・BUN・SDMA・リン・ALT を記録できます。</p></details>
+  <details><summary>データはどこに保存されますか？</summary><p>お使いのスマートフォンの中に保存されます。アカウント登録は不要です。</p></details>
+  <details><summary>iPhoneとAndroidのどちらで使えますか？</summary><p>App Store（iPhone）とGoogle Play（Android）の両方で配信しています。</p></details>
+
+  <p class="disclaimer">にゃん甲ノートは記録のための道具です。診断・治療・お薬の量の判断はしません。体調やお薬のことは、かかりつけの獣医さんにご相談ください。</p>
+
+  <footer>
+    <a href="https://omamorikarte.com/pocket-tools-jp/nyanko/privacy.html">プライバシーポリシー・お問い合わせ</a>·
+    <a href="/neko/kojosen/">猫の甲状腺の記録</a>·<a href="/">おまもりカルテ</a><br><br>
+    運営: おまもりカルテ（Steelstyle株式会社）｜最終更新 2026-11-18
+  </footer>
+</div>
 </body>
 </html>

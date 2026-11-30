@@ -1,24 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>アレルギーっ子ノート</title>
-<meta name="description" content="子どもの食物アレルギー記録アプリ。食事・症状・負荷試験の記録を1冊に。">
-<meta property="og:title" content="アレルギーっ子ノート">
-<meta property="og:description" content="子どもの食物アレルギー記録アプリ。食事・症状・負荷試験の記録を1冊に。">
-<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// iOS版公開後は APP_STORE_URL を設定すると自動で振り分け
-var PLAY_URL = "https://play.google.com/store/apps/details?id=co.steelstyle.arekko";
-var APP_STORE_URL = "";
-var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-location.replace(isIOS && APP_STORE_URL ? APP_STORE_URL : PLAY_URL);
-</script>
-<meta http-equiv="refresh" content="1;url=https://play.google.com/store/apps/details?id=co.steelstyle.arekko">
+<title>アレルギーっ子ノート｜子どもの食物アレルギーの記録アプリ（食物日誌・負荷試験・症状）</title>
+<meta name="description" content="子どもの食物アレルギーの記録アプリ。食べたもの・症状・負荷試験や医師の指示による自宅での摂取を1冊にまとめ、受診用の食物日誌PDFや預け先向けの共有カードを作れます。記録は無料・広告なし。">
+<link rel="canonical" href="https://omamorikarte.com/arekko/">
+<link rel="alternate" hreflang="ja" href="https://omamorikarte.com/arekko/">
+<link rel="alternate" hreflang="x-default" href="https://omamorikarte.com/arekko/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="アレルギーっ子ノート｜子どもの食物アレルギーの記録アプリ（食物日誌・負荷試験・症状）">
+<meta property="og:description" content="子どもの食物アレルギーの記録アプリ。食べたもの・症状・負荷試験や医師の指示による自宅での摂取を1冊にまとめ、受診用の食物日誌PDFや預け先向けの共有カードを作れます。記録は無料・広告なし。">
+<meta property="og:url" content="https://omamorikarte.com/arekko/">
+<meta property="og:site_name" content="おまもりカルテ">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "アレルギーっ子ノート", "operatingSystem": "iOS, Android", "applicationCategory": "HealthApplication", "description": "子どもの食物アレルギーの記録アプリ。食べたもの・症状・負荷試験や医師の指示による自宅での摂取を1冊にまとめ、受診用の食物日誌PDFや預け先向けの共有カードを作れます。記録は無料・広告なし。", "url": "https://omamorikarte.com/arekko/", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "installUrl": ["https://apps.apple.com/jp/app/id6815609612", "https://play.google.com/store/apps/details?id=co.steelstyle.arekko"], "publisher": {"@type": "Organization", "name": "おまもりカルテ（Steelstyle株式会社）", "alternateName": "Omamori Karte (Steelstyle K.K.)", "url": "https://omamorikarte.com/"}, "dateModified": "2026-11-18"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "食べてよいものを教えてくれますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。アレルギーっ子ノートは記録のための道具で、判定や助言はしません。食べてよいもの・量・試し方は、必ず主治医の指示に従ってください。"}}, {"@type": "Question", "name": "無料でどこまで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "毎日の記録は無料です。履歴とカレンダーは直近90日、食物日誌PDFは直近14日分まで無料です。プレミアムは、全期間の履歴や負荷試験サマリーPDF、共有カードのための任意の定期購入です。"}}, {"@type": "Question", "name": "保育園や祖父母に情報を渡せますか？", "acceptedAnswer": {"@type": "Answer", "text": "預け先向けの共有カードをPDFで作れます（プレミアム）。"}}, {"@type": "Question", "name": "データはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "お使いのスマートフォンの中に保存されます。アカウント登録は不要です。"}}, {"@type": "Question", "name": "iPhoneとAndroidのどちらで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "App Store（iPhone）とGoogle Play（Android）の両方で配信しています。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "おまもりカルテ（Steelstyle株式会社）", "alternateName": "Omamori Karte (Steelstyle K.K.)", "url": "https://omamorikarte.com/"}</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  :root{--text:#4B4639;--muted:#8f857a;--line:#E2EFE5;--soft:#F2F8F3;--accent:#7CB08A;--accent-dark:#2F5A3A}
+  body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Segoe UI",Roboto,"Noto Sans JP",sans-serif;color:var(--text);background:#fff;line-height:1.8}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+  header{padding:48px 0 8px;text-align:center}
+  .icon{width:84px;height:84px;border-radius:20px;background:linear-gradient(160deg,#9FCDAA,#7CB08A);margin:0 auto 16px}
+  h1{font-size:28px;font-weight:800;color:var(--accent-dark);line-height:1.4}
+  .tag{color:var(--muted);font-size:15px;margin-top:6px}
+  .ctas{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .cta{display:inline-block;background:var(--accent);color:var(--accent-dark);font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:15px}
+  .cta.sub{background:#fff;border:2px solid var(--accent)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  h2.sec{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin:44px 0 14px;text-align:center}
+  .who{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14.5px}
+  .feat{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  .feat h3{font-size:16px;font-weight:800;color:var(--accent-dark)}
+  .feat p{font-size:14px;color:#6b6355;margin-top:4px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14px;color:#6b6355}
+  .plan ul{margin:6px 0 0 1.2em}
+  .tool{display:block;margin-top:14px;text-align:center;font-weight:700;color:var(--accent-dark)}
+  details{border-bottom:1px solid var(--line);padding:12px 2px}
+  summary{font-weight:700;cursor:pointer;font-size:15px}
+  details p{font-size:14px;color:#6b6355;margin-top:6px}
+  .disclaimer{font-size:12.5px;color:var(--muted);margin-top:28px}
+  footer{margin:40px 0 56px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:#2383e2;text-decoration:none;margin:0 8px}
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:3em 1em;">
-<p>アレルギーっ子ノート のストアページへ移動しています…</p>
-<p><a href="https://play.google.com/store/apps/details?id=co.steelstyle.arekko">移動しない場合はこちら</a></p>
+<body>
+<div class="wrap">
+  <header>
+    <div class="icon" aria-hidden="true"></div>
+    <h1>アレルギーっ子ノート</h1>
+    <p class="tag">子どもの食物アレルギーの記録アプリ</p>
+    <div class="ctas">
+      <a class="cta" href="https://apps.apple.com/jp/app/id6815609612?ct=site-arekko">App Storeで見る</a>
+      <a class="cta sub" href="https://play.google.com/store/apps/details?id=co.steelstyle.arekko&referrer=utm_source%3Dsite%26utm_medium%3Darekko">Google Playで見る</a>
+    </div>
+    <p class="note">記録は無料・広告なし・アカウント登録なし</p>
+  </header>
+
+  <h2 class="sec">どんな方に</h2>
+  <div class="who">食物アレルギーのお子さんと暮らす方の、記録帳です。<br>食物アレルギーのあるお子さんの、毎日の食事や症状、負荷試験の経過を記録しておきたい保護者の方に向けたアプリです。</div>
+
+  <h2 class="sec">できること</h2>
+  <div class="feat"><h3>食べたものと症状を記録</h3><p>食事の記録に、写真（最大3枚）とメモを残せます。症状は部位ごとのチェックで、あったこと・なかったことを観察したまま記録できます。</p></div>
+  <div class="feat"><h3>負荷試験と自宅での摂取</h3><p>病院での負荷試験や、医師の指示による自宅での摂取を、量と症状の有無とあわせて記録できます。「症状なし」もきちんと残せます。</p></div>
+  <div class="feat"><h3>アレルゲンごとの状態</h3><p>医師から伝えられた状態（除去・一部解除・解除など）を、アレルゲンごとに転記しておけます。アプリが状態の変更をすすめることはありません。</p></div>
+  <div class="feat"><h3>受診用のPDFと共有カード</h3><p>受診のときに見せる食物日誌PDFや、保育園・祖父母の家など預け先に渡す共有カードを作れます。</p></div>
+
+  <h2 class="sec">無料とプレミアム</h2>
+  <div class="plan"><strong>無料:</strong> 毎日の記録機能は無料で使えます。履歴とカレンダーは直近90日、食物日誌PDFは直近14日分まで無料です。<br><strong>プレミアム（任意の定期購入）:</strong><ul><li>全期間の履歴・カレンダー（無料は直近90日）</li><li>食物日誌PDFの期間無制限</li><li>負荷試験サマリーPDF</li><li>預け先向け「共有カード」PDF</li></ul>データはお使いのスマートフォンの中に保存されます。</div>
+
+  <h2 class="sec">よくある質問</h2>
+  <details><summary>食べてよいものを教えてくれますか？</summary><p>いいえ。アレルギーっ子ノートは記録のための道具で、判定や助言はしません。食べてよいもの・量・試し方は、必ず主治医の指示に従ってください。</p></details>
+  <details><summary>無料でどこまで使えますか？</summary><p>毎日の記録は無料です。履歴とカレンダーは直近90日、食物日誌PDFは直近14日分まで無料です。プレミアムは、全期間の履歴や負荷試験サマリーPDF、共有カードのための任意の定期購入です。</p></details>
+  <details><summary>保育園や祖父母に情報を渡せますか？</summary><p>預け先向けの共有カードをPDFで作れます（プレミアム）。</p></details>
+  <details><summary>データはどこに保存されますか？</summary><p>お使いのスマートフォンの中に保存されます。アカウント登録は不要です。</p></details>
+  <details><summary>iPhoneとAndroidのどちらで使えますか？</summary><p>App Store（iPhone）とGoogle Play（Android）の両方で配信しています。</p></details>
+
+  <p class="disclaimer">アレルギーっ子ノートは記録のための道具です。診断・治療・お薬の量の判断はしません。体調やお薬のことは、主治医にご相談ください。</p>
+
+  <footer>
+    <a href="https://omamorikarte.com/pocket-tools-jp/arekko/privacy.html">プライバシーポリシー・お問い合わせ</a>·
+    <a href="/kodomo/allergy/">子どもの食物アレルギーの記録</a>·<a href="/">おまもりカルテ</a><br><br>
+    運営: おまもりカルテ（Steelstyle株式会社）｜最終更新 2026-11-18
+  </footer>
+</div>
 </body>
 </html>

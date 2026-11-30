@@ -1,24 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>わん心ノート</title>
-<meta name="description" content="犬の心臓病ケア記録アプリ。安静時呼吸数をタップで計測、お薬・体重も記録。">
-<meta property="og:title" content="わん心ノート">
-<meta property="og:description" content="犬の心臓病ケア記録アプリ。安静時呼吸数をタップで計測、お薬・体重も記録。">
-<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// iOS版公開後は APP_STORE_URL を設定すると自動で振り分け
-var PLAY_URL = "https://play.google.com/store/apps/details?id=co.steelstyle.wanshin";
-var APP_STORE_URL = "https://apps.apple.com/jp/app/id6804596489";
-var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-location.replace(isIOS && APP_STORE_URL ? APP_STORE_URL : PLAY_URL);
-</script>
-<meta http-equiv="refresh" content="1;url=https://play.google.com/store/apps/details?id=co.steelstyle.wanshin">
+<title>わん心ノート｜犬の心臓病の記録アプリ（寝ているときの呼吸数・お薬・咳）</title>
+<meta name="description" content="犬の心臓病（僧帽弁閉鎖不全症など）のケアを記録するアプリ。寝ているときの呼吸数をタップで数えて記録し、お薬・咳・体重とあわせて獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。">
+<link rel="canonical" href="https://omamorikarte.com/wanshin/">
+<link rel="alternate" hreflang="ja" href="https://omamorikarte.com/wanshin/">
+<link rel="alternate" hreflang="en" href="https://omamorikarte.com/heart-notes/">
+<link rel="alternate" hreflang="x-default" href="https://omamorikarte.com/wanshin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="わん心ノート｜犬の心臓病の記録アプリ（寝ているときの呼吸数・お薬・咳）">
+<meta property="og:description" content="犬の心臓病（僧帽弁閉鎖不全症など）のケアを記録するアプリ。寝ているときの呼吸数をタップで数えて記録し、お薬・咳・体重とあわせて獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。">
+<meta property="og:url" content="https://omamorikarte.com/wanshin/">
+<meta property="og:site_name" content="おまもりカルテ">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "わん心ノート", "operatingSystem": "iOS, Android", "applicationCategory": "HealthApplication", "description": "犬の心臓病（僧帽弁閉鎖不全症など）のケアを記録するアプリ。寝ているときの呼吸数をタップで数えて記録し、お薬・咳・体重とあわせて獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。", "url": "https://omamorikarte.com/wanshin/", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "installUrl": ["https://apps.apple.com/jp/app/id6804596489", "https://play.google.com/store/apps/details?id=co.steelstyle.wanshin"], "publisher": {"@type": "Organization", "name": "おまもりカルテ（Steelstyle株式会社）", "alternateName": "Omamori Karte (Steelstyle K.K.)", "url": "https://omamorikarte.com/"}, "dateModified": "2026-11-18"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "寝ているときの呼吸数はどう数えますか？", "acceptedAnswer": {"@type": "Answer", "text": "ぐっすり寝ているときに、胸やお腹が上がって下がるのを1回として、呼吸ごとに画面をタップします。30秒たつと、アプリが1分あたりの回数を出して記録します。どのくらいが目安かは、かかりつけの獣医さんにご確認ください。"}}, {"@type": "Question", "name": "無料でどこまで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "毎日の記録、呼吸数カウンター、リマインダー、直近14日のグラフは無料です。プレミアムは、2頭目以降の登録、長い期間のグラフ、PDFの書き出しのための任意の定期購入です。"}}, {"@type": "Question", "name": "データはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "お使いのスマートフォンの中に保存されます。アカウント登録は不要です。"}}, {"@type": "Question", "name": "診断や治療のアドバイスはしてくれますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。わん心ノートは記録のための道具で、診断や治療の判断はしません。体調やお薬のことは、かかりつけの獣医さんにご相談ください。"}}, {"@type": "Question", "name": "ブラウザで呼吸数を数えることはできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。アプリを入れる前に試せる呼吸数カウンターを用意しています（下のリンクから使えます）。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "おまもりカルテ（Steelstyle株式会社）", "alternateName": "Omamori Karte (Steelstyle K.K.)", "url": "https://omamorikarte.com/"}</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  :root{--text:#4B4639;--muted:#8f857a;--line:#F2E2DF;--soft:#FDF3F1;--accent:#E37465;--accent-dark:#5C1F18}
+  body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Segoe UI",Roboto,"Noto Sans JP",sans-serif;color:var(--text);background:#fff;line-height:1.8}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+  header{padding:48px 0 8px;text-align:center}
+  .icon{width:84px;height:84px;border-radius:20px;background:linear-gradient(160deg,#F09A8C,#E37465);margin:0 auto 16px}
+  h1{font-size:28px;font-weight:800;color:var(--accent-dark);line-height:1.4}
+  .tag{color:var(--muted);font-size:15px;margin-top:6px}
+  .ctas{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .cta{display:inline-block;background:var(--accent);color:var(--accent-dark);font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:15px}
+  .cta.sub{background:#fff;border:2px solid var(--accent)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  h2.sec{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin:44px 0 14px;text-align:center}
+  .who{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14.5px}
+  .feat{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  .feat h3{font-size:16px;font-weight:800;color:var(--accent-dark)}
+  .feat p{font-size:14px;color:#6b6355;margin-top:4px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14px;color:#6b6355}
+  .plan ul{margin:6px 0 0 1.2em}
+  .tool{display:block;margin-top:14px;text-align:center;font-weight:700;color:var(--accent-dark)}
+  details{border-bottom:1px solid var(--line);padding:12px 2px}
+  summary{font-weight:700;cursor:pointer;font-size:15px}
+  details p{font-size:14px;color:#6b6355;margin-top:6px}
+  .disclaimer{font-size:12.5px;color:var(--muted);margin-top:28px}
+  footer{margin:40px 0 56px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:#2383e2;text-decoration:none;margin:0 8px}
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:3em 1em;">
-<p>わん心ノート のストアページへ移動しています…</p>
-<p><a href="https://play.google.com/store/apps/details?id=co.steelstyle.wanshin">移動しない場合はこちら</a></p>
+<body>
+<div class="wrap">
+  <header>
+    <div class="icon" aria-hidden="true"></div>
+    <h1>わん心ノート</h1>
+    <p class="tag">犬の心臓病の記録アプリ</p>
+    <div class="ctas">
+      <a class="cta" href="https://apps.apple.com/jp/app/id6804596489?ct=site-wanshin">App Storeで見る</a>
+      <a class="cta sub" href="https://play.google.com/store/apps/details?id=co.steelstyle.wanshin&referrer=utm_source%3Dsite%26utm_medium%3Dwanshin">Google Playで見る</a>
+    </div>
+    <p class="note">記録は無料・広告なし・アカウント登録なし</p>
+  </header>
+
+  <h2 class="sec">どんな方に</h2>
+  <div class="who">心臓病のわんちゃんと暮らす方の、毎日の記録帳です。<br>僧帽弁閉鎖不全症などの心臓病と言われたわんちゃんと暮らしていて、寝ているときの呼吸数やお薬を毎日記録している方に向けたアプリです。</div>
+
+  <h2 class="sec">できること</h2>
+  <div class="feat"><h3>暗いところでも呼吸数を数えられる</h3><p>呼吸1回ごとに画面をタップすると、30秒で1分あたりの回数を出して記録します。暗い画面の夜用モードがあり、寝ているわんちゃんを起こさずに数えられます。</p></div>
+  <div class="feat"><h3>心臓のケアをひとまとめに</h3><p>お薬（リマインダーと残りの数のお知らせ）、咳の回数、ふらつき、おしっこ、食欲、飲水、体重、メモを、毎日の記録にまとめられます。</p></div>
+  <div class="feat"><h3>お薬の量の変更を記録</h3><p>獣医さんからの量の変更を、日付とメモつきで残せます。今の量がいつでも分かり、呼吸数のグラフにも変更した日が出ます。</p></div>
+  <div class="feat"><h3>心臓の検査とステージ</h3><p>LA/Ao、FS、心拍数、VHS、LVIDDN、NT-proBNP の検査値と、獣医さんから伝えられたステージ、検査票の写真を残せます。</p></div>
+  <div class="feat"><h3>獣医さんに見せるレポート</h3><p>呼吸数の推移、お薬の変更日、毎日の記録、検査値を、30日・90日分のPDFにまとめます。</p></div>
+  <a class="tool" href="/tools/kokyu-counter/">ブラウザで使える呼吸数カウンター →</a>
+
+  <h2 class="sec">無料とプレミアム</h2>
+  <div class="plan"><strong>無料:</strong> 毎日の記録機能・呼吸数カウンター・リマインダー・直近14日のグラフは無料で使えます。<br><strong>プレミアム（任意の定期購入）:</strong><ul><li>2頭目以降のわんちゃんの登録</li><li>15日以上前のグラフ表示</li><li>獣医師に見せるPDFの書き出し（初回は無料）</li></ul>データはお使いのスマートフォンの中に保存されます。</div>
+
+  <h2 class="sec">よくある質問</h2>
+  <details><summary>寝ているときの呼吸数はどう数えますか？</summary><p>ぐっすり寝ているときに、胸やお腹が上がって下がるのを1回として、呼吸ごとに画面をタップします。30秒たつと、アプリが1分あたりの回数を出して記録します。どのくらいが目安かは、かかりつけの獣医さんにご確認ください。</p></details>
+  <details><summary>無料でどこまで使えますか？</summary><p>毎日の記録、呼吸数カウンター、リマインダー、直近14日のグラフは無料です。プレミアムは、2頭目以降の登録、長い期間のグラフ、PDFの書き出しのための任意の定期購入です。</p></details>
+  <details><summary>データはどこに保存されますか？</summary><p>お使いのスマートフォンの中に保存されます。アカウント登録は不要です。</p></details>
+  <details><summary>診断や治療のアドバイスはしてくれますか？</summary><p>いいえ。わん心ノートは記録のための道具で、診断や治療の判断はしません。体調やお薬のことは、かかりつけの獣医さんにご相談ください。</p></details>
+  <details><summary>ブラウザで呼吸数を数えることはできますか？</summary><p>はい。アプリを入れる前に試せる呼吸数カウンターを用意しています（下のリンクから使えます）。</p></details>
+
+  <p class="disclaimer">わん心ノートは記録のための道具です。診断・治療・お薬の量の判断はしません。体調やお薬のことは、かかりつけの獣医さんにご相談ください。</p>
+
+  <footer>
+    <a href="https://omamorikarte.com/pocket-tools-jp/wanshin/privacy.html">プライバシーポリシー・お問い合わせ</a>·<a href="/heart-notes/">English</a>·
+    <a href="/inu/shinzo/">犬の心臓病の記録</a>·<a href="/">おまもりカルテ</a><br><br>
+    運営: おまもりカルテ（Steelstyle株式会社）｜最終更新 2026-11-18
+  </footer>
+</div>
 </body>
 </html>

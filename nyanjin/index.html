@@ -1,24 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>にゃん腎ノート</title>
-<meta name="description" content="猫の腎臓病ケア記録アプリ。皮下点滴・投薬・体重をワンタップ30秒で記録。">
-<meta property="og:title" content="にゃん腎ノート">
-<meta property="og:description" content="猫の腎臓病ケア記録アプリ。皮下点滴・投薬・体重をワンタップ30秒で記録。">
-<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-// iOS版公開後は APP_STORE_URL を設定すると自動で振り分け
-var PLAY_URL = "https://play.google.com/store/apps/details?id=co.steelstyle.nekocare";
-var APP_STORE_URL = "https://apps.apple.com/jp/app/id6803513033";
-var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-location.replace(isIOS && APP_STORE_URL ? APP_STORE_URL : PLAY_URL);
-</script>
-<meta http-equiv="refresh" content="1;url=https://play.google.com/store/apps/details?id=co.steelstyle.nekocare">
+<title>にゃん腎ノート｜猫の腎臓病の記録アプリ（皮下点滴・お薬・体重・腎数値）</title>
+<meta name="description" content="猫の慢性腎臓病（CKD）のケアを記録するアプリ。皮下点滴・お薬・体重を毎日ワンタップで記録し、腎数値のグラフと獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。">
+<link rel="canonical" href="https://omamorikarte.com/nyanjin/">
+<link rel="alternate" hreflang="ja" href="https://omamorikarte.com/nyanjin/">
+<link rel="alternate" hreflang="en" href="https://omamorikarte.com/kidney-notes/">
+<link rel="alternate" hreflang="x-default" href="https://omamorikarte.com/nyanjin/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="にゃん腎ノート｜猫の腎臓病の記録アプリ（皮下点滴・お薬・体重・腎数値）">
+<meta property="og:description" content="猫の慢性腎臓病（CKD）のケアを記録するアプリ。皮下点滴・お薬・体重を毎日ワンタップで記録し、腎数値のグラフと獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。">
+<meta property="og:url" content="https://omamorikarte.com/nyanjin/">
+<meta property="og:site_name" content="おまもりカルテ">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "にゃん腎ノート", "operatingSystem": "iOS, Android", "applicationCategory": "HealthApplication", "description": "猫の慢性腎臓病（CKD）のケアを記録するアプリ。皮下点滴・お薬・体重を毎日ワンタップで記録し、腎数値のグラフと獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。", "url": "https://omamorikarte.com/nyanjin/", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "installUrl": ["https://apps.apple.com/jp/app/id6803513033", "https://play.google.com/store/apps/details?id=co.steelstyle.nekocare"], "publisher": {"@type": "Organization", "name": "おまもりカルテ（Steelstyle株式会社）", "alternateName": "Omamori Karte (Steelstyle K.K.)", "url": "https://omamorikarte.com/"}, "dateModified": "2026-11-18"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料でどこまで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "毎日の記録（皮下点滴・お薬・体重など）は、すべて無料・回数の制限なしで使えます。プレミアムは、2匹目以降の登録、15日以上前のグラフ、PDFの書き出しのための任意の定期購入です。"}}, {"@type": "Question", "name": "記録したデータはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "お使いのスマートフォンの中に保存されます。アカウント登録は不要です。機種変更に備えて、アプリからバックアップを書き出せます。"}}, {"@type": "Question", "name": "診断や治療のアドバイスはしてくれますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。にゃん腎ノートは記録のための道具で、診断や治療の判断はしません。体調やお薬のことは、かかりつけの獣医さんにご相談ください。"}}, {"@type": "Question", "name": "iPhoneとAndroidのどちらで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "App Store（iPhone）とGoogle Play（Android）の両方で配信しています。"}}, {"@type": "Question", "name": "複数の猫を記録できますか？", "acceptedAnswer": {"@type": "Answer", "text": "1匹目は無料で記録できます。2匹目以降の登録はプレミアムの機能です。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "おまもりカルテ（Steelstyle株式会社）", "alternateName": "Omamori Karte (Steelstyle K.K.)", "url": "https://omamorikarte.com/"}</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  :root{--text:#4B4639;--muted:#8f857a;--line:#F0EBDD;--soft:#FBF6EA;--accent:#F5BE3D;--accent-dark:#4A3B12}
+  body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Segoe UI",Roboto,"Noto Sans JP",sans-serif;color:var(--text);background:#fff;line-height:1.8}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+  header{padding:48px 0 8px;text-align:center}
+  .icon{width:84px;height:84px;border-radius:20px;background:linear-gradient(160deg,#F7CE5E,#F5BE3D);margin:0 auto 16px}
+  h1{font-size:28px;font-weight:800;color:var(--accent-dark);line-height:1.4}
+  .tag{color:var(--muted);font-size:15px;margin-top:6px}
+  .ctas{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .cta{display:inline-block;background:var(--accent);color:var(--accent-dark);font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none;font-size:15px}
+  .cta.sub{background:#fff;border:2px solid var(--accent)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  h2.sec{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin:44px 0 14px;text-align:center}
+  .who{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14.5px}
+  .feat{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  .feat h3{font-size:16px;font-weight:800;color:var(--accent-dark)}
+  .feat p{font-size:14px;color:#6b6355;margin-top:4px}
+  .plan{border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14px;color:#6b6355}
+  .plan ul{margin:6px 0 0 1.2em}
+  .tool{display:block;margin-top:14px;text-align:center;font-weight:700;color:var(--accent-dark)}
+  details{border-bottom:1px solid var(--line);padding:12px 2px}
+  summary{font-weight:700;cursor:pointer;font-size:15px}
+  details p{font-size:14px;color:#6b6355;margin-top:6px}
+  .disclaimer{font-size:12.5px;color:var(--muted);margin-top:28px}
+  footer{margin:40px 0 56px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+  footer a{color:#2383e2;text-decoration:none;margin:0 8px}
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:3em 1em;">
-<p>にゃん腎ノート のストアページへ移動しています…</p>
-<p><a href="https://play.google.com/store/apps/details?id=co.steelstyle.nekocare">移動しない場合はこちら</a></p>
+<body>
+<div class="wrap">
+  <header>
+    <div class="icon" aria-hidden="true"></div>
+    <h1>にゃん腎ノート</h1>
+    <p class="tag">猫の腎臓病の記録アプリ</p>
+    <div class="ctas">
+      <a class="cta" href="https://apps.apple.com/jp/app/id6803513033?ct=site-nyanjin">App Storeで見る</a>
+      <a class="cta sub" href="https://play.google.com/store/apps/details?id=co.steelstyle.nekocare&referrer=utm_source%3Dsite%26utm_medium%3Dnyanjin">Google Playで見る</a>
+    </div>
+    <p class="note">記録は無料・広告なし・アカウント登録なし</p>
+  </header>
+
+  <h2 class="sec">どんな方に</h2>
+  <div class="who">腎臓病の猫さんと暮らす方の、毎日の記録帳です。<br>慢性腎臓病（CKD）と診断された猫さんと暮らしていて、皮下点滴やお薬、体重を毎日つけている方に向けたアプリです。</div>
+
+  <h2 class="sec">できること</h2>
+  <div class="feat"><h3>毎日の記録をワンタップで</h3><p>皮下点滴（量のボタンと注射部位のローテーション）、お薬（リマインダーと残りの数のお知らせ）、体重、食欲、飲水、嘔吐などを、1日30秒ほどで記録できます。</p></div>
+  <div class="feat"><h3>腎数値をグラフで</h3><p>動物病院で受けた検査のCREA・BUN・SDMA・リン・カルシウムを記録して、経過をグラフで見られます。検査票の写真もいっしょに残せます。</p></div>
+  <div class="feat"><h3>獣医さんに見せるレポート</h3><p>毎日の記録と検査値を、30日・90日分のPDFにまとめます。嘔吐や食欲が落ちた日は色で分かります。受診のときに見せたり、印刷したりできます。</p></div>
+  <div class="feat"><h3>足あとスタンプ</h3><p>記録した日に、小さな足あとがつきます。記録できなかった日を責めることはありません。</p></div>
+
+  <h2 class="sec">無料とプレミアム</h2>
+  <div class="plan"><strong>無料:</strong> 毎日の記録機能はすべて無料・回数の制限なしで使えます。リマインダーも無料です。<br><strong>プレミアム（任意の定期購入）:</strong><ul><li>2匹目以降の猫の登録</li><li>15日以上前のグラフ表示</li><li>先生に見せるPDFの書き出し（初回は無料）</li></ul>データはお使いのスマートフォンの中に保存されます。</div>
+
+  <h2 class="sec">よくある質問</h2>
+  <details><summary>無料でどこまで使えますか？</summary><p>毎日の記録（皮下点滴・お薬・体重など）は、すべて無料・回数の制限なしで使えます。プレミアムは、2匹目以降の登録、15日以上前のグラフ、PDFの書き出しのための任意の定期購入です。</p></details>
+  <details><summary>記録したデータはどこに保存されますか？</summary><p>お使いのスマートフォンの中に保存されます。アカウント登録は不要です。機種変更に備えて、アプリからバックアップを書き出せます。</p></details>
+  <details><summary>診断や治療のアドバイスはしてくれますか？</summary><p>いいえ。にゃん腎ノートは記録のための道具で、診断や治療の判断はしません。体調やお薬のことは、かかりつけの獣医さんにご相談ください。</p></details>
+  <details><summary>iPhoneとAndroidのどちらで使えますか？</summary><p>App Store（iPhone）とGoogle Play（Android）の両方で配信しています。</p></details>
+  <details><summary>複数の猫を記録できますか？</summary><p>1匹目は無料で記録できます。2匹目以降の登録はプレミアムの機能です。</p></details>
+
+  <p class="disclaimer">にゃん腎ノートは記録のための道具です。診断・治療・お薬の量の判断はしません。体調やお薬のことは、かかりつけの獣医さんにご相談ください。</p>
+
+  <footer>
+    <a href="https://omamorikarte.com/pocket-tools-jp/neko-care/privacy.html">プライバシーポリシー・お問い合わせ</a>·<a href="/kidney-notes/">English</a>·
+    <a href="/neko/jinzo/">猫の腎臓病の記録</a>·<a href="/">おまもりカルテ</a><br><br>
+    運営: おまもりカルテ（Steelstyle株式会社）｜最終更新 2026-11-18
+  </footer>
+</div>
 </body>
 </html>

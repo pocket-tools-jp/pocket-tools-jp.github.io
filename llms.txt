@@ -1,0 +1,37 @@
+# おまもりカルテ（Omamori Karte）
+
+> 犬・猫・子どもの毎日の記録を軽くするスマートフォンアプリを作っています。運営はSteelstyle株式会社（日本）。記録機能は無料・広告なし・アカウント登録なし。データは利用者のスマートフォンの中に保存されます。どのアプリも記録のための道具で、診断・治療・お薬の量の判断はしません。
+
+## 記録のまとめ（猫・犬・子ども）
+- [猫の腎臓病と、おうちの記録](https://omamorikarte.com/neko/jinzo/): 診察で伝えやすい記録の項目と、皮下点滴の記録表。
+- [猫の糖尿病と、おうちの記録](https://omamorikarte.com/neko/tonyo/): インスリンと血糖値の記録のしかたと、記録表。
+- [猫の甲状腺機能亢進症と、おうちの記録](https://omamorikarte.com/neko/kojosen/): お薬・体重・検査の数値の記録。
+- [犬の心臓病と、おうちの記録](https://omamorikarte.com/inu/shinzo/): 寝ているときの呼吸数・お薬・咳の記録。
+- [犬の腎臓病と、おうちの記録](https://omamorikarte.com/inu/jinzo/): 記録の項目と、皮下点滴の記録表。
+- [犬の糖尿病と、おうちの記録](https://omamorikarte.com/inu/tonyo/): インスリンと血糖値の記録のしかたと、記録表。
+- [子どもの食物アレルギーと、おうちの記録](https://omamorikarte.com/kodomo/allergy/): 食べたもの・症状・負荷試験の記録。
+
+## 印刷できる記録表・カウンター
+- [猫の皮下点滴の記録表](https://omamorikarte.com/neko/jinzo/hika-tenteki-kirokuhyo/) / [犬の皮下点滴の記録表](https://omamorikarte.com/inu/jinzo/hika-tenteki-kirokuhyo/)
+- [猫のインスリン注射の記録表](https://omamorikarte.com/neko/tonyo/insulin-kirokuhyo/) / [犬のインスリン注射の記録表](https://omamorikarte.com/inu/tonyo/insulin-kirokuhyo/)
+- [猫の呼吸数カウンター](https://omamorikarte.com/neko/kokyusu/) / [犬の呼吸数カウンター](https://omamorikarte.com/inu/kokyusu/)
+
+## 日本語のアプリ
+- [にゃん腎ノート](https://omamorikarte.com/nyanjin/): 猫の慢性腎臓病（CKD）のケアを記録するアプリ。皮下点滴・お薬・体重を毎日ワンタップで記録し、腎数値のグラフと獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。
+- [わん心ノート](https://omamorikarte.com/wanshin/): 犬の心臓病（僧帽弁閉鎖不全症など）のケアを記録するアプリ。寝ているときの呼吸数をタップで数えて記録し、お薬・咳・体重とあわせて獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。
+- [にゃん糖ノート](https://omamorikarte.com/nyanto/): 猫の糖尿病のケアを記録するアプリ。朝夕のインスリンと血糖値をワンタップで記録し、1日の血糖曲線や体重の推移、獣医さんに見せるPDFにまとめられます。記録は無料・広告なし。
+- [にゃん甲ノート](https://omamorikarte.com/nyanko/): 猫の甲状腺機能亢進症のケアを記録するアプリ。甲状腺のお薬と体重を毎日記録し、T4と腎臓の検査値を並べて経過を見られます。獣医さんに見せるPDFも作れます。記録は無料・広告なし。
+- [アレルギーっ子ノート](https://omamorikarte.com/arekko/): 子どもの食物アレルギーの記録アプリ。食べたもの・症状・負荷試験や医師の指示による自宅での摂取を1冊にまとめ、受診用の食物日誌PDFや預け先向けの共有カードを作れます。記録は無料・広告なし。
+
+## English apps
+- [Kidney Notes for Cats](https://omamorikarte.com/kidney-notes/): CKD care log for cats (sub-Q fluids, meds, weight, kidney values, vet PDF). English version of にゃん腎ノート.
+- [Heart Notes for Dogs](https://omamorikarte.com/heart-notes/): heart disease (MMVD) log for dogs with a sleeping breathing-rate counter. English version of わん心ノート.
+- [Diabetes Notes for Cats](https://omamorikarte.com/diabetes-notes/): insulin and blood glucose log for diabetic cats. English version of にゃん糖ノート.
+
+## ブラウザで使える道具 / Tools
+- [呼吸数カウンター](https://omamorikarte.com/tools/kokyu-counter/): 寝ている犬・猫の呼吸を30秒タップして1分あたりを出す。
+- [Breathing Rate Counter](https://omamorikarte.com/tools/breathing-counter/): 30-second tap counter for a sleeping pet's breathing rate.
+
+## 連絡先
+- 各アプリのプライバシーポリシーに記載: https://omamorikarte.com/pocket-tools-jp/
+- 最終更新 2026-11-30
