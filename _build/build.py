@@ -177,6 +177,8 @@ def write_page(path, title, desc, h1, tag, body, crumbs=None, color="brand", ext
 <meta property="og:url" content="%(url)s">
 <meta property="og:site_name" content="%(site)s">
 <meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S0J031RBH2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0J031RBH2');</script>
 %(ld)s
 <style>%(css)s</style>
 </head>
