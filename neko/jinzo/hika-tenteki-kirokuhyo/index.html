@@ -11,80 +11,78 @@
 <meta property="og:description" content="猫の皮下点滴（自宅での輸液）の記録表。日付・時刻・量・刺した場所・様子を1か月分書き込めます。A4で印刷でき、刺した場所の順番を確かめるのに使えます。無料・登録なし。">
 <meta property="og:url" content="https://omamorikarte.com/neko/jinzo/hika-tenteki-kirokuhyo/">
 <meta property="og:site_name" content="おまもりカルテ">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://omamorikarte.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=4ab6501a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0J031RBH2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0J031RBH2');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "おまもりカルテ", "item": "https://omamorikarte.com/"}, {"@type": "ListItem", "position": 2, "name": "猫", "item": "https://omamorikarte.com/neko/"}, {"@type": "ListItem", "position": 3, "name": "腎臓病", "item": "https://omamorikarte.com/neko/jinzo/"}, {"@type": "ListItem", "position": 4, "name": "皮下点滴の記録表", "item": "https://omamorikarte.com/neko/jinzo/hika-tenteki-kirokuhyo/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1回の量や回数は、どのくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "量と回数は、かかりつけの獣医さんの指示に従ってください。この記録表は、指示された量を書いて残すためのものです。"}}, {"@type": "Question", "name": "刺す場所は、どこがいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "刺す場所と刺し方は、かかりつけの獣医さんに教わってください。教わった場所に自分で記号をつけて、順番を記録できます。"}}, {"@type": "Question", "name": "一人でやっている場合は？", "acceptedAnswer": {"@type": "Answer", "text": "「した人」の欄は空欄で大丈夫です。家族で交代している場合は、だれがしたかを残しておくと引き継ぎやすくなります。"}}]}</script>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
-  :root{--text:#4B4639;--muted:#8f857a;--line:#EDE7DA;--soft:#FAF7F0;--accent:#F5BE3D;--accent-dark:#4A3B12}
-  body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Segoe UI",Roboto,"Noto Sans JP",sans-serif;color:var(--text);background:#fff;line-height:1.8}
-  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
-  .crumb{font-size:12.5px;color:var(--muted);padding-top:18px}
-  .crumb a{color:var(--muted)}
-  header{padding:30px 0 8px;text-align:center}
-  h1{font-size:26px;font-weight:800;color:var(--accent-dark);line-height:1.4}
-  .tag{color:var(--muted);font-size:15px;margin-top:8px}
-  h2.sec{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin:40px 0 14px;text-align:center}
-  .who{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14.5px}
-  .feat{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
-  .feat h3{font-size:16px;font-weight:800;color:var(--accent-dark)}
-  .feat p{font-size:14px;color:#6b6355;margin-top:4px}
-  ul.cards{list-style:none}
-  ul.cards li{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;font-size:14px;color:#6b6355}
-  ul.cards a{font-size:16px;font-weight:800;color:var(--accent-dark);text-decoration:none}
-  ul.cards .soon{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:6px;white-space:nowrap}
-  .app{margin:26px 0;border:2px solid var(--accent);border-radius:14px;padding:16px 18px;font-size:14.5px}
-  .app a{font-weight:800;color:var(--accent-dark)}
-  ol.steps,ul.plain{margin:0 0 0 1.3em;font-size:14.5px;color:#6b6355}
-  details{border-bottom:1px solid var(--line);padding:12px 2px}
-  summary{font-weight:700;cursor:pointer;font-size:15px}
-  details p{font-size:14px;color:#6b6355;margin-top:6px}
-  .disclaimer{font-size:12.5px;color:var(--muted);margin-top:28px}
-  footer{margin:40px 0 56px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
-  footer a{color:#2383e2;text-decoration:none;margin:0 8px}
-
-  .wrap{max-width:820px}
-  .printbar{text-align:center;margin:18px 0}
-  .printbar button{border:none;background:var(--accent);color:var(--accent-dark);font-weight:800;border-radius:999px;padding:12px 26px;font-size:15px}
-  .sheet{border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
-  .sheet .top{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;margin-bottom:10px}
-  .sheet .top span{border-bottom:1px solid #999;min-width:150px;display:inline-block}
-  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:560px}
-  th,td{border:1px solid #999;padding:0 4px;height:26px;text-align:center}
-  th{background:var(--soft);font-weight:700}
-  td.d{width:44px;color:#777}
-  .legend{font-size:12.5px;margin-top:10px;color:#555}
-  .legend span{border-bottom:1px solid #999;min-width:110px;display:inline-block}
-  @media print{
-    @page{size:A4;margin:10mm}
-    body{line-height:1.4}
-    .crumb,header .tag,.printbar,h2.sec,.who,.app,.feat,details,.disclaimer,footer,.noprint{display:none!important}
-    header{padding:0 0 4px}
-    h1{font-size:15px;color:#000}
-    .wrap{max-width:none;padding:0}
-    .sheet{border:none;padding:0;overflow:visible}
-    table{min-width:0;font-size:10.5px}
-    th,td{height:6.6mm}
-    .sheet .top{margin-bottom:4px;font-size:11px}
-    .legend{font-size:9.5px;margin-top:4px}
-    th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  }
-</style>
 </head>
-<body>
-<div class="wrap">
-  <p class="crumb"><a href="/">おまもりカルテ</a> › <a href="/neko/">猫</a> › <a href="/neko/jinzo/">腎臓病</a> › 皮下点滴の記録表</p>
-  <header>
+<body style="--accent:#F5BE3D;--accent-dark:#4A3B12;--accent-soft:#FBF1D3">
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="omamori" viewBox="0 0 100 150">
+<path d="M33 40H67L85 58V136Q85 145 76 145H24Q15 145 15 136V58Z" style="fill:var(--o,#4A3F35)"/>
+<path d="M36 47H64L78 61V134Q78 138 74 138H26Q22 138 22 134V61Z" style="fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:1.6;stroke-dasharray:3 4;stroke-linecap:round"/>
+<circle cx="50" cy="50" r="3.6" style="fill:#fff"/>
+<path d="M50 30V50" style="fill:none;stroke:var(--cord,var(--ink,#4A3F35));stroke-width:4;stroke-linecap:round"/>
+<path d="M50 30C40 11 22 17 30 29C35 36 46 34 50 30C54 34 65 36 70 29C78 17 60 11 50 30Z" style="fill:none;stroke:var(--cord,var(--ink,#4A3F35));stroke-width:4;stroke-linejoin:round"/>
+</symbol>
+<symbol id="face-cat" viewBox="0 0 100 100">
+<path d="M24 46L20 22L38 34Q50 29 62 34L80 22L76 46Q84 56 82 67Q78 88 50 90Q22 88 18 67Q16 56 24 46Z" style="fill:#fff;stroke:var(--ink,#4A3F35);stroke-width:5;stroke-linejoin:round"/>
+<path d="M34 60Q38 65 42 60M58 60Q62 65 66 60" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:4.5;stroke-linecap:round"/>
+<path d="M50 65V68.5" style="stroke:var(--ink,#4A3F35);stroke-width:4;stroke-linecap:round"/>
+<path d="M43 70Q50 76 57 70" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:3.5;stroke-linecap:round"/>
+</symbol>
+<symbol id="face-dog" viewBox="0 0 100 100">
+<g style="fill:#fff;stroke:var(--ink,#4A3F35);stroke-width:5;stroke-linejoin:round;stroke-linecap:round">
+<path d="M28 34Q31 19 50 19Q69 19 72 34Q80 44 78 58Q74 81 50 83Q26 81 22 58Q20 44 28 34Z"/>
+<path d="M30 23Q15 26 13 44Q12 59 22 61Q29 62 30 50Z"/><path d="M70 23Q85 26 87 44Q88 59 78 61Q71 62 70 50Z"/></g>
+<path d="M34 52Q38 57 42 52M58 52Q62 57 66 52" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:4.5;stroke-linecap:round"/>
+<path d="M45.5 61Q50 57.5 54.5 61Q53 65.5 50 65.5Q47 65.5 45.5 61Z" style="fill:var(--ink,#4A3F35)"/>
+<path d="M50 65.5V69" style="stroke:var(--ink,#4A3F35);stroke-width:4;stroke-linecap:round"/>
+<path d="M43 71Q50 77 57 71" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:3.5;stroke-linecap:round"/>
+</symbol>
+<symbol id="face-sprout" viewBox="0 0 100 100">
+<g style="fill:#fff;stroke:var(--ink,#4A3F35);stroke-width:5;stroke-linejoin:round;stroke-linecap:round">
+<path d="M47 52Q30 50 24 36Q22 30 27 28Q42 24 48 40Q50 46 47 52Z"/><path d="M53 52Q70 50 76 36Q78 30 73 28Q58 24 52 40Q50 46 53 52Z"/>
+<path d="M50 52V66" style="fill:none"/>
+<path d="M30 66H70L66 84Q65 88 60 88H40Q35 88 34 84Z"/><path d="M27 66H73"/></g>
+<path d="M42 74Q44 76.5 46 74M54 74Q56 76.5 58 74M46 79Q50 82 54 79" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:3.5;stroke-linecap:round"/>
+</symbol>
+<symbol id="ic-counter" viewBox="0 0 40 40">
+<circle cx="20" cy="20" r="15" style="fill:#FBE6E2;stroke:#4A3F35;stroke-width:2.4"/>
+<circle cx="20" cy="20" r="6" style="fill:#E37465"/>
+</symbol>
+<symbol id="ic-sheet" viewBox="0 0 40 40">
+<rect x="8" y="4" width="24" height="32" rx="3" style="fill:#fff;stroke:#4A3F35;stroke-width:2.4"/>
+<path d="M8 13H32M16 13V36M13 20H28M13 26H28M13 31H28" style="fill:none;stroke:#4A3F35;stroke-width:1.6;stroke-opacity:.55"/>
+</symbol>
+</svg>
+<header class="site-head"><div class="in">
+  <a class="logo" href="/"><svg viewBox="0 0 100 150" style="--o:#F4A259;--cord:#B5672A" aria-hidden="true"><use href="#omamori"/><path d="M37 86H63M37 102H63M37 118H54" style="fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round"/></svg>おまもりカルテ</a>
+  <nav class="nav" aria-label="メニュー"><a href="/neko/">猫</a><a href="/inu/">犬</a><a href="/kodomo/">子ども</a><a href="/kiroku/">記録のしかた</a><a href="/#apps">アプリ</a></nav>
+</div></header>
+<main>
+<div class="hero-sub"><div class="in">
+  <div class="copy">
+    <p class="crumb"><a href="/">おまもりカルテ</a><span>›</span><a href="/neko/">猫</a><span>›</span><a href="/neko/jinzo/">腎臓病</a><span>›</span>皮下点滴の記録表</p>
     <h1>猫の皮下点滴の記録表</h1>
     <p class="tag">量と刺した場所を、1か月分</p>
-  </header>
-  <div class="who">おうちで皮下点滴をしている猫さんのための記録表です。<br>毎回の量と刺した場所を残しておくと、指示どおりにできたか、同じ場所が続いていないかを自分で確かめられます。</div>
-  <div class="printbar"><button type="button" onclick="window.print()">この記録表を印刷する（A4・1か月分）</button></div>
-  <div class="sheet">
-    <div class="top">名前 <span>&nbsp;</span>　　<span style="min-width:70px">&nbsp;</span> 年 <span style="min-width:50px">&nbsp;</span> 月</div>
-    <table>
+  </div>
+  <span class="fb big" style="--o:#F5BE3D;--ink:#4A3B12"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#face-cat"/></svg></span>
+</div></div>
+<div class="page">
+<p class="intro noprint">おうちで皮下点滴をしている猫さんのための記録表です。<br>毎回の量と刺した場所を残しておくと、指示どおりにできたか、同じ場所が続いていないかを自分で確かめられます。</p>
+<div class="printbar noprint"><button class="btn" type="button" onclick="window.print()">この記録表を印刷する（A4・1か月分）</button></div>
+<div class="sheet">
+  <div class="top">名前 <span>&nbsp;</span>　　<span style="min-width:70px">&nbsp;</span> 年 <span style="min-width:50px">&nbsp;</span> 月</div>
+  <table>
       <tr><th>日</th><th>時刻</th><th>量（mL）</th><th>刺した場所</th><th>した人</th><th>様子・メモ</th></tr>
       <tr><td class="d">1</td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr><td class="d">2</td><td></td><td></td><td></td><td></td><td></td></tr>
@@ -117,23 +115,33 @@
       <tr><td class="d">29</td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr><td class="d">30</td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr><td class="d">31</td><td></td><td></td><td></td><td></td><td></td></tr>
-    </table>
-    <p class="legend">刺した場所の書き方（先生に教わった場所を、自分で決めた記号で）: A <span>&nbsp;</span>　B <span>&nbsp;</span>　C <span>&nbsp;</span>　D <span>&nbsp;</span></p>
-  </div>
-  <h2 class="sec">使い方</h2>
-  <ol class="steps"><li>印刷して、点滴やお薬の道具の近くに置きます。</li><li>終わったら、その日の行に書き込みます。できなかった日は空欄のままで大丈夫です。</li><li>受診のときに、そのまま持っていくか、写真を撮って見せます。</li></ol>
-  <div class="app">スマートフォンで記録して、刺した場所の順番や量をグラフと一緒に残したい方は、<a href="/nyanjin/">にゃん腎ノート</a>（猫の腎臓病の記録アプリ）もあります。<br><a href="/neko/jinzo/">猫の腎臓病の記録のまとめへ</a></div>
-  <h2 class="sec">よくある質問</h2>
+  </table>
+  <p class="legend">刺した場所の書き方（先生に教わった場所を、自分で決めた記号で）: A <span>&nbsp;</span>　B <span>&nbsp;</span>　C <span>&nbsp;</span>　D <span>&nbsp;</span></p>
+</div>
+<div class="noprint">
+<h2 class="h2s">使い方</h2>
+<ol class="steps"><li>印刷して、点滴やお薬の道具の近くに置きます。</li><li>終わったら、その日の行に書き込みます。できなかった日は空欄のままで大丈夫です。</li><li>受診のときに、そのまま持っていくか、写真を撮って見せます。</li></ol>
+<h2 class="h2s">アプリとまとめ</h2>
+<div class="appcard"><img src="/img/app/nyanjin.webp" width="68" height="68" alt="" loading="lazy"><div><p>スマートフォンで記録して、刺した場所の順番や量をグラフと一緒に残したい方は、<a href="/nyanjin/">にゃん腎ノート</a>（猫の腎臓病の記録アプリ）もあります。<br><a href="/neko/jinzo/">猫の腎臓病の記録のまとめへ</a></p><a class="btn" href="/nyanjin/">にゃん腎ノートを見る</a></div></div>
+<h2 class="h2s">よくある質問</h2>
+<div class="faq">
   <details><summary>1回の量や回数は、どのくらいですか？</summary><p>量と回数は、かかりつけの獣医さんの指示に従ってください。この記録表は、指示された量を書いて残すためのものです。</p></details>
   <details><summary>刺す場所は、どこがいいですか？</summary><p>刺す場所と刺し方は、かかりつけの獣医さんに教わってください。教わった場所に自分で記号をつけて、順番を記録できます。</p></details>
   <details><summary>一人でやっている場合は？</summary><p>「した人」の欄は空欄で大丈夫です。家族で交代している場合は、だれがしたかを残しておくと引き継ぎやすくなります。</p></details>
-  <p class="disclaimer">この記録表は、記録のための道具です。量・回数・刺す場所の判断はしません。かならず、かかりつけの獣医さんの指示に従ってください。</p>
-  <footer>
-    <a href="/neko/">猫</a>·<a href="/inu/">犬</a>·<a href="/kodomo/">子ども</a>·<a href="/">おまもりカルテ</a><br>
-    <a href="https://omamorikarte.com/pocket-tools-jp/privacy.html">プライバシーポリシー・お問い合わせ</a><br><br>
-    運営: おまもりカルテ（Steelstyle株式会社）｜最終更新 2026-11-30
-  </footer>
 </div>
+<p class="disclaimer">この記録表は、記録のための道具です。量・回数・刺す場所の判断はしません。かならず、かかりつけの獣医さんの指示に従ってください。</p>
+</div>
+</div>
+</main>
+<footer class="site-foot"><div class="in">
+  <a class="logo" href="/"><svg viewBox="0 0 100 150" style="--o:#F4A259;--cord:#B5672A" aria-hidden="true"><use href="#omamori"/><path d="M37 86H63M37 102H63M37 118H54" style="fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round"/></svg>おまもりカルテ</a>
+  <div class="foot-cols">
+    <div><b>猫</b><ul><li><a href="/neko/jinzo/">腎臓病</a></li><li><a href="/neko/tonyo/">糖尿病</a></li><li><a href="/neko/kojosen/">甲状腺機能亢進症</a></li><li><a href="/neko/kokyusu/">呼吸数カウンター</a></li></ul></div>
+    <div><b>犬</b><ul><li><a href="/inu/shinzo/">心臓病</a></li><li><a href="/inu/jinzo/">腎臓病</a></li><li><a href="/inu/tonyo/">糖尿病</a></li><li><a href="/inu/kokyusu/">呼吸数カウンター</a></li></ul></div>
+    <div><b>子ども・アプリ</b><ul><li><a href="/kodomo/allergy/">食物アレルギー</a></li><li><a href="/nyanjin/">にゃん腎ノート</a></li><li><a href="/wanshin/">わん心ノート</a></li><li><a href="/nyanto/">にゃん糖ノート</a></li><li><a href="/nyanko/">にゃん甲ノート</a></li><li><a href="/arekko/">アレルギーっ子ノート</a></li></ul></div>
+  </div>
+  <p class="foot-meta"><a href="/kiroku/">記録のしかた・道具の一覧</a>　<a href="https://omamorikarte.com/pocket-tools-jp/privacy.html">プライバシーポリシー・お問い合わせ</a><br>English: <a href="/kidney-notes/" lang="en">Kidney Notes</a>　<a href="/heart-notes/" lang="en">Heart Notes</a>　<a href="/diabetes-notes/" lang="en">Diabetes Notes</a><br>© おまもりカルテ　最終更新 2026-12-01</p>
+</div></footer>
 
 </body>
 </html>

@@ -11,98 +11,107 @@
 <meta property="og:description" content="寝ている猫の呼吸数を、ブラウザで30秒タップして数えるカウンター。1分あたりの回数を自動で計算します。数え方の手順つき。アプリのインストールは不要・無料です。">
 <meta property="og:url" content="https://omamorikarte.com/neko/kokyusu/">
 <meta property="og:site_name" content="おまもりカルテ">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://omamorikarte.com/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=4ab6501a">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S0J031RBH2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S0J031RBH2');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "おまもりカルテ", "item": "https://omamorikarte.com/"}, {"@type": "ListItem", "position": 2, "name": "猫", "item": "https://omamorikarte.com/neko/"}, {"@type": "ListItem", "position": 3, "name": "呼吸数カウンター", "item": "https://omamorikarte.com/neko/kokyusu/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "猫の呼吸数カウンター", "url": "https://omamorikarte.com/neko/kokyusu/", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "猫の呼吸数カウンター", "url": "https://omamorikarte.com/neko/kokyusu/", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "おまもりカルテ", "alternateName": "Omamori Karte", "url": "https://omamorikarte.com/"}, "dateModified": "2026-12-01"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "何回なら大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "目安はその子によって違います。かかりつけの獣医さんに確認してください。このページは数えるための道具で、回数の良し悪しは判断しません。"}}, {"@type": "Question", "name": "起きているときに数えてもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ぐっすり寝ているときに数えます。起きているときや動いたあとは、回数が変わりやすくなります。"}}, {"@type": "Question", "name": "数えた回数は保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "このページには保存されません。日付と一緒にメモしておくか、記録アプリをお使いください。"}}]}</script>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
-  :root{--text:#4B4639;--muted:#8f857a;--line:#EDE7DA;--soft:#FAF7F0;--accent:#E37465;--accent-dark:#5C1F18}
-  body{font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Segoe UI",Roboto,"Noto Sans JP",sans-serif;color:var(--text);background:#fff;line-height:1.8}
-  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
-  .crumb{font-size:12.5px;color:var(--muted);padding-top:18px}
-  .crumb a{color:var(--muted)}
-  header{padding:30px 0 8px;text-align:center}
-  h1{font-size:26px;font-weight:800;color:var(--accent-dark);line-height:1.4}
-  .tag{color:var(--muted);font-size:15px;margin-top:8px}
-  h2.sec{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin:40px 0 14px;text-align:center}
-  .who{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14.5px}
-  .feat{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
-  .feat h3{font-size:16px;font-weight:800;color:var(--accent-dark)}
-  .feat p{font-size:14px;color:#6b6355;margin-top:4px}
-  ul.cards{list-style:none}
-  ul.cards li{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;font-size:14px;color:#6b6355}
-  ul.cards a{font-size:16px;font-weight:800;color:var(--accent-dark);text-decoration:none}
-  ul.cards .soon{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:6px;white-space:nowrap}
-  .app{margin:26px 0;border:2px solid var(--accent);border-radius:14px;padding:16px 18px;font-size:14.5px}
-  .app a{font-weight:800;color:var(--accent-dark)}
-  ol.steps,ul.plain{margin:0 0 0 1.3em;font-size:14.5px;color:#6b6355}
-  details{border-bottom:1px solid var(--line);padding:12px 2px}
-  summary{font-weight:700;cursor:pointer;font-size:15px}
-  details p{font-size:14px;color:#6b6355;margin-top:6px}
-  .disclaimer{font-size:12.5px;color:var(--muted);margin-top:28px}
-  footer{margin:40px 0 56px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
-  footer a{color:#2383e2;text-decoration:none;margin:0 8px}
-
-  .wrap{max-width:560px}
-  .panel{margin:22px 0;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;background:var(--soft)}
-  .nums{display:flex;justify-content:center;gap:36px}
-  .num b{display:block;font-size:44px;font-weight:800;color:var(--accent-dark);line-height:1.1;font-variant-numeric:tabular-nums}
-  .num span{font-size:12.5px;color:var(--muted)}
-  #tap{margin:18px auto 6px;width:100%;max-width:340px;height:200px;border-radius:24px;border:none;background:#e9e3d8;color:#a59c8e;font-size:20px;font-weight:800;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-  #tap.on{background:var(--accent);color:#fff}
-  #tap:active.on{transform:scale(.98)}
-  .btns{display:flex;gap:10px;justify-content:center;margin-top:8px}
-  .btns button{border:2px solid var(--accent);background:#fff;color:var(--accent-dark);font-weight:800;border-radius:999px;padding:10px 22px;font-size:15px}
-  #start{background:var(--accent);color:#fff}
-  #result{margin-top:14px;font-size:16px}
-  #result strong{font-size:22px;color:var(--accent-dark)}
-  h2.h{font-size:16px;color:var(--accent-dark);margin:26px 0 8px}
-  .muted{font-size:13px;color:var(--muted);margin-top:12px}
-  .dark{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px;margin-top:10px}
-  body.night{background:#120c0b;color:#a77a72}
-  body.night .panel,body.night .app{background:#1c1312;border-color:#2c1f1d}
-  body.night h1,body.night h2,body.night .num b,body.night #result strong,body.night .app a{color:#c98d83}
-  body.night #tap{background:#2a1c1a;color:#6d4f4a}
-  body.night #tap.on{background:#5a2a24;color:#e0b0a8}
-  body.night .btns button{background:#1c1312;color:#c98d83;border-color:#5a2a24}
-  body.night #start{background:#5a2a24}
-</style>
 </head>
-<body>
-<div class="wrap">
-  <p class="crumb"><a href="/">おまもりカルテ</a> › <a href="/neko/">猫</a> › 呼吸数カウンター</p>
-  <header>
+<body style="--accent:#E37465;--accent-dark:#5C1F18;--accent-soft:#FBE6E2">
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="omamori" viewBox="0 0 100 150">
+<path d="M33 40H67L85 58V136Q85 145 76 145H24Q15 145 15 136V58Z" style="fill:var(--o,#4A3F35)"/>
+<path d="M36 47H64L78 61V134Q78 138 74 138H26Q22 138 22 134V61Z" style="fill:none;stroke:#fff;stroke-opacity:.5;stroke-width:1.6;stroke-dasharray:3 4;stroke-linecap:round"/>
+<circle cx="50" cy="50" r="3.6" style="fill:#fff"/>
+<path d="M50 30V50" style="fill:none;stroke:var(--cord,var(--ink,#4A3F35));stroke-width:4;stroke-linecap:round"/>
+<path d="M50 30C40 11 22 17 30 29C35 36 46 34 50 30C54 34 65 36 70 29C78 17 60 11 50 30Z" style="fill:none;stroke:var(--cord,var(--ink,#4A3F35));stroke-width:4;stroke-linejoin:round"/>
+</symbol>
+<symbol id="face-cat" viewBox="0 0 100 100">
+<path d="M24 46L20 22L38 34Q50 29 62 34L80 22L76 46Q84 56 82 67Q78 88 50 90Q22 88 18 67Q16 56 24 46Z" style="fill:#fff;stroke:var(--ink,#4A3F35);stroke-width:5;stroke-linejoin:round"/>
+<path d="M34 60Q38 65 42 60M58 60Q62 65 66 60" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:4.5;stroke-linecap:round"/>
+<path d="M50 65V68.5" style="stroke:var(--ink,#4A3F35);stroke-width:4;stroke-linecap:round"/>
+<path d="M43 70Q50 76 57 70" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:3.5;stroke-linecap:round"/>
+</symbol>
+<symbol id="face-dog" viewBox="0 0 100 100">
+<g style="fill:#fff;stroke:var(--ink,#4A3F35);stroke-width:5;stroke-linejoin:round;stroke-linecap:round">
+<path d="M28 34Q31 19 50 19Q69 19 72 34Q80 44 78 58Q74 81 50 83Q26 81 22 58Q20 44 28 34Z"/>
+<path d="M30 23Q15 26 13 44Q12 59 22 61Q29 62 30 50Z"/><path d="M70 23Q85 26 87 44Q88 59 78 61Q71 62 70 50Z"/></g>
+<path d="M34 52Q38 57 42 52M58 52Q62 57 66 52" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:4.5;stroke-linecap:round"/>
+<path d="M45.5 61Q50 57.5 54.5 61Q53 65.5 50 65.5Q47 65.5 45.5 61Z" style="fill:var(--ink,#4A3F35)"/>
+<path d="M50 65.5V69" style="stroke:var(--ink,#4A3F35);stroke-width:4;stroke-linecap:round"/>
+<path d="M43 71Q50 77 57 71" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:3.5;stroke-linecap:round"/>
+</symbol>
+<symbol id="face-sprout" viewBox="0 0 100 100">
+<g style="fill:#fff;stroke:var(--ink,#4A3F35);stroke-width:5;stroke-linejoin:round;stroke-linecap:round">
+<path d="M47 52Q30 50 24 36Q22 30 27 28Q42 24 48 40Q50 46 47 52Z"/><path d="M53 52Q70 50 76 36Q78 30 73 28Q58 24 52 40Q50 46 53 52Z"/>
+<path d="M50 52V66" style="fill:none"/>
+<path d="M30 66H70L66 84Q65 88 60 88H40Q35 88 34 84Z"/><path d="M27 66H73"/></g>
+<path d="M42 74Q44 76.5 46 74M54 74Q56 76.5 58 74M46 79Q50 82 54 79" style="fill:none;stroke:var(--ink,#4A3F35);stroke-width:3.5;stroke-linecap:round"/>
+</symbol>
+<symbol id="ic-counter" viewBox="0 0 40 40">
+<circle cx="20" cy="20" r="15" style="fill:#FBE6E2;stroke:#4A3F35;stroke-width:2.4"/>
+<circle cx="20" cy="20" r="6" style="fill:#E37465"/>
+</symbol>
+<symbol id="ic-sheet" viewBox="0 0 40 40">
+<rect x="8" y="4" width="24" height="32" rx="3" style="fill:#fff;stroke:#4A3F35;stroke-width:2.4"/>
+<path d="M8 13H32M16 13V36M13 20H28M13 26H28M13 31H28" style="fill:none;stroke:#4A3F35;stroke-width:1.6;stroke-opacity:.55"/>
+</symbol>
+</svg>
+<header class="site-head"><div class="in">
+  <a class="logo" href="/"><svg viewBox="0 0 100 150" style="--o:#F4A259;--cord:#B5672A" aria-hidden="true"><use href="#omamori"/><path d="M37 86H63M37 102H63M37 118H54" style="fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round"/></svg>おまもりカルテ</a>
+  <nav class="nav" aria-label="メニュー"><a href="/neko/">猫</a><a href="/inu/">犬</a><a href="/kodomo/">子ども</a><a href="/kiroku/">記録のしかた</a><a href="/#apps">アプリ</a></nav>
+</div></header>
+<main>
+<div class="hero-sub"><div class="in">
+  <div class="copy">
+    <p class="crumb"><a href="/">おまもりカルテ</a><span>›</span><a href="/neko/">猫</a><span>›</span>呼吸数カウンター</p>
     <h1>猫の呼吸数カウンター</h1>
     <p class="tag">寝ている猫さんの呼吸を、30秒タップして数えます。</p>
-  </header>
-  <div class="panel">
-    <div class="nums">
-      <div class="num"><b id="count">0</b><span>タップした回数</span></div>
-      <div class="num"><b id="time">30</b><span>残り秒</span></div>
-    </div>
-    <button id="tap" type="button" disabled>呼吸1回ごとにタップ</button>
-    <div class="btns"><button id="start" type="button">はじめる（30秒）</button><button id="reset" type="button" hidden>やりなおす</button></div>
-    <p id="result" hidden></p>
-    <button id="dark" class="dark" type="button">画面を暗くする（夜用）</button>
   </div>
-  <h2 class="h">猫の呼吸数の数え方</h2>
-  <ol class="steps"><li>ぐっすり寝ているときに数えます（起きている・興奮しているときは避けます）。</li><li>胸やお腹が<strong>上がって下がる</strong>のを1回と数えます。</li><li>「はじめる」を押して、呼吸1回ごとに大きなボタンをタップします。30秒で止まり、2倍して1分あたりの回数を出します。</li></ol>
-  <p class="muted">どのくらいが目安かは、その子によって違います。かかりつけの獣医さんに確認しておくと安心です。このページは数えるための道具で、診断はしません。記録はこのページには保存されません。</p>
-  <div class="app">猫の呼吸数を毎日記録できる専用アプリは、いま準備を検討しています。それまでは、数えた回数を日付と一緒にメモしておくと、診察で見せられます。<br><a href="/neko/">猫の持病と、おうちの記録へ</a></div>
-  <h2 class="h">よくある質問</h2>
+  <span class="fb big" style="--o:#E37465;--ink:#5C1F18"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#face-cat"/></svg></span>
+</div></div>
+<div class="page">
+<div class="panel">
+  <div class="nums">
+    <div class="num"><b id="count">0</b><span>タップした回数</span></div>
+    <div class="num"><b id="time">30</b><span>残り秒</span></div>
+  </div>
+  <button id="tap" type="button" disabled>呼吸1回ごとにタップ</button>
+  <div class="btns"><button id="start" class="btn" type="button">はじめる（30秒）</button><button id="reset" class="btn line" type="button" hidden>やりなおす</button></div>
+  <p id="result" hidden></p>
+  <button id="dark" class="dark" type="button">画面を暗くする（夜用）</button>
+</div>
+<h2 class="h2s">猫の呼吸数の数え方</h2>
+<ol class="steps"><li>ぐっすり寝ているときに数えます（起きている・興奮しているときは避けます）。</li><li>胸やお腹が<strong>上がって下がる</strong>のを1回と数えます。</li><li>「はじめる」を押して、呼吸1回ごとに大きなボタンをタップします。30秒で止まり、2倍して1分あたりの回数を出します。</li></ol>
+<p class="aside">どのくらいが目安かは、その子によって違います。かかりつけの獣医さんに確認しておくと安心です。このページは数えるための道具で、診断はしません。記録はこのページには保存されません。</p>
+<h2 class="h2s">記録を続けたいとき</h2>
+<div class="appcard plain"><p>猫の呼吸数を毎日記録できる専用アプリは、いま準備を検討しています。それまでは、数えた回数を日付と一緒にメモしておくと、診察で見せられます。<br><a href="/neko/">猫の持病と、おうちの記録へ</a></p></div>
+<h2 class="h2s">よくある質問</h2>
+<div class="faq">
   <details><summary>何回なら大丈夫ですか？</summary><p>目安はその子によって違います。かかりつけの獣医さんに確認してください。このページは数えるための道具で、回数の良し悪しは判断しません。</p></details>
   <details><summary>起きているときに数えてもいいですか？</summary><p>ぐっすり寝ているときに数えます。起きているときや動いたあとは、回数が変わりやすくなります。</p></details>
   <details><summary>数えた回数は保存されますか？</summary><p>このページには保存されません。日付と一緒にメモしておくか、記録アプリをお使いください。</p></details>
-  <footer>
-    <a href="/neko/">猫</a>·<a href="/inu/">犬</a>·<a href="/kodomo/">子ども</a>·<a href="/">おまもりカルテ</a><br>
-    <a href="https://omamorikarte.com/pocket-tools-jp/privacy.html">プライバシーポリシー・お問い合わせ</a><br><br>
-    運営: おまもりカルテ（Steelstyle株式会社）｜最終更新 2026-11-30
-  </footer>
 </div>
-<script>var MSG={"done": "30秒で <strong>{n}回</strong>。1分あたり <strong>{m}回</strong> です。"};
+</div>
+</main>
+<footer class="site-foot"><div class="in">
+  <a class="logo" href="/"><svg viewBox="0 0 100 150" style="--o:#F4A259;--cord:#B5672A" aria-hidden="true"><use href="#omamori"/><path d="M37 86H63M37 102H63M37 118H54" style="fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round"/></svg>おまもりカルテ</a>
+  <div class="foot-cols">
+    <div><b>猫</b><ul><li><a href="/neko/jinzo/">腎臓病</a></li><li><a href="/neko/tonyo/">糖尿病</a></li><li><a href="/neko/kojosen/">甲状腺機能亢進症</a></li><li><a href="/neko/kokyusu/">呼吸数カウンター</a></li></ul></div>
+    <div><b>犬</b><ul><li><a href="/inu/shinzo/">心臓病</a></li><li><a href="/inu/jinzo/">腎臓病</a></li><li><a href="/inu/tonyo/">糖尿病</a></li><li><a href="/inu/kokyusu/">呼吸数カウンター</a></li></ul></div>
+    <div><b>子ども・アプリ</b><ul><li><a href="/kodomo/allergy/">食物アレルギー</a></li><li><a href="/nyanjin/">にゃん腎ノート</a></li><li><a href="/wanshin/">わん心ノート</a></li><li><a href="/nyanto/">にゃん糖ノート</a></li><li><a href="/nyanko/">にゃん甲ノート</a></li><li><a href="/arekko/">アレルギーっ子ノート</a></li></ul></div>
+  </div>
+  <p class="foot-meta"><a href="/kiroku/">記録のしかた・道具の一覧</a>　<a href="https://omamorikarte.com/pocket-tools-jp/privacy.html">プライバシーポリシー・お問い合わせ</a><br>English: <a href="/kidney-notes/" lang="en">Kidney Notes</a>　<a href="/heart-notes/" lang="en">Heart Notes</a>　<a href="/diabetes-notes/" lang="en">Diabetes Notes</a><br>© おまもりカルテ　最終更新 2026-12-01</p>
+</div></footer>
+<script>var MSG={"done": "30秒で <strong>{n}回</strong>。1分あたり <strong>{m}回</strong> です。"};</script><script>
 (function(){
   var DUR=30, n=0, left=DUR, t=null, run=false;
   var $=function(id){return document.getElementById(id)};
