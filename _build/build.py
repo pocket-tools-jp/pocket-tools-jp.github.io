@@ -17,7 +17,7 @@ BASE = "https://omamorikarte.com"
 SITE = "おまもりカルテ"
 OPERATOR = "おまもりカルテ"
 ORG = {"@type": "Organization", "name": OPERATOR, "alternateName": "Omamori Karte", "url": BASE + "/"}
-TODAY = "2026-12-01"
+TODAY = "2026-12-02"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GA = "G-S0J031RBH2"
 
@@ -234,8 +234,81 @@ def footer_en(made, links):
         "</div></footer>"] if x)
 
 
+# 最初に公開した日（Article の datePublished）。新しいページを足したら、ここに1行足す。
+PUBLISHED = {
+    "/neko/kokyusu/": "2026-11-30", "/inu/kokyusu/": "2026-11-30",
+    "/neko/jinzo/hika-tenteki-kirokuhyo/": "2026-11-30", "/inu/jinzo/hika-tenteki-kirokuhyo/": "2026-11-30",
+    "/neko/tonyo/insulin-kirokuhyo/": "2026-11-30", "/inu/tonyo/insulin-kirokuhyo/": "2026-11-30",
+}
+LASTMOD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+try:
+    LASTMOD = json.load(open(LASTMOD_FILE, encoding="utf-8"))
+except Exception:
+    LASTMOD = {}
+NEW_LASTMOD = {}
+
+
+def page_date(path):
+    """そのページの中身が最後に変わった日（前回のビルドの記録。なければ今日）。"""
+    return LASTMOD.get(path, {}).get("date", TODAY)
+
+
+def note_lastmod(path, page):
+    """日付とCSSの版を除いた中身のハッシュが変わったときだけ、更新日を今日にする。"""
+    core = re.sub(r"\d{4}-\d{2}-\d{2}|site\.css\?v=\w+", "", page)
+    h = hashlib.md5(core.encode("utf-8")).hexdigest()[:12]
+    old = LASTMOD.get(path)
+    NEW_LASTMOD[path] = old if (old and old.get("hash") == h) else {"hash": h, "date": TODAY}
+
+
+def add_toc(body):
+    """h2 に id をつけて、最初の h2 の前に目次を入れる（h2 が4つ以上のとき）。"""
+    heads = []
+
+    def put(m):
+        heads.append(m.group(1))
+        return '<h2 class="h2s" id="s%d">%s</h2>' % (len(heads), m.group(1))
+    body = re.sub(r'<h2 class="h2s">(.*?)</h2>', put, body)
+    if len(heads) < 4:
+        return body
+    toc = ('<nav class="toc noprint" aria-label="このページの目次"><b>このページの目次</b><ol>%s</ol></nav>\n'
+           % "".join('<li><a href="#s%d">%s</a></li>' % (i, t) for i, t in enumerate(heads, start=1)))
+    i = body.index('<h2 class="h2s" id="s1">')
+    return body[:i] + toc + body[i:]
+
+
+# 関連リンク: 同じ動物の道具・読みもの = (名前, href, 説明)
+RELATED = {
+    "neko": [("猫の呼吸数カウンター", "/neko/kokyusu/", "寝ているときの呼吸を30秒タップして数えます"),
+             ("猫の呼吸数の記録表", "/neko/kokyusu/kirokuhyo/", "呼吸数を1か月分。印刷できます"),
+             ("猫の皮下点滴の記録表", "/neko/jinzo/hika-tenteki-kirokuhyo/", "量と刺した場所を1か月分。印刷できます"),
+             ("猫のインスリン注射の記録表", "/neko/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所を1か月分"),
+             ("猫の薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順"),
+             ("猫の体型の早見表（BCS）", "/neko/bcs/", "肋骨・くびれ・お腹の線で9段階"),
+             ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を、体重1kgあたりで")],
+    "inu": [("犬の呼吸数カウンター", "/inu/kokyusu/", "寝ているときの呼吸を30秒タップして数えます"),
+            ("犬の呼吸数の記録表", "/inu/kokyusu/kirokuhyo/", "呼吸数を1か月分。印刷できます"),
+            ("犬の皮下点滴の記録表", "/inu/jinzo/hika-tenteki-kirokuhyo/", "量と刺した場所を1か月分。印刷できます"),
+            ("犬のインスリン注射の記録表", "/inu/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所を1か月分"),
+            ("犬の体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で9段階"),
+            ("犬の飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を、体重1kgあたりで")],
+}
+
+
+def related_html(path, related=None):
+    seg = path.strip("/").split("/")[0]
+    items = related or [x for x in RELATED.get(seg, []) if x[1] != path]
+    if not items:
+        return ""
+    return ('\n<div class="noprint">\n' + sec("あわせて使える道具・読みもの") + "\n"
+            + cards([(n, h, t, None) for n, h, t in items])
+            + '\n<p class="updated">このページの更新日 <time datetime="%s">%s</time>　運営: <a href="/#about">おまもりカルテ</a></p>\n</div>'
+            % (page_date(path), page_date(path).replace("-", "/")))
+
+
 def write_page(path, title, desc, h1, tag, body, crumbs=None, color="brand", extra_ld=None, scripts="",
-               hero=None, alternates=None, privacy=None, wrap=True, extra_css="", lang="ja", foot=None, nav=None, wide=False):
+               hero=None, alternates=None, privacy=None, wrap=True, extra_css="", lang="ja", foot=None, nav=None, wide=False,
+               article=False, related=None):
     """hero を渡さなければ下層ページの見出し帯を作る。wrap=True で本文を .page（読みやすい幅）に入れる。"""
     accent, dark, soft = COLORS[color]
     url = BASE + path
@@ -246,6 +319,12 @@ def write_page(path, title, desc, h1, tag, body, crumbs=None, color="brand", ext
     if crumbs:
         lds.append(crumbs_ld(crumbs))
     lds += (extra_ld or [])
+    if article:
+        # 読みもの・道具のページ: 目次、更新日、関連リンク、Article の構造化データ
+        body = add_toc(body + related_html(path, related))
+        lds.append({"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "inLanguage": "ja",
+                    "mainEntityOfPage": url, "image": BASE + "/img/og.png", "datePublished": PUBLISHED.get(path, TODAY),
+                    "dateModified": page_date(path), "author": ORG, "publisher": ORG})
     ld_html = "\n".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in lds)
     alt_html = "".join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (hl, BASE, p) for hl, p in (alternates or {}).items())
     full_title = title if (lang != "ja" or path == "/" or "｜" in title and title.split("｜")[0].endswith("ノート")) else "%s｜%s" % (title, SITE)
@@ -289,6 +368,7 @@ def write_page(path, title, desc, h1, tag, body, crumbs=None, color="brand", ext
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
+    note_lastmod(path, page)
     PAGES.append(path)
 
 
@@ -465,6 +545,11 @@ LIBRARY = [
     ("犬の腎臓病と、おうちの記録", "/inu/jinzo/", "体重・ごはんと水・お薬と皮下点滴・検査の数値", "inu jinzo"),
     ("犬の糖尿病と、おうちの記録", "/inu/tonyo/", "インスリンの時刻と単位、打った場所、食べた量、血糖値", "inu tonyo"),
     ("子どもの食物アレルギーと、おうちの記録", "/kodomo/allergy/", "食べたもの・症状・負荷試験と自宅での摂取の経過", "kodomo allergy"),
+    ("猫の薬の飲ませ方と、投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順、飲ませたあとの水。印刷できるチェック表", "neko jinzo kojosen"),
+    ("猫の体型の早見表（BCS）", "/neko/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見る", "neko"),
+    ("犬の体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見る", "inu"),
+    ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測る方法と、体重1kgあたりの計算、資料の目安", "neko jinzo tonyo"),
+    ("犬の飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を測る方法と、体重1kgあたりの計算、資料の目安", "inu jinzo tonyo"),
 ]
 LIB_JS = """<script>
 (function(){
@@ -531,6 +616,13 @@ def build_animal_hubs():
             ("猫の呼吸数カウンター", "/neko/kokyusu/", "寝ているときの呼吸を30秒タップして数えます", None),
             ("皮下点滴の記録表", "/neko/jinzo/hika-tenteki-kirokuhyo/", "日付・量・刺した場所を1か月分。印刷できます", None),
             ("インスリン注射の記録表", "/neko/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所・食べた量を1か月分。印刷できます", None),
+            ("呼吸数の記録表", "/neko/kokyusu/kirokuhyo/", "寝ているときの呼吸数を1か月分。印刷できます", None),
+            ("飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+        ]),
+        sec("おうちケアの読みもの"),
+        cards([
+            ("薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順。飲ませたあとの水", None),
+            ("体型の早見表（BCS）", "/neko/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None),
         ]),
     ])
     write_page("/neko/", "猫の持病とおうちの記録｜腎臓病・糖尿病・甲状腺",
@@ -550,6 +642,12 @@ def build_animal_hubs():
             ("犬の呼吸数カウンター", "/inu/kokyusu/", "寝ているときの呼吸を30秒タップして数えます", None),
             ("皮下点滴の記録表", "/inu/jinzo/hika-tenteki-kirokuhyo/", "日付・量・刺した場所を1か月分。印刷できます", None),
             ("インスリン注射の記録表", "/inu/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所・食べた量を1か月分。印刷できます", None),
+            ("呼吸数の記録表", "/inu/kokyusu/kirokuhyo/", "寝ているときの呼吸数を1か月分。印刷できます", None),
+            ("飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+        ]),
+        sec("おうちケアの読みもの"),
+        cards([
+            ("体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None),
         ]),
     ])
     write_page("/inu/", "犬の持病とおうちの記録｜心臓病・腎臓病・糖尿病",
@@ -602,7 +700,9 @@ def build_disease_hubs():
          ("吐いた回数", "いつ・何を吐いたかを、日付と一緒に。"),
          ("お薬と皮下点滴", "飲ませた・飲めなかった、点滴の量と刺した場所。先生の指示どおりにできたかが分かります。"),
          ("血液検査の数値と、検査票そのもの", "検査票は写真で残しておくと、別の病院でもそのまま見せられます。")],
-        [("皮下点滴の記録表", "/neko/jinzo/hika-tenteki-kirokuhyo/", "日付・量・刺した場所を1か月分。印刷できます", None)],
+        [("皮下点滴の記録表", "/neko/jinzo/hika-tenteki-kirokuhyo/", "日付・量・刺した場所を1か月分。印刷できます", None),
+         ("飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+         ("薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順と、印刷できるチェック表", None)],
         '毎日の記録をワンタップでつけて、検査の数値をグラフにし、先生に見せるPDFにまとめるアプリが <a href="/nyanjin/">にゃん腎ノート</a> です。記録は無料・広告なし。',
         [("毎日ぜんぶ記録しないといけませんか？", "いいえ。続けられる項目だけで大丈夫です。どれを優先するかは、かかりつけの獣医さんに聞いてみてください。"),
          ("皮下点滴の量や回数は、どう決めればいいですか？", "量・回数・刺す場所は、かかりつけの獣医さんの指示に従ってください。このページの記録表は、指示どおりにできたかを残すためのものです。"),
@@ -619,7 +719,9 @@ def build_disease_hubs():
          ("血糖値は、時刻とセットで", "同じ数値でも、測った時刻で意味が変わります。数値だけでなく時刻も残します。"),
          ("体重", "週に1回でも、続けて残すと変化が見えます。"),
          ("いつもと違った様子", "ふらつく、元気がないなど、気づいたことを日付と一緒に。あわてる前に、どうなったら連絡するかを先生に聞いておくと安心です。")],
-        [("インスリン注射の記録表", "/neko/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所・食べた量を1か月分。印刷できます", None)],
+        [("インスリン注射の記録表", "/neko/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所・食べた量を1か月分。印刷できます", None),
+         ("飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+         ("体型の早見表（BCS）", "/neko/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None)],
         '朝夕のインスリンと血糖値をワンタップで記録し、1日の血糖の流れをグラフにして、先生に見せるPDFにまとめるアプリが <a href="/nyanto/">にゃん糖ノート</a> です。記録は無料・広告なし。',
         [("インスリンの量は、血糖値を見て自分で変えていいですか？", "量の変更は、かならずかかりつけの獣医さんの指示に従ってください。このサイトとアプリは、量の判断をしません。"),
          ("血糖値は毎日測らないといけませんか？", "測る頻度は、かかりつけの獣医さんと決めてください。測った日は、時刻と一緒に残しておくと診察で役立ちます。"),
@@ -635,7 +737,9 @@ def build_disease_hubs():
          ("体重", "同じ体重計・同じ時間帯で。増えた・減ったの流れが見えるように続けます。"),
          ("食欲と、よく鳴く・落ち着かないなどの様子", "気づいた日に、ひとことだけ。"),
          ("T4と腎臓の検査の数値", "甲状腺と腎臓の数値は一緒に見ることが多いとされています。検査のたびに両方を並べて残します。")],
-        [],
+        [("薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順と、印刷できるチェック表", None),
+         ("体型の早見表（BCS）", "/neko/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None),
+         ("飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None)],
         '甲状腺のお薬と体重を毎日記録し、T4と腎臓の検査の数値を並べて経過を見られる専用アプリが <a href="/nyanko/">にゃん甲ノート</a> です。記録は無料・広告なし。',
         [("お薬の量は、様子を見て変えていいですか？", "量の変更は、かならずかかりつけの獣医さんの指示に従ってください。このサイトとアプリは、量の判断をしません。"),
          ("腎臓病のアプリと、どちらを使えばいいですか？", "甲状腺のお薬と検査を中心に残したい方は、にゃん甲ノートが向いています。皮下点滴の記録が中心なら、にゃん腎ノートをご覧ください。"),
@@ -651,7 +755,9 @@ def build_disease_hubs():
          ("お薬", "朝と晩、飲めた・飲めなかった。飲ませ方の工夫も一緒にメモしておくと、家族で引き継げます。"),
          ("咳", "いつ・どのくらい続いたか。動画を撮っておくと、診察で見せられます。"),
          ("体重と食欲", "週に1回でも、続けて残すと流れが見えます。")],
-        [("犬の呼吸数カウンター", "/inu/kokyusu/", "寝ているときの呼吸を30秒タップして数えます", None)],
+        [("犬の呼吸数カウンター", "/inu/kokyusu/", "寝ているときの呼吸を30秒タップして数えます", None),
+         ("呼吸数の記録表（犬）", "/inu/kokyusu/kirokuhyo/", "寝ているときの呼吸数を1か月分。印刷できます", None),
+         ("体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None)],
         '暗い画面の夜用モードで呼吸数を数えてそのまま記録し、お薬・咳・体重とあわせて先生に見せるPDFにまとめるアプリが <a href="/wanshin/">わん心ノート</a> です。記録は無料・広告なし。',
         [("呼吸数は、1分間ずっと数えないといけませんか？", "このサイトのカウンターは30秒数えて2倍し、1分あたりの回数を出します。数え方は、かかりつけの獣医さんに教わった方法を優先してください。"),
          ("何回なら大丈夫ですか？", "目安はその子によって違います。かかりつけの獣医さんに「何回を超えたら連絡するか」を確認しておくと安心です。このサイトとアプリは、回数の良し悪しを判断しません。"),
@@ -669,7 +775,8 @@ def build_disease_hubs():
          ("吐いた回数", "いつ・何を吐いたかを、日付と一緒に。"),
          ("お薬と皮下点滴", "飲ませた・飲めなかった、点滴の量と刺した場所。先生の指示どおりにできたかが分かります。"),
          ("血液検査の数値と、検査票そのもの", "検査票は写真で残しておくと、別の病院でもそのまま見せられます。")],
-        [("皮下点滴の記録表（犬）", "/inu/jinzo/hika-tenteki-kirokuhyo/", "日付・量・刺した場所を1か月分。印刷できます", None)],
+        [("皮下点滴の記録表（犬）", "/inu/jinzo/hika-tenteki-kirokuhyo/", "日付・量・刺した場所を1か月分。印刷できます", None),
+         ("飲水量の測り方と計算（犬）", "/inu/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None)],
         '犬の腎臓病のための専用アプリは、いま準備を検討しています。それまでは、上の記録表を印刷してお使いください。猫の腎臓病には <a href="/nyanjin/">にゃん腎ノート</a> があります。',
         [("皮下点滴の量や回数、刺す場所は、どう決めればいいですか？", "量・回数・刺す場所は、かかりつけの獣医さんの指示に従ってください。このページの記録表は、指示どおりにできたかを残すためのものです。"),
          ("食べていいもの・いけないものを教えてくれますか？", "食事の内容は、かかりつけの獣医さんにご相談ください。このサイトは食事の判断をしません。食べたものを記録して見せると、相談しやすくなります。"),
@@ -686,7 +793,8 @@ def build_disease_hubs():
          ("食べた量", "注射の前後でどのくらい食べたか。「いつもの何割」で十分です。"),
          ("血糖値は、時刻とセットで", "同じ数値でも、測った時刻で意味が変わります。数値だけでなく時刻も残します。"),
          ("水を飲む量・おしっこ・体重", "いつもと違うと感じた日に、ひとこと残します。")],
-        [("インスリン注射の記録表（犬）", "/inu/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所・食べた量を1か月分。印刷できます", None)],
+        [("インスリン注射の記録表（犬）", "/inu/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所・食べた量を1か月分。印刷できます", None),
+         ("飲水量の測り方と計算（犬）", "/inu/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None)],
         '犬の糖尿病のための専用アプリは、いま準備を検討しています。それまでは、上の記録表を印刷してお使いください。猫の糖尿病には <a href="/nyanto/">にゃん糖ノート</a> があります。',
         [("インスリンの量は、血糖値を見て自分で変えていいですか？", "量の変更は、かならずかかりつけの獣医さんの指示に従ってください。このサイトは、量の判断をしません。"),
          ("注射はどこに打てばいいですか？", "打つ場所と打ち方は、かかりつけの獣医さんに教わってください。このページの記録表は、打った場所を残して順番を確かめるためのものです。"),
@@ -710,67 +818,205 @@ def build_disease_hubs():
 
 
 # ---------- 記録表（印刷用） ----------
-def sheet_page(path, crumbs, color, title, desc, h1, tag, who, head_rows, cols, legend, back, qas):
+def sheet_html(head_rows, cols, legend, label="この記録表を印刷する（A4・1か月分）"):
+    """印刷用の1か月分の表。印刷ボタンつき。"""
     ths = "".join("<th>%s</th>" % c for c in cols)
     trs = "\n".join("      <tr><td class=\"d\">%d</td>%s</tr>" % (d, "<td></td>" * len(cols)) for d in range(1, 32))
     head = ("      <tr><th rowspan=\"2\">日</th>" + "".join('<th colspan="%d">%s</th>' % (n, t) for t, n in head_rows) + "</tr>\n      <tr>" + ths + "</tr>") if head_rows else ("      <tr><th>日</th>" + ths + "</tr>")
-    faq_html, faq_ld = faq(qas)
-    body = "\n".join([
-        '<p class="intro noprint">%s</p>' % who,
-        '<div class="printbar noprint"><button class="btn" type="button" onclick="window.print()">この記録表を印刷する（A4・1か月分）</button></div>',
+    return "\n".join([
+        '<div class="printbar noprint"><button class="btn" type="button" onclick="window.print()">%s</button></div>' % label,
         '<div class="sheet">',
         '  <div class="top">名前 <span>&nbsp;</span>　　<span style="min-width:70px">&nbsp;</span> 年 <span style="min-width:50px">&nbsp;</span> 月</div>',
         "  <table>", head, trs, "  </table>",
         '  <p class="legend">%s</p>' % legend,
-        "</div>",
+        "</div>"])
+
+
+def guide_html(sections):
+    """読みものの本文。sections: (見出し, 中身のHTML または (項目, 説明) のリスト)。"""
+    out = []
+    for title, content in sections:
+        out.append(sec(title))
+        if isinstance(content, list):
+            out.append('<ul class="karte">\n' + "\n".join("  <li><div><b>%s</b><p>%s</p></div></li>" % (a, b) for a, b in content) + "\n</ul>")
+        else:
+            out.append(content)
+    return "\n".join(out)
+
+
+def steps_html(items):
+    return '<ol class="steps">%s</ol>' % "".join("<li>%s</li>" % x for x in items)
+
+
+def sources_html(items):
+    """出典: (名前, URL, 何に使ったか)。"""
+    return (sec("出典") + '\n<ul class="sources">' +
+            "".join('<li><a href="%s" rel="noopener">%s</a><small>%s</small></li>' % (u, n, w) for n, u, w in items) + "</ul>")
+
+
+def body_map(face):
+    """刺した場所・打った場所のメモ用に、上から見た体の輪郭だけを描く（場所は描かない）。"""
+    head = ('<path d="M150 22L140 4L160 14Q170 11 180 14L200 4L190 22Q198 34 190 46Q170 58 150 46Q142 34 150 22Z"/>' if face == "cat"
+            else '<path d="M152 26Q154 8 170 8Q186 8 188 26Q194 40 184 50Q170 58 156 50Q146 40 152 26Z"/><path d="M152 18Q140 22 142 36Q150 34 154 28Z"/><path d="M188 18Q200 22 198 36Q190 34 186 28Z"/>')
+    tail = ('<path d="M170 262Q168 300 196 312" style="fill:none;stroke-width:9"/>' if face == "cat"
+            else '<path d="M170 262Q172 288 182 300" style="fill:none;stroke-width:8"/>')
+    return ('<svg class="bodymap" viewBox="0 0 340 330" role="img" aria-label="上から見た体の輪郭"><g style="fill:#fff;stroke:#555;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round">'
+            '<ellipse cx="110" cy="92" rx="14" ry="22" transform="rotate(-30 110 92)"/><ellipse cx="230" cy="92" rx="14" ry="22" transform="rotate(30 230 92)"/>'
+            '<ellipse cx="112" cy="244" rx="14" ry="24" transform="rotate(30 112 244)"/><ellipse cx="228" cy="244" rx="14" ry="24" transform="rotate(-30 228 244)"/>'
+            + head + '<path d="M140 54Q170 44 200 54Q226 70 226 130Q228 200 214 246Q196 270 170 270Q144 270 126 246Q112 200 114 130Q114 70 140 54Z"/>'
+            + tail + '</g><text x="170" y="326" text-anchor="middle" font-size="11" fill="#777">頭が上・しっぽが下（上から見たところ）</text></svg>')
+
+
+def map_page(face, what):
+    """記録表の2枚目: 場所のメモ。"""
+    return "\n".join([
+        '<div class="sheet sheet2">',
+        '  <p class="s2h">%sのメモ（2枚目）</p>' % what,
+        '  <div class="mapgrid">%s' % body_map(face),
+        '  <div class="maplist"><p>獣医さんに教わった場所に○を書いて、記号をつけます。記録表にはこの記号を書きます。</p>',
+        "".join('<p class="ml"><b>%s</b><span>&nbsp;</span></p>' % c for c in "ABCDEF"),
+        '  <p>教わった順番・気をつけること</p><div class="memo"></div></div></div>',
+        "</div>"])
+
+
+DEFAULT_STEPS = ["印刷して、点滴やお薬の道具の近くに置きます。", "終わったら、その日の行に書き込みます。できなかった日は空欄のままで大丈夫です。",
+                 "受診のときに、そのまま持っていくか、写真を撮って見せます。"]
+
+
+def sheet_page(path, crumbs, color, title, desc, h1, tag, who, head_rows, cols, legend, back, qas,
+               steps=None, guide=None, second="", disclaimer=None, sources=None, label=None):
+    faq_html, faq_ld = faq(qas)
+    body = "\n".join(x for x in [
+        '<p class="intro noprint">%s</p>' % who,
+        sheet_html(head_rows, cols, legend, **({"label": label} if label else {})),
+        second,
         '<div class="noprint">',
         sec("使い方"),
-        '<ol class="steps"><li>印刷して、点滴やお薬の道具の近くに置きます。</li><li>終わったら、その日の行に書き込みます。できなかった日は空欄のままで大丈夫です。</li><li>受診のときに、そのまま持っていくか、写真を撮って見せます。</li></ol>',
+        steps_html(steps or DEFAULT_STEPS),
+        guide_html(guide or []),
         sec("アプリとまとめ"),
         appcard(back),
         sec("よくある質問"), faq_html,
-        '<p class="disclaimer">この記録表は、記録のための道具です。量・回数・刺す場所の判断はしません。かならず、かかりつけの獣医さんの指示に従ってください。</p>',
+        sources_html(sources) if sources else "",
+        '<p class="disclaimer">%s</p>' % (disclaimer or "この記録表は、記録のための道具です。量・回数・刺す場所の判断はしません。かならず、かかりつけの獣医さんの指示に従ってください。"),
         "</div>",
-    ])
-    write_page(path, title, desc, h1, tag, body, crumbs=crumbs, color=color, extra_ld=[faq_ld])
+    ] if x)
+    write_page(path, title, desc, h1, tag, body, crumbs=crumbs, color=color, extra_ld=[faq_ld], article=True)
 
 
 def build_sheets():
     for a in ("neko", "inu"):
         an, pet = ANIMAL[a], PET[a]
         suffix = "" if a == "neko" else "（犬）"
+        icc = "International Cat Care" if a == "neko" else "International Cat Care（猫向けの資料）"
+        fluid_tips = ["<b>輸液を温めておく。</b>ぬるま湯を入れたボウルに5〜10分つけて温められる、と説明されています（%s）。" % icc,
+                      "<b>輸液のバッグは高いところに吊るす。</b>頭より1mほど上が目安とされています（VCA）。",
+                      "<b>なでる・声をかける・おやつで気をそらす。</b>終わるまでの数分のあいだ、ごはんやおやつで気をそらす方法が紹介されています（%s）。" % icc]
+        if a == "neko":
+            fluid_tips += ["<b>居場所を決める。</b>洗濯かご、キャリーの下半分、厚い毛布の上など、体がおさまる場所を使う方法が紹介されています（VCA）。一人でするときは、両手が空くので助けになります。",
+                           "<b>針をつけずに練習しておく。</b>同じ場所・同じごほうびで、流れに慣れてもらいます（VCA）。"]
+        else:
+            fluid_tips += ["<b>皮膚をアルコールで拭く必要は、ふつうはない</b>と説明されています（VCA）。においや冷たさを嫌がる子もいます。"]
         app_j = ('スマートフォンで記録して、刺した場所の順番や量をグラフと一緒に残したい方は、<a href="/nyanjin/">にゃん腎ノート</a>（猫の腎臓病の記録アプリ）もあります。<br><a href="/neko/jinzo/">猫の腎臓病の記録のまとめへ</a>'
                  if a == "neko" else
                  '<a href="/inu/jinzo/">犬の腎臓病の記録のまとめへ</a><br>犬の腎臓病のための専用アプリは、いま準備を検討しています。')
         sheet_page("/%s/jinzo/hika-tenteki-kirokuhyo/" % a,
             [(an, "/%s/" % a), ("腎臓病", "/%s/jinzo/" % a), ("皮下点滴の記録表", "/%s/jinzo/hika-tenteki-kirokuhyo/" % a)], "jinzo",
-            "%sの皮下点滴の記録表｜量と刺した場所を1か月分（印刷用）" % an,
-            "%sの皮下点滴（自宅での輸液）の記録表。日付・時刻・量・刺した場所・様子を1か月分書き込めます。A4で印刷でき、刺した場所の順番を確かめるのに使えます。無料・登録なし。" % an,
+            "%sの皮下点滴の記録表｜自宅での輸液の量・場所を1か月分（印刷用）" % an,
+            "%sの皮下点滴（自宅での輸液）の記録表。量・刺した場所・様子を1か月分、A4で印刷できます。刺す場所の説明、一人でするときの工夫、点滴のあとのふくらみ、獣医さんに連絡する場面を、海外の飼い主向け資料から出典つきでまとめました。" % an,
             "%sの皮下点滴の記録表" % an, "量と刺した場所を、1か月分",
             "おうちで皮下点滴をしている%sのための記録表です。<br>毎回の量と刺した場所を残しておくと、指示どおりにできたか、同じ場所が続いていないかを自分で確かめられます。" % pet,
             None, ["時刻", "量（mL）", "刺した場所", "した人", "様子・メモ"],
-            "刺した場所の書き方（先生に教わった場所を、自分で決めた記号で）: A <span>&nbsp;</span>　B <span>&nbsp;</span>　C <span>&nbsp;</span>　D <span>&nbsp;</span>",
+            "刺した場所は、2枚目の図につけた記号（A・B・C…）で書きます。　指示された量 <span>&nbsp;</span> mL　／　回数 <span>&nbsp;</span>",
             app_j,
-            [("1回の量や回数は、どのくらいですか？", "量と回数は、かかりつけの獣医さんの指示に従ってください。この記録表は、指示された量を書いて残すためのものです。"),
-             ("刺す場所は、どこがいいですか？", "刺す場所と刺し方は、かかりつけの獣医さんに教わってください。教わった場所に自分で記号をつけて、順番を記録できます。"),
-             ("一人でやっている場合は？", "「した人」の欄は空欄で大丈夫です。家族で交代している場合は、だれがしたかを残しておくと引き継ぎやすくなります。")])
+            [("1回の量や回数は、どのくらいですか？", "量と回数は、病院で指示された内容を記録表の下の欄に書いておきます。"),
+             ("刺す場所は、どこがいいですか？", "資料で説明されている場所は、上の「皮下点滴をする場所」にまとめました。病院で教わった場所を2枚目の図に書いておくと、順番を記録できます。"),
+             ("一人でやっている場合は？", "「した人」の欄は空欄で大丈夫です。家族で交代している場合は、だれがしたかを残しておくと引き継ぎやすくなります。"),
+             ("うまく入らなかった日は、どう書けばいいですか？", "入った量と「途中で抜けた」「嫌がって中断した」などをそのまま書いておきます。"),
+             ("印刷すると何枚になりますか？", "1枚目が1か月分の記録表、2枚目が刺した場所のメモです。2枚目は最初に1回書けば、毎月使い回せます。")],
+            label="記録表と場所のメモを印刷する（A4・2枚）",
+            sources=[SRC_ICC_FLUID, SRC_VCA_FLUID_CAT] + ([SRC_VCA_FLUID_DOG] if a == "inu" else []),
+            second=map_page("cat" if a == "neko" else "dog", "刺した場所"),
+            guide=[
+                ("記録しておくと、診察で役立つこと", [
+                    ("指示された量と、実際に入った量", "途中で針が抜けた、漏れた、嫌がって中断した日は、入った量とそのときの様子をそのまま書きます。"),
+                    ("刺した場所（記号で）", "毎回の場所を残しておくと、同じ場所が続いていないか、教わった順番どおりかを自分で確かめられます。"),
+                    ("かかった時間と、%sの様子" % pet, "おとなしかった・嫌がった・途中で休んだ、など。続け方を先生と相談するときの材料になります。"),
+                    ("点滴のあとに気づいたこと", "いつもと違うと感じたことがあれば、ひとことだけ。"),
+                    ("輸液のパックと針の残り", "あと何回分あるかが分かると、次の受診や受け取りの日を決めやすくなります。"),
+                ]),
+                ("皮下点滴をする場所は、資料ではどう説明されているか",
+                 '<p class="intro">飼い主向けの資料では、次のように説明されています。</p>'
+                 + '<ul class="karte">\n' + "\n".join("  <li><div><b>%s</b><p>%s</p></div></li>" % x for x in [
+                     ("首のうしろ〜肩甲骨のあたり", ("%sは、首のうしろの皮膚をつまみ上げ、できた「テント」の中に針を入れる、と説明しています。" % icc)
+                      + "VCAは、背中の真ん中の、肩甲骨の高さを挙げています。"),
+                     ("腰のあたり（背中の真ん中から少し左右）", "VCAは、別の場所として腰骨の高さを挙げています。"),
+                     ("何か所に分けるかは、獣医さんが決める", "量・回数・1か所か何か所かは、獣医療チームが指示するものとされています（%s）。教わった場所を、2枚目の図に書いておきます。" % icc),
+                 ]) + "\n</ul>"),
+                ("落ち着いてする・一人でするときの工夫", steps_html(fluid_tips)),
+                ("点滴のあとのふくらみ", '<p class="intro">入れた場所には、やわらかいふくらみができます。痛みはないはずで、数時間かけて吸収される、と説明されています（%s）。</p>' % icc),
+                ("病院に確認・連絡するよう、資料に書かれていること", [
+                    ("次の点滴の時間になっても、前の液がはっきり残っている", "足す前に、獣医療チームに確認するよう書かれています（%s）。" % icc),
+                    ("刺した場所の腫れが引かない。かたい・熱い・痛がる", "すぐに相談するよう書かれています（%s）。" % icc),
+                    ("輸液がにごっている・色が変わっている", "そのバッグは使わないよう書かれています（VCA）。"),
+                ]),
+                ("続けるためのコツ", steps_html([
+                    "時間をだいたい決めておくと、%sも家族も流れに慣れやすくなります。" % pet,
+                    "道具と記録表を、ひとつのかごや箱にまとめておきます。",
+                    "家族で交代するときは、記録表を見れば前回の場所と量が分かるようにしておきます。",
+                    "できなかった日があっても、空欄のままで大丈夫です。次の受診で「この日はできなかった」と伝えられます。"])),
+            ])
 
         app_t = ('スマートフォンで記録して、1日の血糖の流れをグラフで見たい方は、<a href="/nyanto/">にゃん糖ノート</a>（猫の糖尿病の記録アプリ）もあります。<br><a href="/neko/tonyo/">猫の糖尿病の記録のまとめへ</a>'
                  if a == "neko" else
                  '<a href="/inu/tonyo/">犬の糖尿病の記録のまとめへ</a><br>犬の糖尿病のための専用アプリは、いま準備を検討しています。')
         sheet_page("/%s/tonyo/insulin-kirokuhyo/" % a,
             [(an, "/%s/" % a), ("糖尿病", "/%s/tonyo/" % a), ("インスリン注射の記録表", "/%s/tonyo/insulin-kirokuhyo/" % a)], "tonyo",
-            "%sのインスリン注射の記録表｜朝夕の時刻・単位・場所を1か月分（印刷用）" % an,
-            "%sのインスリン注射の記録表。朝と夕の時刻・単位・打った場所・食べた量と、血糖値のメモを1か月分書き込めます。A4で印刷できます。無料・登録なし。" % an,
+            "%sのインスリン注射の記録表｜打つ場所・時刻・単位を1か月分（印刷用）" % an,
+            "%sのインスリン注射の記録表。朝夕の時刻・単位・打った場所・食べた量を1か月分、A4で印刷できます。打つ場所の説明、打てたか分からないとき、ごはんとのタイミング、低血糖のサインを、飼い主向け資料から出典つきでまとめました。" % an,
             "%sのインスリン注射の記録表" % an, "朝夕の時刻・単位・場所を、1か月分",
             "おうちでインスリンを打っている%sのための記録表です。<br>毎回の時刻・単位・打った場所を残しておくと、打ち忘れや二重打ちに気づきやすくなり、診察でもそのまま見せられます。" % pet,
             [("朝", 4), ("夕", 4), ("", 1)],
             ["時刻", "単位", "場所", "食べた量", "時刻", "単位", "場所", "食べた量", "血糖値・メモ"],
-            "打った場所の書き方（先生に教わった場所を、自分で決めた記号で）: A <span>&nbsp;</span>　B <span>&nbsp;</span>　C <span>&nbsp;</span>　D <span>&nbsp;</span>　／　食べた量は「全部・半分・少し・食べない」など",
+            "打った場所は、2枚目の図につけた記号（A・B・C…）で。食べた量は「全部・半分・少し・食べない」など。　インスリンの開封日 <span>&nbsp;</span>",
             app_t,
-            [("インスリンの単位は、どう決めますか？", "単位は、かかりつけの獣医さんの指示に従ってください。この記録表は、指示された単位を書いて残すためのものです。"),
-             ("打つ場所は、どこがいいですか？", "打つ場所と打ち方は、かかりつけの獣医さんに教わってください。教わった場所に自分で記号をつけて、順番を記録できます。"),
-             ("食べなかったときは、どうすればいいですか？", "食べないときの対応は、あらかじめかかりつけの獣医さんに確認しておいてください。この記録表には、食べた量をそのまま書いておきます。")])
+            [("インスリンの単位は、どう決めますか？", "単位は病院で指示されたものを書きます。この記録表は、打った単位を残しておくためのものです。"),
+             ("打つ場所は、どこがいいですか？", "資料で説明されている場所は、上の「インスリンを打つ場所」にまとめました。病院で教わった場所を2枚目の図に書いておくと、順番を記録できます。"),
+             ("食べなかったときは、どうすればいいですか？", "AAHAのガイドラインは、食べないとき・吐いたときの対応を前もって病院と決めておくようすすめています。記録表には、食べた量をそのまま書いておきます。"),
+             ("打ったかどうか分からなくなったときは？", "飼い主向けの資料は、追加で打たず、次の回をいつもの時刻に打つよう説明しています（VCA）。打ったらすぐ記録表に書く習慣にしておくと、こうした迷いを減らせます。"),
+             ("印刷すると何枚になりますか？", "1枚目が1か月分の記録表、2枚目が打った場所のメモです。2枚目は最初に1回書けば、毎月使い回せます。")],
+            label="記録表と場所のメモを印刷する（A4・2枚）",
+            sources=([SRC_CORNELL_DM, SRC_ICC_DM, SRC_VCA_DM_CAT] if a == "neko" else [SRC_VCA_DM_DOG]) + [SRC_AAHA],
+            second=map_page("cat" if a == "neko" else "dog", "打った場所"),
+            guide=[
+                ("記録しておくと、診察で役立つこと", [
+                    ("打った時刻と単位", "打てなかった日、一部こぼれた日も、そのまま書いておきます。"),
+                    ("打った場所（記号で）", "毎回の場所を残しておくと、同じ場所が続いていないかを自分で確かめられます。"),
+                    ("食べた量と、食べた時刻", "注射の前後でどのくらい食べたか。「全部・半分・少し」で十分です。"),
+                    ("血糖値は、測った時刻と一緒に", "同じ数値でも、測った時刻で意味が変わります。測った日は時刻も残します。"),
+                    ("いつもと違う様子", "元気がない、ふらつく、など。気づいたことをひとこと。"),
+                ]),
+                ("インスリンを打つ場所は、資料ではどう説明されているか",
+                 '<p class="intro">飼い主向けの資料では、次のように説明されています。</p>'
+                 + '<ul class="karte">\n' + "\n".join("  <li><div><b>%s</b><p>%s</p></div></li>" % x for x in [
+                     ("肩〜肩甲骨のあいだの、ゆるい皮膚", "Cornell大学 Feline Health Center と International Cat Care は、肩甲骨のあいだのゆるい皮膚をつまんで皮下に打つ、と説明しています。"
+                      if a == "neko" else "VCAは、肩の皮膚がいちばん打ちやすいことが多い、と説明しています。"),
+                     ("体のいろいろな場所を使う", "VCAは、肩の皮膚は打ちやすいが、体のいろいろな場所を使うのがいちばんよい、としています。教わった場所は、2枚目の図に書いておけます。"),
+                 ]) + "\n</ul>"),
+                ("打てたか分からないときは、追加で打たない",
+                 '<p class="intro">注射がうまく入ったか分からないとき、資料は「追加のインスリンは打たない」「次の回を、いつもの時刻に打つ」と説明しています（VCA%s）。</p>'
+                 % ("、International Cat Care" if a == "neko" else "")),
+                ("ごはんと注射のタイミング",
+                 '<p class="intro">VCAは、ごはんを食べてから（食べているあいだに）打つよう説明しています。%s食べないとき・吐いたときにどうするかは、あらかじめ獣医さんと決めておくよう、米国動物病院協会（AAHA）のガイドラインに書かれています。</p>'
+                 % ("Cornell大学は、注射のときにごはんをあげるようすすめる獣医師が多いとしつつ、決定的な根拠はないとも書いています。" if a == "neko" else "")),
+                ("低血糖のサインとして、資料に挙がっているもの",
+                 '<p class="intro">元気がない、眠そうにしている、ふらつく、力が入らない、ふるえ、けいれんなど（AAHA%s）。注射のあとにこうした様子が見られたら、すぐにかかりつけの獣医さんに連絡してください。</p>'
+                 % ("、Cornell大学" if a == "neko" else "")),
+                ("打ち忘れ・二重打ちを防ぐために", steps_html([
+                    "打ったら、その場ですぐに記録表に書きます。",
+                    "家族で打つときは、記録表を1枚に決めて、冷蔵庫など全員が見る場所に貼ります。",
+                    "打ったかどうか分からなくなったら、追加では打たず、次の回をいつもの時刻に（VCA）。"])),
+            ])
 
 
 # ---------- 呼吸数カウンター ----------
@@ -778,7 +1024,7 @@ COUNTER_T = {
     "ja": dict(count="タップした回数", time="残り秒", tap="呼吸1回ごとにタップ", start="はじめる（30秒）", reset="やりなおす", dark="画面を暗くする（夜用）",
                how=["ぐっすり寝ているときに数えます（起きている・興奮しているときは避けます）。", "胸やお腹が<strong>上がって下がる</strong>のを1回と数えます。",
                     "「はじめる」を押して、呼吸1回ごとに大きなボタンをタップします。30秒で止まり、2倍して1分あたりの回数を出します。"],
-               note="どのくらいが目安かは、その子によって違います。かかりつけの獣医さんに確認しておくと安心です。このページは数えるための道具で、診断はしません。記録はこのページには保存されません。",
+               note="記録はこのページには保存されません。",
                keep="記録を続けたいとき", faq="よくある質問", done="30秒で <strong>{n}回</strong>。1分あたり <strong>{m}回</strong> です。", cur="JPY"),
     "en": dict(count="Taps", time="Seconds left", tap="Tap once per breath", start="Start (30 sec)", reset="Reset", dark="Dim the screen (night mode)",
                how=["Count while your pet is sound asleep (not while awake or excited).", "One <strong>rise and fall</strong> of the chest or belly is one breath.",
@@ -788,7 +1034,7 @@ COUNTER_T = {
 }
 
 
-def counter_page(path, title, desc, h1, tag, crumbs, how_title, app, qas, extra="", alternates=None, lang="ja", **kw):
+def counter_page(path, title, desc, h1, tag, crumbs, how_title, app, qas, extra="", alternates=None, lang="ja", guide=None, sources=None, **kw):
     t = COUNTER_T[lang]
     parts = [
         '<div class="panel">',
@@ -805,6 +1051,7 @@ def counter_page(path, title, desc, h1, tag, crumbs, how_title, app, qas, extra=
         sec(how_title),
         '<ol class="steps">%s</ol>' % "".join("<li>%s</li>" % x for x in t["how"]),
         '<p class="aside">%s</p>' % t["note"],
+        guide_html(guide or []),
         sec(t["keep"]),
         appcard(app),
     ]
@@ -815,26 +1062,87 @@ def counter_page(path, title, desc, h1, tag, crumbs, how_title, app, qas, extra=
         faq_html, faq_ld = faq(qas)
         parts += [sec(t["faq"]), faq_html]
         lds.append(faq_ld)
+    if sources:
+        parts.append(sources_html(sources))
     msg = '<script>var MSG=%s;</script>' % json.dumps({"done": t["done"]}, ensure_ascii=False)
     write_page(path, title, desc, h1, tag, "\n".join(p for p in parts if p), crumbs=crumbs, color="shinzo",
-               extra_ld=lds, scripts=msg + COUNTER_JS, alternates=alternates, lang=lang, **kw)
+               extra_ld=lds, scripts=msg + COUNTER_JS, alternates=alternates, lang=lang, article=(lang == "ja" and bool(guide)), **kw)
 
 
 def build_counters():
-    qas = [("何回なら大丈夫ですか？", "目安はその子によって違います。かかりつけの獣医さんに確認してください。このページは数えるための道具で、回数の良し悪しは判断しません。"),
+    qas = [("寝ているときの呼吸数は、何回くらいが目安ですか？", "大学の動物病院の資料では、寝ているとき・安静時は1分あたり15〜30回が通常で、続けて30回（病院によっては35回）を超えるときは獣医師に連絡するよう書かれています。その子に合った目安は、かかりつけで聞いておくと安心です。"),
            ("起きているときに数えてもいいですか？", "ぐっすり寝ているときに数えます。起きているときや動いたあとは、回数が変わりやすくなります。"),
-           ("数えた回数は保存されますか？", "このページには保存されません。日付と一緒にメモしておくか、記録アプリをお使いください。")]
+           ("数えた回数は保存されますか？", "このページには保存されません。日付と一緒にメモしておくか、印刷できる呼吸数の記録表や記録アプリをお使いください。"),
+           ("30秒ではなく、1分数えたほうがいいですか？", "どちらでも数えられます。30秒で数えるときは、このカウンターが2倍して1分あたりの回数を出します。"),
+           ("1日に何回数えればいいですか？", "Texas A&M大学の資料では、利尿薬を使っている心不全の子は1日1回、症状のない心臓病では週に1〜2回とされています。毎日数えるなら、時間帯をそろえると比べやすくなります。")]
     app_dog = '毎日の回数を記録してグラフで見たいときは、犬の心臓病の記録アプリ <a href="/wanshin/">わん心ノート</a> を。暗い画面の夜用モードで数えて、そのまま記録できます。'
     for a in ("neko", "inu"):
         an, pet = ANIMAL[a], PET[a]
-        app = (app_dog + '<br><a href="/inu/shinzo/">犬の心臓病の記録のまとめへ</a>'
+        sheet = "/%s/kokyusu/kirokuhyo/" % a
+        app = (app_dog + '<br><a href="%s">印刷できる呼吸数の記録表</a>　<a href="/inu/shinzo/">犬の心臓病の記録のまとめへ</a>' % sheet
                if a == "inu" else
-               '猫の呼吸数を毎日記録できる専用アプリは、いま準備を検討しています。それまでは、数えた回数を日付と一緒にメモしておくと、診察で見せられます。<br><a href="/neko/">猫の持病と、おうちの記録へ</a>')
+               '猫の呼吸数を毎日記録できる専用アプリは、いま準備を検討しています。それまでは、<a href="%s">印刷できる呼吸数の記録表</a>に日付と一緒に書いておくと、診察で見せられます。<br><a href="/neko/">猫の持病と、おうちの記録へ</a>' % sheet)
+        purr = ("ゴロゴロと喉を鳴らしているときは、胸の動きが分かりにくくなります。おさまってから数えます。" if a == "neko"
+                else "いびきや寝言、足をぴくぴく動かしているときは、落ち着いてから数えます。")
+        skip = (("ゴロゴロと喉を鳴らしているとき", "ゴロゴロしているあいだは呼吸が速くなるため、おさまってから数えるよう書かれています（Tufts大学、VCA）。") if a == "neko"
+                else ("ハアハアと口で息をしているとき（パンティング）", "パンティングのあいだは数えず、落ち着いてから数えるよう書かれています（Tufts大学）。"))
+        acvim = "猫の心筋症についての米国獣医内科学会（ACVIM）の合意声明も、おうちで安静時・睡眠時の呼吸数を数えることをすすめ、30回未満を目安としています。" if a == "neko" else ""
+        meyasu = ('<p class="intro">大学の動物病院が飼い主向けに出している資料では、犬も猫も、寝ているとき・静かに休んでいるときの呼吸数は<b>1分あたり15〜30回</b>が通常とされています（Texas A&M大学、VCA）。'
+                  '<b>続けて30回を超える</b>ときは獣医師に連絡するよう書かれており、35回を基準にしている大学病院もあります（Tufts大学、Missouri大学）。%s</p>' % acvim
+                  + '<ul class="karte">\n' + "\n".join("  <li><div><b>%s</b><p>%s</p></div></li>" % x for x in [
+                      ("高かったら、まず数えなおす", "Texas A&M大学の資料は、数時間のうちに何回か数えなおし、高いままなら獣医師に連絡するようすすめています。"),
+                      ("ふだんとの差も見る", "Missouri大学は、3日続けて2〜3割以上増えたときも、連絡の目安に挙げています。毎日の回数を並べておくと、この差に気づけます。"),
+                      skip,
+                      ("口を開けて息をしている・苦しそうなとき", "息をするのに力が要っているサインとされています（Tufts大学）。回数を数えるより先に、すぐ獣医師に連絡してください。"),
+                      ("その子の目安は、先生に確認する", "獣医師がその子に合わせて別の基準を決めることがある、と書かれています（VCA）。聞いた回数を記録表に書いておきます。"),
+                  ]) + "\n</ul>")
+        freq = '<p class="intro">Texas A&M大学の資料では、心不全で利尿薬を使っている場合は1日1回、症状のない心臓病では獣医師の指示で週に1〜2回、とされています。</p>'
+        guide = [
+            ("資料にある、寝ているとき（安静時）の呼吸数の目安", meyasu),
+            ("どのくらいの頻度で数えるか", freq),
+            ("毎日、同じ条件で数えるコツ", [
+                ("ぐっすり寝ているときに", "起きている・遊んだあと・興奮しているときは、回数が変わりやすくなります。寝入って少したってから数えます。"),
+                ("時間帯をそろえる", "「夜、寝静まったあと」など、だいたい同じ時間帯にすると、日ごとに比べやすくなります。"),
+                ("暑い・寒い、食べた直後は避ける", "部屋の温度や食後すぐは、回数が変わることがあります。いつもと条件が違った日は、メモに残しておきます。"),
+                ("うまく数えられなかったら、もう一度", "途中で起きた、数え間違えた、と思ったら、落ち着いてからやりなおします。2回数えて、両方書いておいてもかまいません。"),
+            ]),
+            ("数えにくいときは", steps_html([
+                "胸が見えにくいときは、横から目の高さを合わせて、お腹や脇腹の上下を見ます。",
+                purr,
+                "スマートフォンで30秒ほど動画を撮って、あとで再生しながら数える方法もあります。動画はそのまま診察で見せられます。"])),
+            ("獣医さんに聞いておくと、安心なこと", [
+                ("何回を超えたら連絡すればいいか", "目安はその子によって違います。聞いた回数を記録表のすみに書いておくと、夜にあわてずにすみます。"),
+                ("どのくらいの頻度で数えるか", "毎日か、週に何回か、1日に何回か。数える時間帯の指定があれば、それに合わせます。"),
+                ("夜や休みの日に心配なときの連絡先", "かかりつけが閉まっている時間の連絡先を、先に確かめておきます。"),
+            ]),
+            ("数えた回数の残し方", '<p class="intro">日付・時刻・1分あたりの回数・そのときの様子（寝ていた場所、いつもと違うこと）を書いておくと、診察で見せやすくなります。<a href="%s">印刷できる呼吸数の記録表（1か月分）</a>も使えます。</p>' % sheet),
+        ]
         counter_page("/%s/kokyusu/" % a,
-            "%sの呼吸数カウンター｜寝ているときの呼吸を30秒で数える" % an,
-            "寝ている%sの呼吸数を、ブラウザで30秒タップして数えるカウンター。1分あたりの回数を自動で計算します。数え方の手順つき。アプリのインストールは不要・無料です。" % an,
+            "%sの呼吸数カウンター｜安静時・睡眠時の呼吸数の数え方と目安" % an,
+            "寝ている%sの呼吸数（安静時呼吸数）を、30秒タップして数える無料カウンター。大学病院の資料にある目安（1分あたり15〜30回）、数え方・測り方のコツ、数える頻度、印刷できる記録表つき。インストール不要。" % an,
             "%sの呼吸数カウンター" % an, "寝ている%sの呼吸を、30秒タップして数えます。" % pet,
-            [(an, "/%s/" % a), ("呼吸数カウンター", "/%s/kokyusu/" % a)], "%sの呼吸数の数え方" % an, app, qas)
+            [(an, "/%s/" % a), ("呼吸数カウンター", "/%s/kokyusu/" % a)], "%sの呼吸数の数え方・測り方" % an, app, qas, guide=guide,
+            sources=[SRC_TAMU, SRC_VCA_BREATH, SRC_TUFTS, SRC_MISSOURI] + ([SRC_ACVIM_CAT] if a == "neko" else []))
+        back = ('<a href="/%s/kokyusu/">%sの呼吸数カウンター</a>で数えて、この表に書き込めます。' % (a, an)
+                + ('<br>毎日の回数をグラフで見たいときは、犬の心臓病の記録アプリ <a href="/wanshin/">わん心ノート</a> もあります。' if a == "inu"
+                   else '<br>猫の呼吸数を記録できる専用アプリは、いま準備を検討しています。'))
+        sheet_page(sheet, [(an, "/%s/" % a), ("呼吸数カウンター", "/%s/kokyusu/" % a), ("呼吸数の記録表", sheet)], "shinzo",
+            "%sの呼吸数の記録表｜寝ているときの呼吸数を1か月分（印刷用）" % an,
+"寝ている%sの呼吸数（安静時・睡眠時呼吸数）を書き込む記録表。日付・時刻・1分あたりの回数・様子を1か月分。先生に聞いた「連絡の目安」を書く欄つき。A4で印刷できます。無料・登録なし。" % an,
+            "%sの呼吸数の記録表" % an, "寝ているときの呼吸数を、1か月分",
+            "おうちで%sの呼吸数を数えている方のための記録表です。<br>毎日同じ条件で数えた回数を並べておくと、変化に気づきやすくなり、診察でもそのまま見せられます。" % pet,
+            [("1回目", 2), ("2回目（数えなおし・夜など）", 2), ("", 1)],
+            ["時刻", "回数／分", "時刻", "回数／分", "寝ていた場所・様子・メモ"],
+            "先生に聞いた連絡の目安: 1分あたり <span>&nbsp;</span> 回をこえたら　／　連絡先 <span>&nbsp;</span>",
+            back,
+            [qas[0],
+             ("毎日書かないといけませんか？", "数えなかった日は空欄のままで大丈夫です。"),
+             ("2回目の欄は何に使いますか？", "数えなおしたときや、朝と夜の2回数えるときに使います。1回だけなら空欄のままで大丈夫です。")],
+            steps=["印刷して、%sがよく寝る場所の近くや冷蔵庫に貼っておきます。" % pet,
+                   "<a href=\"/%s/kokyusu/\">呼吸数カウンター</a>などで数えたら、その日の行に時刻と1分あたりの回数を書きます。" % a,
+                   "受診のときに、そのまま持っていくか、写真を撮って見せます。"],
+            disclaimer="この記録表は、記録のための道具です。回数の良し悪しの判断はしません。体調のことは、かかりつけの獣医さんにご相談ください。",
+            sources=[SRC_TAMU, SRC_VCA_BREATH])
     # 犬猫共通（以前からあるURL。英語版と対になっている）
     counter_page("/tools/kokyu-counter/",
         "呼吸数カウンター｜犬猫の寝ているときの呼吸を30秒で数える",
@@ -843,6 +1151,256 @@ def build_counters():
         [("呼吸数カウンター", "/tools/kokyu-counter/")], "数え方", app_dog, None,
         extra='<p class="aside">猫と犬で分けたページもあります: <a href="/neko/kokyusu/">猫の呼吸数カウンター</a>／<a href="/inu/kokyusu/">犬の呼吸数カウンター</a>　<a href="/tools/breathing-counter/" lang="en">English</a></p>',
         alternates={"ja": "/tools/kokyu-counter/", "en": "/tools/breathing-counter/", "x-default": "/tools/kokyu-counter/"})
+
+
+# ---------- 読みもの＋道具（2026-12 追加: 薬の飲ませ方・体型の早見表・飲水量） ----------
+SRC_TAMU = ("Texas A&M University 獣医教育病院 循環器科「Home Breathing Rate Evaluation」",
+            "https://vetmed.tamu.edu/hospital/wp-content/uploads/sites/15/2018/01/cardiology-home-breathing.pdf",
+            "安静時・睡眠時の呼吸数の目安（15〜30回/分）、数え方、数えなおし、数える頻度")
+SRC_VCA_BREATH = ("VCA Animal Hospitals「Home Breathing Rate Evaluation」", "https://vcahospitals.com/know-your-pet/home-breathing-rate-evaluation",
+                  "15〜30回/分、続けて30回を超えるときは連絡、獣医師が別の基準を決めることがある")
+SRC_TUFTS = ("Tufts University Cummings School「Monitoring Heart Disease Treatment at Home」",
+             "https://vet.tufts.edu/foster-hospital-small-animals/specialty-services/cardiology/heartsmart/heart-disease-treatments/monitoring-heart-disease-treatment-home",
+             "35回/分を超える・苦しそうなときは連絡、ハアハアしているとき・ゴロゴロ中は数えない、口を開けた呼吸")
+SRC_MISSOURI = ("University of Missouri Veterinary Health Center「At-Home Monitoring of Pets with Heart Disease」",
+                "https://vhc.missouri.edu/small-animal-hospital/cardiology/at-home-monitoring-of-pets-with-heart-disease/",
+                "30〜35回/分未満、3日続けて2〜3割以上増えたとき・続けて35回を超えるときは連絡")
+SRC_ACVIM_CAT = ("ACVIM consensus statement: cardiomyopathies in cats（J Vet Intern Med 2020）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255676/",
+                 "猫の心筋症で、おうちでの安静時・睡眠時呼吸数の測定をすすめ、30回/分未満を目安としている")
+SRC_ICC_FLUID = ("International Cat Care「How to give subcutaneous fluids to your cat」", "https://icatcare.org/articles/how-to-give-subcutaneous-fluids-to-your-cat",
+                 "刺す場所、輸液の温め方、バッグの高さ、気をそらす工夫、ふくらみ、獣医療チームに確認する場面")
+SRC_VCA_FLUID_CAT = ("VCA Animal Hospitals「Subcutaneous Fluid Administration in Cats」", "https://vcahospitals.com/know-your-pet/subcutaneous-fluid-administration-in-cats",
+                     "刺す場所（肩甲骨の高さ・腰骨の高さ）、バッグの高さ、居場所の工夫、にごった輸液")
+SRC_VCA_FLUID_DOG = ("VCA Animal Hospitals「Subcutaneous Fluid Administration in Dogs」", "https://vcahospitals.com/know-your-pet/subcutaneous-fluid-administration-in-dogs",
+                     "刺す場所、バッグの高さ、皮膚のアルコール消毒")
+SRC_CORNELL_DM = ("Cornell Feline Health Center「Feline Diabetes」",
+                  "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-diabetes",
+                  "打つ場所（肩甲骨のあいだ）、ごはんと注射のタイミング、低血糖のサイン")
+SRC_ICC_DM = ("International Cat Care「Diabetes mellitus in cats」", "https://icatcare.org/articles/diabetes-mellitus-in-cats", "打つ場所、打てたか分からないときは追加で打たない")
+SRC_VCA_DM_CAT = ("VCA Animal Hospitals「Diabetes Mellitus: Insulin Treatment in Cats」", "https://vcahospitals.com/know-your-pet/diabetes-mellitus-insulin-treatment-in-cats",
+                  "体のいろいろな場所を使う、打てたか分からないとき、食べてから打つ")
+SRC_VCA_DM_DOG = ("VCA Animal Hospitals「Diabetes Mellitus: Insulin Treatment in Dogs」", "https://vcahospitals.com/know-your-pet/diabetes-mellitus-insulin-treatment-in-dogs",
+                  "体のいろいろな場所を使う、打てたか分からないとき、食べてから打つ")
+SRC_AAHA = ("AAHA Diabetes Management Guidelines for Dogs and Cats（2018、2022更新）",
+            "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/diabetes/2018-aaha-diabetes-management-guidelines-2022-update.pdf",
+            "低血糖のサイン、食べないとき・吐いたときの対応を事前に獣医師と決めておくこと")
+SRC_ENV_BCS = ("環境省「飼い主のためのペットフード・ガイドライン」第4章", "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide_1808/pdf/6.pdf",
+               "5段階のBCS、体重を量る頻度と量り方")
+SRC_ENV_WATER = ("環境省「飼い主のためのペットフード・ガイドライン」第1章", "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide_1808/pdf/3.pdf",
+                 "飲む水の量はフード・気温・運動量で変わること、水の置き方")
+SRC_CORNELL = ("Cornell University College of Veterinary Medicine「Giving Your Cat Oral Medications」",
+               "https://www.vet.cornell.edu/hospitals/pharmacy/consumer-clinical-care-guidelines-animals/giving-your-cat-oral-medications",
+               "直接飲ませる手順、飲ませたあとの水（小さじ1杯・5〜6mL）、液体の薬の与え方")
+SRC_AUBURN = ("Auburn University Veterinary Clinic「Cats and Medications」",
+              "https://www.vetmed.auburn.edu/clinical-services/au-veterinary-clinic/cats-and-medications/",
+              "おやつで包むときの大きさ、主食に混ぜないこと、投薬器の入れ方、液体の薬を少しずつ与えること")
+SRC_WSAVA_CAT = ("WSAVA（世界小動物獣医師会）Body Condition Score 猫",
+                 "https://wsava.org/wp-content/uploads/2025/06/WSAVA_BCSCat_BCSCat_Nutrition_250612.pdf", "9段階の体型の見かた（要約して日本語にしています）")
+SRC_WSAVA_DOG = ("WSAVA（世界小動物獣医師会）Body Condition Score 犬",
+                 "https://wsava.org/wp-content/uploads/2025/06/WSAVA_BCSCat_BCSDog_Nutrition_250612.pdf", "9段階の体型の見かた（要約して日本語にしています）")
+SRC_WSAVA = ("WSAVA Global Nutrition Guidelines", "https://wsava.org/global-guidelines/global-nutrition-guidelines/", "体型の表の配布元")
+SRC_OSBORNE = ("Osborne CA. The ins and outs of polyuria and polydipsia in veterinary practice. dvm360",
+               "https://www.dvm360.com/view/ins-and-outs-polyuria-and-polydipsia-veterinary-practice", "1日あたりの飲水量の目安（犬 約90mL/kg、猫 約45mL/kg）")
+SRC_DAVIES = ("Davies Veterinary Specialists「Polydipsia in Dogs and Cats」",
+              "https://vetspecialists.co.uk/fact-sheets-post/polydipsia-in-dogs-and-cats-increased-drinking-fact-sheet/", "犬の飲水量の目安（教科書の範囲 20〜70mL/kg、100mL/kgを超えると明らかに多い）")
+
+
+def build_kusuri():
+    path = "/neko/kusuri/"
+    crumbs = [("猫", "/neko/"), ("薬の飲ませ方", path)]
+    qas = [("飲ませた直後に吐き出したら、もう一度あげていいですか？", "薬によって違うので、処方のときに聞いておくのがいちばんです。チェック表には「吐き出した」と書いておきます。"),
+           ("薬を砕いて、ごはんに混ぜてもいいですか？", "割ったり砕いたりできない薬や、食事と一緒にしないほうがいい薬があります。処方のときに聞いておくと安心です。"),
+           ("どうしても飲ませられません。", "無理を続けずに、病院に相談してみてください。薬の形（液体・小さい錠剤など）や回数を相談できる場合があります。チェック表で「飲めなかった日」を見せると、相談しやすくなります。"),
+           ("チェック表には何を書けばいいですか？", "飲めたら○、吐き出したら×、半分くらいなら△など、家族で決めた印で十分です。薬の名前と量は、処方の袋から書き写しておきます。"),
+           ("飲ませたあとの水は、どうやってあげますか？", "スポイトやシリンジ（針のない注射器）で、口の横から少しずつ入れます。水の代わりにごはんを少し食べさせる方法もあります。")]
+    faq_h, faq_ld = faq(qas)
+    body = "\n".join([
+        '<p class="intro">薬を飲ませるのが難しい猫さんは、少なくありません。<br>大学の動物病院が飼い主向けに出している資料をもとに、おうちで試しやすい方法をまとめました。飲ませたかどうかを残す、印刷できるチェック表もつけています。</p>',
+        guide_html([
+            ("処方のときに聞いておくと安心なこと", [
+                ("ごはんと一緒でいいか、空腹のときか", "薬によって、飲ませるタイミングが決まっていることがあります。"),
+                ("割る・砕く・食べ物に混ぜてもいいか", "割ったり砕いたりできない薬もあります。おやつに包む前に確認します。"),
+                ("吐き出したとき、飲めたか分からないときにどうするか", "もう一度あげていいかは、薬によって違います。先に聞いておくと、あわてずにすみます。"),
+                ("飲ませやすい形がないか", "液体、小さい錠剤など、ほかの形に変えられる場合があります。"),
+            ]),
+            ("おやつで包んで飲ませる", steps_html([
+                "やわらかいおやつや、薬を包むためのおやつで、錠剤をくるみます。大きさは<b>豆粒くらいまで</b>にすると飲み込みやすくなります。",
+                "いつものごはん（主食）には混ぜないようすすめる資料があります。おやつを使います。",
+                "薬によっては食べ物と一緒にしないほうがよいものもあるので、上の確認がすんでから包みます。"])),
+            ("直接飲ませる手順", steps_html([
+                "猫さんを呼ぶ前に、薬と水（スポイトやシリンジ）を全部用意しておきます。",
+                "動いてしまう子は、タオルで体と前足をやさしく包みます。",
+                "後ろか上から頭を支えて、あごが上を向くように、そっと頭を傾けます。",
+                "下あごを指で軽く下げて、錠剤を舌のできるだけ奥へ、すばやく入れます。投薬器（ピルガン）を使うときは、口の横の、牙のうしろから入れます。",
+                "口を閉じて、のどをやさしくなでるか、鼻先に軽く息を吹きかけると、飲み込みやすくなります。"])),
+            ("飲ませたあとは、水かごはんを少し", '<p class="intro">錠剤やカプセルが食道にとどまらないように、飲ませた直後に<b>小さじ1杯ほど（5〜6mL）の水</b>をスポイトなどで与えるよう、大学の資料はすすめています。水の代わりに、ごはんを少し食べさせる方法もあります。水以外の液体を使うときは、薬と合うかを確かめてから、とCornell大学の資料にあります。</p>'),
+            ("液体の薬は、少しずつ", steps_html([
+                "シリンジの先を、口の横の、下の歯のすぐうしろに入れます。",
+                "ゆっくり少しずつ押し出します。大人の猫が一度に飲み込めるのは0.5mLほどとされています。",
+                "飲み込んだのを確かめてから、続きを入れます。"])),
+        ]),
+        sec("投薬チェック表（印刷用）"),
+        '<p class="hint noprint">飲めたら○、吐き出したら×など、家族で決めた印をつけます。薬の名前と量は、処方の袋から書き写してください。</p>',
+        sheet_html([("薬1", 2), ("薬2", 2), ("薬3", 2), ("", 1)], ["朝", "夜"] * 3 + ["吐き出した・様子・メモ"],
+                   "薬1 <span>&nbsp;</span>　薬2 <span>&nbsp;</span>　薬3 <span>&nbsp;</span>（名前と量は処方どおりに書き写します）　印: ○飲めた ×吐き出した △半分くらい",
+                   label="投薬チェック表を印刷する（A4・1か月分）"),
+        '<div class="noprint">',
+        sec("アプリで記録する"),
+        appcard('お薬の時刻にお知らせして、飲ませたかをワンタップで記録できるアプリもあります。甲状腺のお薬なら <a href="/nyanko/">にゃん甲ノート</a>、腎臓病のお薬と皮下点滴なら <a href="/nyanjin/">にゃん腎ノート</a>。記録は無料・広告なし。'),
+        sec("よくある質問"), faq_h,
+        sources_html([SRC_CORNELL, SRC_AUBURN]),
+        '<p class="disclaimer">このページは、飼い主向けの資料をもとにした飲ませ方の紹介と、記録のための表です。薬の種類・量・回数・飲ませ方の判断はしません。かならず、かかりつけの獣医さんの指示に従ってください。</p>',
+        "</div>"])
+    ld = {"@context": "https://schema.org", "@type": "HowTo", "name": "猫に錠剤の薬を直接飲ませる手順", "inLanguage": "ja",
+          "step": [{"@type": "HowToStep", "text": x} for x in [
+              "薬と水（スポイトやシリンジ）を先に用意する", "動いてしまう子はタオルで体と前足を包む", "あごが上を向くように頭を傾ける",
+              "錠剤を舌の奥へすばやく入れる", "口を閉じてのどをなでる", "直後に小さじ1杯ほどの水かごはんを少し与える"]]}
+    write_page(path, "猫の薬の飲ませ方｜錠剤・液体のコツと投薬チェック表（印刷用）",
+               "猫に錠剤・カプセル・液体の薬を飲ませる方法を、大学の動物病院の飼い主向け資料をもとにまとめました。おやつで包むコツ、投薬器の使い方、直接飲ませる手順、飲ませたあとの水。投薬チェック表（A4・無料）つき。",
+               "猫の薬の飲ませ方と、投薬チェック表", "おやつで包む・直接飲ませる・飲ませたあとの水", body, crumbs=crumbs, color="kojosen",
+               extra_ld=[faq_ld, ld], article=True)
+
+
+BCS = {
+    "neko": [("1", "", "短毛の猫なら肋骨がはっきり見える。お腹は強く引き締まり、脂肪がない。腰の骨や骨盤がすぐ分かる。"),
+             ("2", "", "肋骨が見える。腰の骨がはっきり分かる。お腹の引き締まりが目立ち、脂肪がない。"),
+             ("3", "", "肋骨が、ほとんど脂肪なしにすぐ触れる。腰の骨がはっきり分かる。肋骨のうしろのくびれがはっきりしている。"),
+             ("4", "理想の範囲", "肋骨が、うすい脂肪ごしに触れる。くびれが分かる。お腹が少し引き締まっている。"),
+             ("5", "理想の範囲", "全体のバランスがよい。肋骨がわずかな脂肪ごしに触れる。肋骨のうしろにくびれが見えるが、目立ちすぎない。お腹の脂肪は少ない。"),
+             ("6", "", "肋骨が、少し多めの脂肪ごしに触れる。くびれとお腹の脂肪はあるが目立たない。お腹の引き締まりはない。"),
+             ("7", "", "肋骨が、脂肪で触りにくい。くびれが見えにくい。お腹が少し丸く、脂肪がついている。"),
+             ("8", "", "肋骨が触れない。くびれがない。お腹がはっきり丸く、腰のあたりにも脂肪がつく。"),
+             ("9", "", "肋骨が厚い脂肪で触れない。腰・顔・足にも脂肪がつく。お腹がふくらみ、くびれがない。")],
+    "inu": [("1", "", "肋骨・背骨・腰の骨が遠くからでも分かる。体脂肪が見当たらず、筋肉も明らかに落ちている。"),
+            ("2", "", "肋骨・背骨・腰の骨がはっきり見える。脂肪が触れない。筋肉が少し落ちている。"),
+            ("3", "", "肋骨がすぐ触れ、見えることもある。背骨の上側が見え、腰の骨が目立ってくる。くびれとお腹の引き締まりがはっきりしている。"),
+            ("4", "理想の範囲", "肋骨が、うすい脂肪ごしにすぐ触れる。上から見てくびれがすぐ分かる。お腹が引き締まっている。"),
+            ("5", "理想の範囲", "肋骨が、余分な脂肪なしに触れる。上から見ると肋骨のうしろにくびれ。横から見るとお腹が引き上がっている。"),
+            ("6", "", "肋骨が、少し多めの脂肪ごしに触れる。上から見たくびれは分かるが目立たない。お腹の引き締まりはある。"),
+            ("7", "", "肋骨が厚い脂肪で触りにくい。腰としっぽの付け根に脂肪がつく。くびれがほとんどない。"),
+            ("8", "", "肋骨が、強く押さないと触れない。腰としっぽの付け根に厚い脂肪。くびれも引き締まりもなく、お腹がふくらむことも。"),
+            ("9", "", "胸・背骨・しっぽの付け根に大量の脂肪。首や足にも脂肪がつく。くびれも引き締まりもなく、お腹がはっきりふくらむ。")],
+}
+
+
+def build_bcs():
+    for a in ("neko", "inu"):
+        an, pet = ANIMAL[a], PET[a]
+        path = "/%s/bcs/" % a
+        rows_h = "\n".join('    <tr%s><th>%s</th><td>%s</td></tr>' % (' class="ideal"' if t == "理想の範囲" else "", n, (("<b>%s</b>" % t) if t else "") + d)
+                           for n, t, d in BCS[a])
+        note6 = '<p class="aside">WSAVAの猫の表には「6は、年をとった猫などでは許容されることがある」という注があります。</p>' if a == "neko" else ""
+        qas = [("うちの子のスコアは、自分で決めていいですか？", "おうちでの見立ては目安です。ずれやすいので、診察のときに先生と一緒に確かめて、その点数を基準にすると続けやすくなります。"),
+               ("どのくらいの間隔で見ればいいですか？", "体重を量る日にあわせて、月に1回ほど見ると変化に気づきやすくなります。"),
+               ("理想の範囲から外れていたら、ごはんを減らせばいいですか？", "持病によって気をつけることが違うので、ごはんを変える前に病院で相談するのがおすすめです。環境省のガイドラインも、本格的なダイエットは獣医師の指導のもとで、としています。"),
+               ("毛が長くて、くびれが分かりません。", "見た目より、手で触った感じ（肋骨の触れ方、腰まわり）を中心に見ます。写真は、毛をなでつけて上と横から撮ると比べやすくなります。")]
+        faq_h, faq_ld = faq(qas)
+        body = "\n".join([
+            '<p class="intro">ボディコンディションスコア（BCS）は、体に脂肪がどのくらいついているかを、見た目と触った感じで9段階に分ける目安です。<br>世界小動物獣医師会（WSAVA）の表を、%sの体を見るときの言葉にしてまとめました。体重と一緒に残しておくと、変化を診察で伝えやすくなります。</p>' % pet,
+            sec("見るところは3つ"),
+            '<ul class="karte">\n'
+            '  <li><div><b>肋骨（触る）</b><p>胸の横を手のひらでやさしくなでて、肋骨がどのくらいの脂肪ごしに触れるかを確かめます。</p></div></li>\n'
+            '  <li><div><b>くびれ（上から見る）</b><p>真上から見て、肋骨のうしろに腰のくびれがあるかを見ます。</p></div></li>\n'
+            '  <li><div><b>お腹の線（横から見る）</b><p>横から見て、お腹が引き上がっているか、垂れているか、ふくらんでいるかを見ます。</p></div></li>\n'
+            "</ul>",
+            sec("%sの体型の早見表（9段階）" % an, "WSAVAの表では、4と5が理想の範囲です。数字が小さいほどやせ、大きいほど脂肪が多い側です。"),
+            '<div class="tablewrap"><table class="bcs">\n    <tr><th>点</th><td><b>見え方・触れ方</b></td></tr>\n%s\n</table></div>' % rows_h,
+            note6,
+            sec("環境省の資料は5段階"),
+            '<p class="intro">BCSには9段階と5段階があります。環境省の「飼い主のためのペットフード・ガイドライン」は5段階の表を載せていて、<b>BCS1 痩せ・BCS2 やや痩せ・BCS3 理想体重・BCS4 やや肥満・BCS5 肥満</b>としています。病院で言われた点数が何段階の表のものかを、あわせてメモしておくと、あとで比べやすくなります。</p>',
+            sec("体重の量り方"),
+            '<p class="intro">環境省のガイドラインは、体重を<b>週に1回ほど</b>量ることをすすめ、%sを抱いて体重計に乗り、自分の体重を引く方法を紹介しています。同じ体重計・同じ時間帯で量ると、変化が見やすくなります。</p>' % pet,
+            sec("記録のしかた"),
+            steps_html(["体重を量る日に、あわせてスコアをつけます（月に1回ほど）。",
+                        "上からと横から、同じ場所・同じ向きで写真を撮っておくと、あとで比べられます。",
+                        "診察のときに、先生にもスコアを見てもらい、ずれていれば先生の点数を基準にします。"]),
+            '<p class="aside">体重とスコアは、<a href="/%s/">病気ごとの記録のまとめ</a>にある記録表やアプリにも書いておけます。</p>' % a,
+            sec("よくある質問"), faq_h,
+            sources_html([SRC_WSAVA_CAT if a == "neko" else SRC_WSAVA_DOG, SRC_WSAVA, SRC_ENV_BCS]),
+            '<p class="disclaimer">このページは、体型を記録するための目安の紹介です。診断や、ごはんの量・内容の判断はしません。体重や体型が気になるときは、かかりつけの獣医さんにご相談ください。</p>'])
+        write_page(path, "%sのBCS（ボディコンディションスコア）早見表｜9段階・5段階の体型の見かた" % an,
+                   "%sの体型を見るBCS（ボディコンディションスコア）の早見表。肋骨の触れ方・上から見たくびれ・横から見たお腹の線を、WSAVAの9段階の表をもとに日本語でまとめました。環境省の5段階、体重の量り方、記録のしかたつき。" % an,
+                   "%sの体型の早見表（BCS）" % an, "肋骨・くびれ・お腹の線で、9段階", body,
+                   crumbs=[(an, "/%s/" % a), ("体型の早見表", path)], color="brand", extra_ld=[faq_ld], article=True)
+
+
+WATER_JS = """<script>
+(function(){
+  var f=document.getElementById('wcalc'), out=document.getElementById('wout');
+  function v(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isNaN(x)?null:x;}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var w=v('w'),p=v('put'),r=v('rest'),h=v('hrs')||24,ep=v('eput'),er=v('erest');
+    if(!w||w<=0||p==null||r==null){out.textContent='体重・入れた量・残った量を入れてください。';out.hidden=false;return;}
+    var ev=(ep!=null&&er!=null)?Math.max(0,ep-er):0, d=(p-r-ev)*24/h;
+    if(d<0){out.textContent='残った量が入れた量より多くなっています。数字を確かめてください。';out.hidden=false;return;}
+    out.innerHTML='1日あたり <strong>'+Math.round(d)+' mL</strong>、体重1kgあたり <strong>'+Math.round(d/w)+' mL</strong> です。'+(ev?'（蒸発分 '+Math.round(ev)+' mL を引いています）':'');
+    out.hidden=false;});
+})();
+</script>"""
+
+
+def build_insuiryo():
+    for a in ("neko", "inu"):
+        an, pet = ANIMAL[a], PET[a]
+        path = "/%s/insuiryo/" % a
+        if a == "neko":
+            ref = '<p class="intro">獣医学の資料では、猫の1日の飲水量はふつう<b>体重1kgあたり約45mLまで</b>とされ、これを超えると「飲む量が多い」と扱われることが多いとされています（Osborne）。ドライフードかウェットフードかでも、飲む量は大きく変わります。</p>'
+            weights, per = [2, 3, 4, 5, 6, 7], [("約45mL/kg", 45)]
+        else:
+            ref = '<p class="intro">獣医学の資料では、犬の1日の飲水量はふつう<b>体重1kgあたり約90mLまで</b>（Osborne）、教科書の範囲は20〜70mL/kgで、<b>100mL/kgを超えると明らかに多い</b>とされています（Davies）。資料によって幅があり、食事や運動、気温でも変わります。</p>'
+            weights, per = [3, 5, 10, 15, 20, 30], [("約90mL/kg", 90), ("100mL/kg", 100)]
+        th = "".join("<th>%s</th>" % x for x, _ in per)
+        trs = "\n".join("    <tr><th>%dkg</th>%s</tr>" % (w, "".join("<td>%s mL</td>" % format(w * k, ",") for _, k in per)) for w in weights)
+        table = '<div class="tablewrap"><table class="bcs wtab">\n    <tr><th>体重</th>%s</tr>\n%s\n</table></div>' % (th, trs)
+        qas = [("ウェットフードの水分も入れますか？", "このページの計算は、器から飲んだ水だけです。ウェットフードを食べている子は、器から飲む量が少なくなることがあります。食事の内容も一緒にメモしておくと、先生に伝わりやすくなります。"),
+               ("何頭も暮らしていて、1頭分が分かりません。", "器を分けられないときは、全体の量を記録しておき、そのことを先生に伝えます。"),
+               ("目安より多かったら、水を減らしたほうがいいですか？", "水を減らすのはやめておきましょう。飲む量が多い・急に変わったと感じたら、記録を持って受診すると話が早く進みます。"),
+               ("何日くらい測ればいいですか？", "1日だけだとばらつきが出やすいので、2〜3日続けて測ると、ふだんの量が分かりやすくなります。")]
+        faq_h, faq_ld = faq(qas)
+        body = "\n".join([
+            '<p class="intro">「最近よく水を飲む気がする」とき、量を数字で残しておくと、診察で伝えやすくなります。<br>家で%sの1日の飲水量を測る方法と、体重1kgあたりの量を出す計算、資料にある目安をまとめました。</p>' % pet,
+            sec("測り方"),
+            steps_html(["計量カップで、決まった量の水を器に入れます（例: 500mL）。量を書いておきます。",
+                        "同じ形の器にも同じ量を入れて、%sが届かない場所に置きます。これで蒸発した分が分かります。" % pet,
+                        "だいたい24時間後に、両方の器の残りを計量カップで量ります。",
+                        "ほかにも飲んでいる場所（別の器・お風呂場など）があれば、そちらも合わせます。",
+                        "2〜3日続けて測ると、ふだんの量が分かりやすくなります。"]),
+            sec("計算する"),
+            '<form id="wcalc" class="calc">'
+            '<label>体重<span><input id="w" inputmode="decimal" autocomplete="off"> kg</span></label>'
+            '<label>器に入れた量<span><input id="put" inputmode="decimal" autocomplete="off"> mL</span></label>'
+            '<label>器に残った量<span><input id="rest" inputmode="decimal" autocomplete="off"> mL</span></label>'
+            '<label>測った時間<span><input id="hrs" inputmode="decimal" autocomplete="off" value="24"> 時間</span></label>'
+            '<fieldset><legend>蒸発用の器（なくても計算できます）</legend>'
+            '<label>入れた量<span><input id="eput" inputmode="decimal" autocomplete="off"> mL</span></label>'
+            '<label>残った量<span><input id="erest" inputmode="decimal" autocomplete="off"> mL</span></label></fieldset>'
+            '<button class="btn" type="submit">1日の量を計算する</button>'
+            '<p id="wout" class="calc-out" role="status" hidden></p>'
+            '<p class="aside">入れた数字はこのページから送られず、保存もされません。</p></form>',
+            sec("資料にある、1日の飲水量の目安"), ref,
+            '<p class="intro">環境省の「飼い主のためのペットフード・ガイドライン」は、飲む水の量はフードの種類・気温・運動量で大きく変わるとしています。%s</p>'
+            % ("ドライフードを食べている猫には、飲み水を複数の場所に置くこともすすめています。" if a == "neko" else "ドライフードのときは、かならず新鮮な水をそばに置くよう書かれています。"),
+            sec("体重ごとの早見表", "資料の目安（体重1kgあたり）を、体重ごとの1日の量にしたものです。"),
+            table,
+            '<p class="aside">これは文献の目安を掛け算したもので、その子にとって多いか少ないかを判断するものではありません。</p>',
+            sec("記録しておくと、診察で役立つこと"),
+            '<ul class="karte">\n'
+            '  <li><div><b>測った日と、1日の量</b><p>計算した1日の量と、体重1kgあたりの量を、日付と一緒に。</p></div></li>\n'
+            '  <li><div><b>食事の内容</b><p>ドライ・ウェット・手作りなど。変えた日があれば、その日付も。</p></div></li>\n'
+            '  <li><div><b>おしっこの回数や量の変化</b><p>トイレの砂の固まりが大きい・多い、など気づいたこと。</p></div></li>\n'
+            '  <li><div><b>気温や、いつもと違ったこと</b><p>暑かった日、よく遊んだ日など。</p></div></li>\n'
+            "</ul>",
+            '<p class="aside">記録表やアプリは、<a href="/%s/">%sの持病と、おうちの記録</a>にまとめています。</p>' % (a, an),
+            sec("よくある質問"), faq_h,
+            sources_html([SRC_OSBORNE] + ([SRC_DAVIES] if a == "inu" else []) + [SRC_ENV_WATER]),
+            '<p class="disclaimer">このページは、飲んだ水の量を測って記録するための道具と、資料にある目安の紹介です。診断や、水の量の判断はしません。飲む量が気になるときは、記録を持ってかかりつけの獣医さんにご相談ください。</p>'])
+        ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "%sの飲水量の計算" % an, "url": BASE + path,
+              "applicationCategory": "HealthApplication", "operatingSystem": "Any", "inLanguage": "ja",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": ORG, "dateModified": TODAY}
+        write_page(path, "%sの飲水量の目安と測り方｜体重別の早見表と計算ツール" % an,
+                   "%sが1日に飲む水の量（飲水量）の目安と、家での測り方。体重1kgあたりの量を出す計算ツールと、獣医学の資料にある目安を体重別にした早見表つき。蒸発分の引き方、診察で伝えることも。無料・登録なし。" % an,
+                   "%sの飲水量の測り方と計算" % an, "1日に飲んだ水を、体重1kgあたりで", body,
+                   crumbs=[(an, "/%s/" % a), ("飲水量の測り方", path)], color="brand", extra_ld=[faq_ld, ld], scripts=WATER_JS, article=True)
 
 
 # ---------- 英語のページ ----------
@@ -1005,7 +1563,7 @@ def write_sitemap_and_llms():
     new = ["/"] + sorted(p for p in PAGES if p != "/")
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p in new:
-        lines.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, p, TODAY))
+        lines.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, p, NEW_LASTMOD[p]["date"]))
     for p in keep:
         lines.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>" % (BASE, p, EN_LASTMOD))
     lines.append("</urlset>")
@@ -1014,6 +1572,7 @@ def write_sitemap_and_llms():
     t = open(lp, encoding="utf-8").read()
     t = re.sub(r"最終更新 \d{4}-\d{2}-\d{2}", "最終更新 " + TODAY, t)
     open(lp, "w", encoding="utf-8", newline="\n").write(t)
+    json.dump(NEW_LASTMOD, open(LASTMOD_FILE, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=0, sort_keys=True)
 
 
 EN_LASTMOD = "2026-11-18"
@@ -1025,6 +1584,9 @@ if __name__ == "__main__":
     build_disease_hubs()
     build_sheets()
     build_counters()
+    build_kusuri()
+    build_bcs()
+    build_insuiryo()
     build_apps()
     build_library()
     build_en()

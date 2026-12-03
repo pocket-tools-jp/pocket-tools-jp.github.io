@@ -297,6 +297,44 @@ body.night .nav a:hover{background:#1c1312}
 
 html[lang="en"] body{line-height:1.7}
 
+/* ---- 読みもの・道具（2026-12） ---- */
+.sources{list-style:none;margin-top:12px;display:grid;gap:10px;font-size:14px}
+.sources a{font-weight:700;overflow-wrap:anywhere}
+.sources small{display:block;color:var(--muted);font-size:13px;line-height:1.7}
+.tablewrap{overflow-x:auto;margin-top:14px}
+table.bcs{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px;border:1px solid var(--line)}
+table.bcs th,table.bcs td{border-top:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.75}
+table.bcs th{width:3.2em;text-align:center;color:var(--ai);font-size:16px}
+table.bcs tr:first-child th,table.bcs tr:first-child td{background:var(--kinari);font-size:13.5px}
+table.bcs tr.ideal th,table.bcs tr.ideal td{background:var(--accent-soft)}
+table.bcs td b{display:block;font-size:13px;color:var(--ai)}
+table.wtab td,table.wtab th{text-align:center;width:auto}
+.calc{display:grid;gap:12px;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.calc label{display:grid;gap:4px;font-weight:700;font-size:14.5px;color:var(--ai)}
+.calc label span{font-weight:500;color:var(--muted)}
+.calc input{font:inherit;font-size:17px;width:7.5em;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;margin-right:6px;color:var(--ai)}
+.calc input:focus-visible{outline:3px solid var(--main);outline-offset:1px}
+.calc fieldset{border:1px dashed var(--line);border-radius:16px;padding:10px 14px 14px;display:grid;gap:10px}
+.calc legend{font-size:13.5px;color:var(--muted);padding:0 4px}
+.calc .btn{justify-self:start}
+.calc-out{font-size:16px;background:var(--accent-soft);border-radius:14px;padding:12px 14px}
+.sheet2{margin-top:18px}
+.s2h{font-weight:700;font-size:14px;margin-bottom:8px}
+.mapgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:640px){.mapgrid{grid-template-columns:300px 1fr}}
+.bodymap{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.maplist p{font-size:13px;color:#555;margin-bottom:6px}
+.maplist .ml{display:flex;gap:10px;align-items:flex-end;font-size:14px;color:#333}
+.maplist .ml span{flex:1;border-bottom:1px solid #999;min-height:24px}
+.maplist .memo{border:1px solid #999;border-radius:6px;min-height:110px}
+
+.toc{background:var(--kinari);border-radius:18px;padding:14px 18px;margin-top:28px;font-size:14.5px}
+.toc b{display:block;font-size:13.5px;color:var(--muted)}
+.toc ol{margin:6px 0 0 1.3em;display:grid;gap:2px}
+.toc a{display:inline-block;padding:5px 0}
+.updated{font-size:13px;color:var(--muted);margin-top:22px}
+h2[id]{scroll-margin-top:16px}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .faq summary::after{transition:none}
@@ -317,4 +355,8 @@ html[lang="en"] body{line-height:1.7}
   .sheet .top{margin-bottom:4px;font-size:11px}
   .legend{font-size:9.5px;margin-top:4px}
   .sheet th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet2{break-before:page;margin-top:0}
+  .mapgrid{grid-template-columns:90mm 1fr}
+  .bodymap{max-width:90mm}
+  .maplist .memo{min-height:60mm}
 }
