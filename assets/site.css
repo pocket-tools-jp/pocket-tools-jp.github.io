@@ -313,6 +313,8 @@ table.wtab td,table.wtab th{text-align:center;width:auto}
 .calc label{display:grid;gap:4px;font-weight:700;font-size:14.5px;color:var(--ai)}
 .calc label span{font-weight:500;color:var(--muted)}
 .calc input{font:inherit;font-size:17px;width:7.5em;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;margin-right:6px;color:var(--ai)}
+.calc select{font:inherit;font-size:17px;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:12px;color:var(--ai);background:#fff}
+.calc input.short{width:4.2em}
 .calc input:focus-visible{outline:3px solid var(--main);outline-offset:1px}
 .calc fieldset{border:1px dashed var(--line);border-radius:16px;padding:10px 14px 14px;display:grid;gap:10px}
 .calc legend{font-size:13.5px;color:var(--muted);padding:0 4px}
@@ -360,3 +362,8 @@ h2[id]{scroll-margin-top:16px}
   .bodymap{max-width:90mm}
   .maplist .memo{min-height:60mm}
 }
+.sheet td.f{text-align:left;padding-left:8px;width:34%;white-space:nowrap}
+.sheet tr.g td{background:var(--accent-soft);font-weight:700;text-align:left;padding-left:8px}
+@media print{.sheet tr.g td{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+table.brd th{width:34%;text-align:left;white-space:normal;font-size:14px}
+table.brd td:last-child{width:5.5em;white-space:nowrap;font-size:13px;color:var(--muted)}

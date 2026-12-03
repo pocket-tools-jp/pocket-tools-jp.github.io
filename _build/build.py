@@ -285,13 +285,19 @@ RELATED = {
              ("猫のインスリン注射の記録表", "/neko/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所を1か月分"),
              ("猫の薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順"),
              ("猫の体型の早見表（BCS）", "/neko/bcs/", "肋骨・くびれ・お腹の線で9段階"),
-             ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を、体重1kgあたりで")],
+             ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を、体重1kgあたりで"),
+             ("猫の年齢 人間換算", "/neko/nenrei/", "早見表と計算ツール。1歳で15歳、以降1年に4歳"),
+             ("猫のカロリー計算", "/neko/calorie/", "体重から1日に必要なカロリーとフードの量"),
+             ("猫の体重 平均と標準", "/neko/taiju/", "品種別・オスメス別と、子猫の週齢ごとの目安")],
     "inu": [("犬の呼吸数カウンター", "/inu/kokyusu/", "寝ているときの呼吸を30秒タップして数えます"),
             ("犬の呼吸数の記録表", "/inu/kokyusu/kirokuhyo/", "呼吸数を1か月分。印刷できます"),
             ("犬の皮下点滴の記録表", "/inu/jinzo/hika-tenteki-kirokuhyo/", "量と刺した場所を1か月分。印刷できます"),
             ("犬のインスリン注射の記録表", "/inu/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所を1か月分"),
             ("犬の体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で9段階"),
-            ("犬の飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を、体重1kgあたりで")],
+            ("犬の飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を、体重1kgあたりで"),
+            ("犬の年齢 人間換算", "/inu/nenrei/", "小型犬・中型犬・大型犬の早見表と計算ツール"),
+            ("犬のカロリー計算", "/inu/calorie/", "体重から1日に必要なカロリーとフードの量"),
+            ("犬種別の成犬の体重", "/inu/taiju/", "20犬種の標準体重と、量り方")],
 }
 
 
@@ -550,6 +556,14 @@ LIBRARY = [
     ("犬の体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見る", "inu"),
     ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測る方法と、体重1kgあたりの計算、資料の目安", "neko jinzo tonyo"),
     ("犬の飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を測る方法と、体重1kgあたりの計算、資料の目安", "inu jinzo tonyo"),
+    ("猫の年齢 人間換算", "/neko/nenrei/", "環境省の目安をもとにした早見表と計算ツール。何歳からシニアかも", "neko"),
+    ("犬の年齢 人間換算", "/inu/nenrei/", "小型犬・中型犬と大型犬に分けた早見表と計算ツール", "inu"),
+    ("猫のカロリー計算", "/neko/calorie/", "体重から1日に必要なカロリーとフードのグラム数。AAHAの計算式", "neko"),
+    ("犬のカロリー計算", "/inu/calorie/", "体重から1日に必要なカロリーとフードのグラム数。AAHAの計算式", "inu"),
+    ("猫の体重 平均と標準", "/neko/taiju/", "品種別・オスメス別の平均と、子猫の週齢ごとの体重", "neko"),
+    ("犬種別の成犬の体重", "/inu/taiju/", "登録の多い20犬種の標準体重（FCI・AKC）と量り方", "inu"),
+    ("離乳食の食材チェック表", "/kodomo/rinyushoku/check/", "はじめて食べた日・量・様子。アレルギー表示29品目つき（印刷用）", "kodomo allergy"),
+    ("離乳食の卵の進め方", "/kodomo/rinyushoku/tamago/", "卵黄から全卵へ。国のガイドの目安量と記録表", "kodomo allergy"),
 ]
 LIB_JS = """<script>
 (function(){
@@ -618,6 +632,9 @@ def build_animal_hubs():
             ("インスリン注射の記録表", "/neko/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所・食べた量を1か月分。印刷できます", None),
             ("呼吸数の記録表", "/neko/kokyusu/kirokuhyo/", "寝ているときの呼吸数を1か月分。印刷できます", None),
             ("飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+            ("年齢の人間換算", "/neko/nenrei/", "早見表と計算ツール。何歳からシニアかも", None),
+            ("カロリー計算", "/neko/calorie/", "体重から1日に必要なカロリーとフードの量", None),
+            ("体重の平均と標準", "/neko/taiju/", "品種別・オスメス別と、子猫の週齢ごとの目安", None),
         ]),
         sec("おうちケアの読みもの"),
         cards([
@@ -644,6 +661,9 @@ def build_animal_hubs():
             ("インスリン注射の記録表", "/inu/tonyo/insulin-kirokuhyo/", "朝夕の時刻・単位・場所・食べた量を1か月分。印刷できます", None),
             ("呼吸数の記録表", "/inu/kokyusu/kirokuhyo/", "寝ているときの呼吸数を1か月分。印刷できます", None),
             ("飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+            ("年齢の人間換算", "/inu/nenrei/", "小型犬・中型犬・大型犬の早見表と計算ツール", None),
+            ("カロリー計算", "/inu/calorie/", "体重から1日に必要なカロリーとフードの量", None),
+            ("犬種別の成犬の体重", "/inu/taiju/", "20犬種の標準体重と、量り方", None),
         ]),
         sec("おうちケアの読みもの"),
         cards([
@@ -659,6 +679,11 @@ def build_animal_hubs():
         sec("病気ごとの記録"),
         cards([
             ("子どもの食物アレルギー", "/kodomo/allergy/", "食べたもの・症状・負荷試験・自宅での摂取", None),
+        ]),
+        sec("離乳食の記録"),
+        cards([
+            ("離乳食の食材チェック表", "/kodomo/rinyushoku/check/", "はじめて食べた日・量・様子。アレルギー表示29品目つき。印刷できます", None),
+            ("離乳食の卵の進め方", "/kodomo/rinyushoku/tamago/", "卵黄から全卵へ。国のガイドの目安量と記録表", None),
         ]),
     ])
     write_page("/kodomo/", "子どもの持病とおうちの記録｜食物アレルギー",
@@ -1403,6 +1428,463 @@ def build_insuiryo():
                    crumbs=[(an, "/%s/" % a), ("飲水量の測り方", path)], color="brand", extra_ld=[faq_ld, ld], scripts=WATER_JS, article=True)
 
 
+# ---------- 年齢の人間換算（犬・猫） ----------
+SRC_ENV_AGE = ("環境省 パンフレット「健康で長〜く一緒に暮らすために！」p.7「人間の年齢に換算した犬・猫の年齢の目安」",
+               "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h2509a/07.pdf", "早見表と計算の数字（1〜17歳）")
+SRC_AAHA_DOG_LIFE = ("AAHA「2019 Canine Life Stage Guidelines」Canine life stage definitions",
+                     "https://www.aaha.org/resources/life-stage-canine-2019/canine-life-stage-definitions/", "犬のライフステージ（シニアは推定寿命の最後の25%）")
+SRC_AAHA_CAT_LIFE = ("AAHA/AAFP「2021 Feline Life Stage Guidelines」",
+                     "https://www.aaha.org/aaha-guidelines/2021-aahaaafp-feline-life-stage-guidelines/", "猫のライフステージ（子猫・若年・成猫・シニア）と受診の間隔")
+SRC_WANG = ("Wang T, et al. Quantitative Translation of Dog-to-Human Aging by Conserved Remodeling of the DNA Methylome. Cell Systems 2020",
+            "https://doi.org/10.1016/j.cels.2020.06.006", "「1年＝7年」ではないことを示した研究の例（ラブラドール）")
+
+# 環境省の表: 犬猫の年齢 -> (大型犬, 小・中型犬と猫)
+AGE_TABLE = [(n, 12 + 7 * (n - 1), 15 if n == 1 else 24 + 4 * (n - 2)) for n in range(1, 18)]
+
+NENREI_JS = """<script>
+(function(){
+  var f=document.getElementById('acalc'), out=document.getElementById('aout');
+  function num(id){var e=document.getElementById(id); if(!e)return 0; var x=parseFloat(String(e.value).replace(',','.')); return isNaN(x)?null:x;}
+  function human(age,big){ /* 環境省の表の決まり（1歳以降） */
+    if(big) return 12+7*(age-1);
+    return age<2 ? 15+9*(age-1) : 24+4*(age-2);
+  }
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var y=num('ay'), m=num('am')||0, s=document.getElementById('asize'), big=s&&s.value==='big';
+    if(y==null||y<0||m<0||m>11){out.textContent='年齢（歳）を入れてください。月は0〜11で入れます。';out.hidden=false;return;}
+    var age=y+m/12;
+    if(age<1){out.textContent='1歳未満は、もとにしている環境省の表にありません。1歳で人間の'+(big?'12':'15')+'歳ごろとされています。';out.hidden=false;return;}
+    var h=Math.round(human(age,big)), note=age>17?'（表は17歳まで。それより先は同じ増え方で延ばした目安です）':'';
+    out.innerHTML='人間でいうと <strong>約'+h+'歳</strong> です。'+note;
+    if(window.gtag)gtag('event','tool_use',{tool:'nenrei'});
+    out.hidden=false;});
+})();
+</script>"""
+
+
+def age_form(a):
+    size = ('<label>体の大きさ<span><select id="asize"><option value="small">小型犬・中型犬</option>'
+            '<option value="big">大型犬</option></select></span></label>') if a == "inu" else ""
+    return ('<form id="acalc" class="calc">'
+            '<label>年齢<span><input id="ay" class="short" inputmode="decimal" autocomplete="off"> 歳 '
+            '<input id="am" class="short" inputmode="numeric" autocomplete="off" placeholder="0"> か月</span></label>'
+            + size +
+            '<button class="btn" type="submit">人間の年齢にする</button>'
+            '<p id="aout" class="calc-out" role="status" hidden></p>'
+            '<p class="aside">入れた数字はこのページから送られず、保存もされません。</p></form>')
+
+
+def build_nenrei():
+    for a in ("inu", "neko"):
+        an, pet = ANIMAL[a], PET[a]
+        path = "/%s/nenrei/" % a
+        if a == "inu":
+            th = "<tr><th>犬の年齢</th><th>小型犬・中型犬</th><th>大型犬</th></tr>"
+            trs = "\n".join("    <tr><th>%d歳</th><td>%d歳</td><td>%d歳</td></tr>" % (n, s, b) for n, b, s in AGE_TABLE)
+            rule = ('<ul class="karte">\n'
+                    '  <li><div><b>小型犬・中型犬</b><p>1歳で15歳、2歳で24歳。そのあとは<b>1年に4歳ずつ</b>増えます。</p></div></li>\n'
+                    '  <li><div><b>大型犬</b><p>1歳で12歳。そのあとは<b>1年に7歳ずつ</b>増えます。大きい犬ほど、年のとり方が早いとされています。</p></div></li>\n'
+                    '</ul>\n<p class="aside">表には体重での区切りは書かれていません。ゴールデン・レトリーバーやラブラドール・レトリーバーのような体の大きい犬種は大型犬、迷うときは両方の数字を見ておくと目安になります。</p>')
+            stage = ('<p class="intro">アメリカ動物病院協会（AAHA）の2019年のガイドラインは、犬の一生を「子犬・若い成犬・成熟した成犬・シニア」などに分け、<b>シニアは推定寿命の最後の25%から</b>としています。寿命は犬種や体の大きさで違うため、何歳からシニアかは一律に決めていません。</p>'
+                     '<p class="intro">環境省のパンフレットも、7歳ごろを「シニアの年代になり栄養や健康管理により気を配るように」なる時期として紹介しています。</p>')
+            seven = ('<p class="intro">「犬の1年は人間の7年」という言い方がありますが、環境省の表では、小型犬・中型犬の1歳は人間の15歳、大型犬の1歳は12歳で、はじめの1〜2年で一気に大人になります。'
+                     'ラブラドール・レトリーバーの遺伝子の変化から年齢を比べた2020年の研究でも、単純な7倍ではなく、若いうちに早く進む曲線になると報告されています。</p>')
+            qas = [("小型犬と中型犬で違いはありますか？", "もとにしている環境省の表は、小型犬と中型犬を同じ欄にまとめています。体の大きさで年のとり方は違うとされるので、表はあくまで目安です。"),
+                   ("1歳未満の子犬は何歳くらいですか？", "環境省の表は1歳からです。1歳で人間の15歳（大型犬は12歳）ごろとされ、この1年で一気に大人の体になります。"),
+                   ("保護犬で、年齢が分かりません。", "動物病院では、歯の状態や体つきなどから年齢を推定してもらえます。推定の年齢をメモしておき、毎年の健康診断の数字と一緒に残すと、変化が分かりやすくなります。"),
+                   ("18歳以上は計算できますか？", "表は17歳までです。計算ツールでは、同じ増え方で延ばした目安を出しています。")]
+            title = "犬の年齢 人間換算｜小型犬・中型犬・大型犬の早見表と計算ツール"
+            desc = "犬の年齢を人間の年齢に換算する早見表と計算ツール。環境省の目安をもとに、小型犬・中型犬と大型犬に分けて1〜17歳を一覧にしました。「1年＝7年」は本当か、何歳からシニアか、年齢に合わせて残したい記録も。"
+            h1, tag = "犬の年齢 人間換算", "小型犬・中型犬・大型犬の早見表と計算"
+            srcs = [SRC_ENV_AGE, SRC_AAHA_DOG_LIFE, SRC_WANG]
+        else:
+            th = "<tr><th>猫の年齢</th><th>人間でいうと</th></tr>"
+            trs = "\n".join("    <tr><th>%d歳</th><td>%d歳</td></tr>" % (n, s) for n, b, s in AGE_TABLE)
+            rule = ('<ul class="karte">\n'
+                    '  <li><div><b>1歳で15歳、2歳で24歳</b><p>はじめの2年で、一気に大人になります。</p></div></li>\n'
+                    '  <li><div><b>そのあとは1年に4歳ずつ</b><p>3歳で28歳、10歳で56歳、15歳で76歳。表にない年齢も、この決まりで出せます。</p></div></li>\n'
+                    '</ul>')
+            stage = ('<p class="intro">アメリカ動物病院協会（AAHA）と全米猫獣医師協会（AAFP）の2021年のガイドラインは、猫の一生を年齢で4つに分けています。</p>'
+                     '<div class="tablewrap"><table class="bcs wtab">\n'
+                     '    <tr><th>段階</th><th>年齢</th></tr>\n'
+                     '    <tr><th>子猫</th><td>0〜1歳</td></tr>\n'
+                     '    <tr><th>若い成猫</th><td>1〜6歳</td></tr>\n'
+                     '    <tr><th>成猫</th><td>7〜10歳</td></tr>\n'
+                     '    <tr><th>シニア</th><td>10歳をこえてから</td></tr>\n'
+                     '</table></div>'
+                     '<p class="aside">同じガイドラインは、動物病院での健康診断を少なくとも年1回、シニアになったら半年に1回を目安にしています。シニアでも体の状態がよい猫は、成猫と同じに扱うこともあるとしています。</p>')
+            seven = ""
+            qas = [("1歳未満の子猫は何歳くらいですか？", "環境省の表は1歳からです。1歳で人間の15歳ごろとされ、この1年で一気に大人の体になります。"),
+                   ("保護猫で、年齢が分かりません。", "動物病院では、歯の状態や体つきなどから年齢を推定してもらえます。推定の年齢をメモしておき、毎年の健康診断の数字と一緒に残すと、変化が分かりやすくなります。"),
+                   ("外で暮らす猫は、年のとり方が違いますか？", "環境省の表には「品種や飼育環境等によって違ってきます」と注があります。表は目安として見てください。"),
+                   ("18歳以上は計算できますか？", "表は17歳までです。計算ツールでは、同じ1年に4歳ずつの増え方で延ばした目安を出しています。")]
+            title = "猫の年齢 人間換算｜早見表（1〜17歳）と計算ツール"
+            desc = "猫の年齢を人間の年齢に換算する早見表と計算ツール。環境省の目安（1歳で15歳、2歳で24歳、以降1年に4歳）をもとに一覧にしました。子猫・成猫・シニアの区切り、健康診断の間隔、年齢に合わせて残したい記録も。"
+            h1, tag = "猫の年齢 人間換算", "早見表と計算ツール"
+            srcs = [SRC_ENV_AGE, SRC_AAHA_CAT_LIFE]
+        faq_h, faq_ld = faq(qas)
+        rec = [("体重（月1回）", "同じ体重計・同じ時間帯で。少しずつの減り方は、見た目より数字で気づきます。", "/%s/bcs/" % a, "体型の早見表"),
+               ("飲んだ水の量", "急によく飲むようになったら、1日の量を測っておくと話が早く進みます。", "/%s/insuiryo/" % a, "飲水量の測り方と計算"),
+               ("寝ているときの呼吸数", "落ち着いているときの回数を、ふだんの値として残しておきます。", "/%s/kokyusu/" % a, "呼吸数カウンター"),
+               ("健康診断の数字", "腎臓・血糖などの検査の数字は、毎年並べると変化が見えます。", "/%s/" % a, "病気ごとの記録のまとめ")]
+        rec_h = '<ul class="karte">\n' + "\n".join('  <li><div><b>%s</b><p>%s <a href="%s">%s</a></p></div></li>' % x for x in rec) + "\n</ul>"
+        body = "\n".join([
+            '<p class="intro">%sの年齢を、人間の年齢にするとどのくらいかをまとめました。<br>環境省のパンフレットにある目安をもとにした早見表と、年齢を入れるだけの計算ツールです。</p>' % pet,
+            sec("計算する"), age_form(a),
+            sec("%sの年齢 早見表（1〜17歳）" % an, "環境省「人間の年齢に換算した犬・猫の年齢の目安」より。品種や飼育環境で違ってきます。"),
+            '<div class="tablewrap"><table class="bcs wtab">\n    %s\n%s\n</table></div>' % (th, trs),
+            sec("計算のしかた"), rule,
+            (sec("「犬の1年は人間の7年」は本当？") + seven) if seven else "",
+            sec("何歳からシニア？"), stage,
+            sec("年齢に合わせて残しておきたい記録"),
+            '<p class="intro">年を重ねると、体の変化はゆっくり進みます。若いうちから同じやり方で数字を残しておくと、変わり始めに気づきやすくなります。</p>',
+            rec_h,
+            sec("よくある質問"), faq_h,
+            sources_html(srcs),
+            '<p class="disclaimer">このページの換算は、資料にある目安です。%sの健康状態や寿命を判断するものではありません。体調が気になるときは、かかりつけの獣医さんにご相談ください。</p>' % pet])
+        ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "%sの年齢の人間換算" % an, "url": BASE + path,
+              "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ja",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": ORG}
+        write_page(path, title, desc, h1, tag, body, crumbs=[(an, "/%s/" % a), ("年齢の人間換算", path)], color="brand",
+                   extra_ld=[faq_ld, ld], scripts=NENREI_JS, article=True)
+
+
+# ---------- 1日に必要なカロリーの計算（犬・猫） ----------
+SRC_AAHA_NUT = ("AAHA「2021 Nutrition and Weight Management Guidelines for Dogs and Cats」Box 1 Energy Requirement Calculations",
+                "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf",
+                "RER＝体重(kg)の0.75乗×70、ライフステージ係数")
+
+# (表示名, 係数の下限, 上限)
+CAL_FACTORS = {
+    "neko": [("避妊・去勢した成猫", 1.2, 1.4), ("避妊・去勢していない成猫", 1.4, 1.6), ("あまり動かない・太りやすい成猫", 1.0, 1.0),
+             ("成長期の子猫", 2.5, 2.5)],
+    "inu": [("避妊・去勢した成犬", 1.4, 1.6), ("避妊・去勢していない成犬", 1.6, 1.8), ("あまり動かない・太りやすい成犬", 1.0, 1.2),
+            ("子犬（生後4か月未満）", 3.0, 3.0), ("子犬（生後4か月から大人になるまで）", 2.0, 2.0)],
+}
+
+CAL_JS = """<script>
+(function(){
+  var f=document.getElementById('kcalc'), out=document.getElementById('kout');
+  function num(id){var x=parseFloat(String(document.getElementById(id).value).replace(',','.')); return isNaN(x)?null:x;}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var w=num('kw'), fd=num('kfood'), o=document.getElementById('kstage').selectedOptions[0];
+    if(!w||w<=0||w>100){out.textContent='体重（kg）を入れてください。';out.hidden=false;return;}
+    var lo=parseFloat(o.getAttribute('data-lo')), hi=parseFloat(o.getAttribute('data-hi'));
+    var rer=70*Math.pow(w,0.75), a=Math.round(rer*lo), b=Math.round(rer*hi);
+    var kc=a===b?(a+' kcal'):(a+'〜'+b+' kcal');
+    var h='1日に必要なカロリーの目安は <strong>'+kc+'</strong> です。<br><small>安静時のエネルギー（RER）'+Math.round(rer)+' kcal × 係数 '+(lo===hi?lo:lo+'〜'+hi)+'</small>';
+    if(fd&&fd>0){var ga=Math.round(a/fd*100), gb=Math.round(b/fd*100); h+='<br>このフード（100gあたり'+fd+' kcal）なら、1日 <strong>'+(ga===gb?ga:ga+'〜'+gb)+' g</strong> ほどです。<small>（おやつの分は含みません）</small>';}
+    out.innerHTML=h; out.hidden=false;
+    if(window.gtag)gtag('event','tool_use',{tool:'calorie'});});
+})();
+</script>"""
+
+
+def build_calorie():
+    for a in ("neko", "inu"):
+        an, pet = ANIMAL[a], PET[a]
+        path = "/%s/calorie/" % a
+        facs = CAL_FACTORS[a]
+        opts = "".join('<option data-lo="%s" data-hi="%s">%s</option>' % (lo, hi, n) for n, lo, hi in facs)
+        form = ('<form id="kcalc" class="calc">'
+                '<label>体重<span><input id="kw" class="short" inputmode="decimal" autocomplete="off"> kg</span></label>'
+                '<label>今の様子<span><select id="kstage">%s</select></span></label>'
+                '<label>フードのカロリー（なくても計算できます）<span>100gあたり <input id="kfood" class="short" inputmode="decimal" autocomplete="off"> kcal</span></label>'
+                '<button class="btn" type="submit">1日のカロリーを計算する</button>'
+                '<p id="kout" class="calc-out" role="status" hidden></p>'
+                '<p class="aside">入れた数字はこのページから送られず、保存もされません。</p></form>') % opts
+        weights = [2.5, 3, 3.5, 4, 4.5, 5, 6, 7] if a == "neko" else [2, 3, 5, 7, 10, 15, 20, 30]
+        n0, lo0, hi0 = facs[0]
+        trs = "\n".join("    <tr><th>%skg</th><td>%d kcal</td><td>%d〜%d kcal</td></tr>"
+                        % (("%g" % w), round(70 * w ** 0.75), round(70 * w ** 0.75 * lo0), round(70 * w ** 0.75 * hi0)) for w in weights)
+        fac_rows = "\n".join("    <tr><th>%s</th><td>%s</td></tr>" % (n, ("%g" % lo) if lo == hi else "%g〜%g" % (lo, hi)) for n, lo, hi in facs)
+        qas = [("計算した量を、そのまま与えればいいですか？", "計算はスタートの目安です。AAHAのガイドラインも、体重と体型（BCS）を見ながら量を調整するとしています。2〜4週間ごとに体重を量って、増えたり減ったりしていれば少しずつ見直します。"),
+               ("室内飼いで、あまり動きません。", "ガイドラインには「室内で動きの少ない子は、表より少ないカロリーでよいことがある」と注があります。「あまり動かない・太りやすい」を選ぶか、体重の変化を見ながら調整してください。"),
+               ("持病があって、療法食を食べています。", "療法食や持病がある子は、病院で指示された量が優先です。このページの計算は、健康な子の目安です。"),
+               ("ダイエット中のカロリーも計算できますか？", "減量中の量は、目標体重の決め方も含めて病院で相談するのがおすすめです。このページでは、減量用の係数は使っていません。"),
+               ("おやつはどのくらいまで？", "おやつのカロリーも1日の合計に入ります。おやつを多くあげた日は、その分をメモしておくと、体重が変わったときに原因を考えやすくなります。")]
+        faq_h, faq_ld = faq(qas)
+        body = "\n".join([
+            '<p class="intro">%sが1日に必要なカロリーの目安を、体重から計算します。<br>アメリカ動物病院協会（AAHA）のガイドラインの計算式をもとにしています。フードのカロリーを入れると、1日のグラム数も出ます。</p>' % pet,
+            sec("計算する"), form,
+            sec("計算のしかた"),
+            steps_html(["安静時に必要なエネルギー（RER）を出します。<b>RER ＝ 体重(kg)の0.75乗 × 70</b>",
+                        "今の様子に合わせた係数をかけます。<b>1日に必要なカロリー ＝ RER × 係数</b>",
+                        "フードの袋にある「100gあたりのカロリー」で割ると、1日のグラム数になります。"]),
+            sec("係数の一覧（AAHA）"),
+            '<div class="tablewrap"><table class="bcs wtab">\n    <tr><th>今の様子</th><th>係数</th></tr>\n%s\n</table></div>' % fac_rows,
+            '<p class="aside">妊娠中・授乳中、減量中の係数は、このページでは扱っていません。</p>',
+            sec("体重ごとの早見表", "%s の場合です。" % n0),
+            '<div class="tablewrap"><table class="bcs wtab">\n    <tr><th>体重</th><th>RER</th><th>1日の目安</th></tr>\n%s\n</table></div>' % trs,
+            sec("量を決めたら、体重で確かめる"),
+            '<p class="intro">計算はあくまでスタートです。同じ体重計で月に1〜2回量り、体型の早見表（BCS）とあわせて見ると、今の量が合っているかが分かります。</p>',
+            '<ul class="karte">\n'
+            '  <li><div><b>体重</b><p>同じ体重計・同じ時間帯で。<a href="/%s/bcs/">体型の早見表（BCS）</a>も一緒に。</p></div></li>\n'
+            '  <li><div><b>食べた量</b><p>フードをはかりで量ると、日ごとのばらつきが分かります。</p></div></li>\n'
+            '  <li><div><b>おやつ・トッピング</b><p>1日の合計に入るので、あげた日はメモを。</p></div></li>\n'
+            '</ul>' % a,
+            '<p class="aside">体重や食べた量は、<a href="/%s/">病気ごとの記録のまとめ</a>にある記録表やアプリにも残せます。</p>' % a,
+            sec("よくある質問"), faq_h,
+            sources_html([SRC_AAHA_NUT]),
+            '<p class="disclaimer">このページの計算は、健康な%sのカロリーの目安です。持病がある・療法食を食べている・減量中の子は、病院の指示を優先してください。ごはんの量や内容の判断はしません。</p>' % pet])
+        ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "%sのカロリー計算" % an, "url": BASE + path,
+              "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ja",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "publisher": ORG}
+        write_page(path, "%sのカロリー計算｜1日に必要なカロリーとフードの量（体重別の早見表つき）" % an,
+                   "%sが1日に必要なカロリーを体重から計算するツール。AAHA（アメリカ動物病院協会）の計算式（RER×係数）をもとに、避妊・去勢の有無や%sの時期に合わせて出します。フードのカロリーを入れると1日のグラム数も。体重別の早見表つき。" % (an, "子猫" if a == "neko" else "子犬"),
+                   "%sのカロリー計算" % an, "1日に必要なカロリーと、フードの量", body,
+                   crumbs=[(an, "/%s/" % a), ("カロリー計算", path)], color="brand", extra_ld=[faq_ld, ld], scripts=CAL_JS, article=True)
+
+
+# ---------- 子ども: 離乳食の食材チェック表・卵の進め方 ----------
+SRC_CFA_GUIDE = ("こども家庭庁「授乳・離乳の支援ガイド」（2019年改定版）",
+                 "https://www.cfa.go.jp/policies/boshihoken/junyuu", "開始の時期、1さじずつ、卵黄から全卵へ、離乳の進め方の目安（p.30〜34）")
+SRC_CFA_START = ("こども家庭庁「離乳スタートガイド」",
+                 "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/6790a829-15c7-49d3-9156-9e40e8d9c20c/20921f30/20230401_policies_boshihoken_junyuu_05.pdf",
+                 "卵はしっかり加熱したものを卵黄から、少量で様子をみながら")
+SRC_CAA_ALLERGY = ("消費者庁「アレルギー表示について（令和8年4月時点）」",
+                   "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/assets/food_labeling_cms204_260401_01.pdf",
+                   "表示義務9品目・表示推奨20品目（2026年4月1日改正）")
+SRC_JSPACI_EGG = ("日本小児アレルギー学会「鶏卵アレルギー発症予防に関する提言」（2017年）",
+                  "https://www.jspaci.jp/uploads/2017/06/teigen20170616.pdf", "湿疹のある赤ちゃんは、医師の管理のもとで")
+SRC_ALLERGY_PORTAL = ("アレルギーポータル（日本アレルギー学会）「食物アレルギー」", "https://allergyportal.jp/knowledge/food/",
+                      "医師の指示なしに、原因と疑われる食べ物を自宅で試さない")
+
+ALLERGY_MUST = ["えび", "カシューナッツ", "かに", "くるみ", "小麦", "そば", "卵", "乳", "落花生（ピーナッツ）"]
+ALLERGY_REC = ["アーモンド", "あわび", "いか", "いくら", "オレンジ", "キウイフルーツ", "牛肉", "ごま", "さけ", "さば", "大豆",
+               "鶏肉", "バナナ", "ピスタチオ", "豚肉", "マカダミアナッツ", "もも", "やまいも", "りんご", "ゼラチン"]
+FIRST_FOODS = [
+    ("穀類", ["おかゆ（米）", "うどん", "食パン", "そうめん", "オートミール"]),
+    ("野菜・いも", ["にんじん", "かぼちゃ", "じゃがいも", "さつまいも", "だいこん", "かぶ", "キャベツ", "ほうれんそう", "こまつな", "トマト", "ブロッコリー", "たまねぎ"]),
+    ("果物", ["りんご", "バナナ", "みかん", "いちご"]),
+    ("たんぱく質", ["豆腐", "しらす", "たい・ひらめ（白身魚）", "固ゆでの卵黄", "全卵", "鶏ささみ", "鮭", "納豆", "きな粉", "ヨーグルト（無糖）", "牛乳（加熱して料理に）", "チーズ"]),
+]
+
+
+def food_sheet(groups, cols, cls=""):
+    th = "".join("<th>%s</th>" % c for c in ["食材"] + cols)
+    rows = []
+    for g, items in groups:
+        rows.append('      <tr class="g"><td colspan="%d">%s</td></tr>' % (len(cols) + 1, g))
+        rows += ['      <tr><td class="f">%s</td>%s</tr>' % (x, "<td></td>" * len(cols)) for x in items]
+    return "\n".join(['<div class="sheet%s">' % cls, '  <div class="top">名前 <span>&nbsp;</span></div>',
+                      "  <table>", "      <tr>%s</tr>" % th, "\n".join(rows), "  </table>", "</div>"])
+
+
+def build_rinyushoku():
+    col = "allergy"
+    # 1) 食材チェック表
+    path = "/kodomo/rinyushoku/check/"
+    cols = ["はじめての日", "量", "様子・気になったこと"]
+    s1 = food_sheet(FIRST_FOODS, cols)
+    s2 = food_sheet([("表示義務（9品目）", ALLERGY_MUST), ("表示推奨（20品目）", ALLERGY_REC)], cols, " sheet2")
+    qas = [("どの順番で進めればいいですか？", "「授乳・離乳の支援ガイド」では、おかゆから始め、慣れたらじゃがいもや野菜・果物、さらに慣れたら豆腐・白身魚・固ゆでした卵黄へと、種類を増やしていく流れが紹介されています。チェック表の並びも、この流れに近い順にしています。"),
+           ("新しい食材は、1日にいくつまで？", "ガイドでは、新しい食品は離乳食用のスプーンで1さじずつ与えて、様子をみながら量を増やすとしています。1回に1つずつにすると、何が合わなかったのかが分かりやすくなります。"),
+           ("アレルギーが心配なので、卵や小麦は遅らせたほうがいいですか？", "ガイドには、離乳の開始や特定の食べ物を始める時期を遅らせても、食物アレルギーの予防になるという科学的な根拠はないと書かれています。湿疹がある・すでに診断を受けているお子さんは、主治医の先生と相談しながら進めてください。"),
+           ("表示推奨の20品目も、全部食べさせたほうがいいですか？", "表示推奨の一覧は、加工食品のラベルにどの食材が書かれるかの決まりです。食べさせる順番や、全部を試す必要があるという意味ではありません。家庭の食事に出てくるものから、チェックに使ってください。"),
+           ("食べたあと、気になる様子があったら？", "自己判断で続けたり量を増やしたりせず、受診してください。食べた時刻・量・出た症状と時刻・写真があると、伝えやすくなります。")]
+    faq_h, faq_ld = faq(qas)
+    body = "\n".join([
+        '<p class="intro noprint">離乳食で、はじめて食べた食材と日付・量・様子をチェックする表です。A4で2枚。1枚目はよく使う食材、2枚目は加工食品のアレルギー表示の対象になっている29品目（2026年4月の改正後）です。</p>',
+        '<div class="printbar noprint"><button class="btn" type="button" onclick="window.print()">チェック表を印刷する（A4・2枚）</button></div>',
+        s1, s2,
+        '<div class="noprint">',
+        sec("使い方"),
+        steps_html(["はじめての食材は、1さじから。食べた日と量を書きます。",
+                    "食べたあとの様子（口のまわり・皮ふ・きげん・便など）で気づいたことを、そのまま書きます。何もなければ「なし」で十分です。",
+                    "受診のときは、この表を持っていくと、何をいつ食べたかがすぐ伝わります。"]),
+        sec("アレルギー表示の29品目（2026年4月から）"),
+        '<p class="intro">消費者庁の決まりで、加工食品のラベルに必ず書かれるのが<b>表示義務の9品目</b>、できるだけ書くようすすめられているのが<b>表示推奨の20品目</b>です。2026年4月1日の改正で、カシューナッツが表示義務に、ピスタチオが表示推奨に加わりました（それまでに作られた商品などのための、2年間の経過措置があります）。</p>',
+        '<ul class="karte">\n  <li><div><b>表示義務（9品目）</b><p>%s</p></div></li>\n  <li><div><b>表示推奨（20品目）</b><p>%s</p></div></li>\n</ul>' % ("、".join(ALLERGY_MUST), "、".join(ALLERGY_REC)),
+        sec("はじめての食材を試すときの、ちょっとしたコツ"),
+        '<ul class="karte">\n'
+        '  <li><div><b>1回に1つ</b><p>新しい食材を同じ日にいくつも試さないと、様子が変わったときに原因を考えやすくなります。</p></div></li>\n'
+        '  <li><div><b>受診できる時間帯に</b><p>何かあってもすぐ病院にかかれる、平日の日中に試すと安心です。</p></div></li>\n'
+        '  <li><div><b>気になったら写真</b><p>口のまわりや皮ふの赤みは、時間がたつと消えることがあります。写真と時刻を残しておくと伝えやすくなります。</p></div></li>\n'
+        '</ul>',
+        sec("スマートフォンで残すなら"),
+        appcard('はじめて食べたものの記録や、症状・負荷試験の経過は、<a href="/arekko/">アレルギーっ子ノート</a>でも残せます。'),
+        sec("よくある質問"), faq_h,
+        sources_html([SRC_CFA_GUIDE, SRC_CAA_ALLERGY, SRC_ALLERGY_PORTAL]),
+        '<p class="disclaimer">このチェック表は、食べたものを記録するための道具です。食べさせる時期・量・順番の判断はしません。湿疹がある・食物アレルギーと診断されている・心配な症状がある場合は、主治医の先生の指示に従ってください。</p>',
+        "</div>"])
+    write_page(path, "離乳食 食材チェック表（印刷用PDF）｜はじめて食べた食材とアレルギー表示29品目",
+               "離乳食ではじめて食べた食材の日付・量・様子をチェックする、印刷用の表（A4・2枚）。よく使う食材と、2026年4月改正後のアレルギー表示29品目（義務9・推奨20、カシューナッツ・ピスタチオを含む）の一覧つき。無料・登録なし。",
+               "離乳食の食材チェック表", "はじめて食べた日・量・様子を、A4の表に", body,
+               crumbs=[("子ども", "/kodomo/"), ("離乳食の食材チェック表", path)], color=col, extra_ld=[faq_ld], article=True,
+               related=[("離乳食の卵の進め方", "/kodomo/rinyushoku/tamago/", "卵黄から全卵へ。ガイドの目安量と記録表"),
+                        ("子どもの食物アレルギーと、おうちの記録", "/kodomo/allergy/", "食べたもの・症状・負荷試験の経過")])
+
+    # 2) 卵の進め方
+    path = "/kodomo/rinyushoku/tamago/"
+    rec_cols = ["日付", "時刻", "卵の形", "量", "様子・気になったこと"]
+    trs = "\n".join('      <tr><td class="d">%d</td>%s</tr>' % (i, "<td></td>" * len(rec_cols)) for i in range(1, 25))
+    rec = "\n".join(['<div class="sheet">', '  <div class="top">名前 <span>&nbsp;</span></div>', "  <table>",
+                     "      <tr><th>回</th>%s</tr>" % "".join("<th>%s</th>" % c for c in rec_cols), trs, "  </table>",
+                     '  <p class="legend">卵の形の例: 固ゆでの卵黄／固ゆでの卵白／全卵（固ゆで・炒り卵など）／卵を使った加工品</p>', "</div>"])
+    stage = ('<div class="tablewrap"><table class="bcs wtab">\n'
+             '    <tr><th>時期</th><th>1回あたりの目安</th></tr>\n'
+             '    <tr><th>離乳初期<br><small>生後5〜6か月ごろ</small></th><td>つぶした豆腐・白身魚・<b>卵黄</b>などを試してみる（量の数字はなし）</td></tr>\n'
+             '    <tr><th>離乳中期<br><small>7〜8か月ごろ</small></th><td><b>卵黄1〜全卵1/3</b></td></tr>\n'
+             '    <tr><th>離乳後期<br><small>9〜11か月ごろ</small></th><td><b>全卵1/2</b></td></tr>\n'
+             '    <tr><th>離乳完了期<br><small>12〜18か月ごろ</small></th><td><b>全卵1/2〜2/3</b></td></tr>\n'
+             '</table></div>'
+             '<p class="aside">「授乳・離乳の支援ガイド」の「離乳の進め方の目安」より。たんぱく質は、卵・魚・肉・豆腐・乳製品のうち1つを使う場合の量で、ガイドは「あくまでも目安であり、子どもの食欲や成長・発達の状況に応じて調整する」としています。</p>')
+    qas = [("卵黄は、どのくらい加熱すればいいですか？", "こども家庭庁の「離乳スタートガイド」は、卵はしっかり加熱したものを卵黄から始める、としています。ガイド本文にも「固ゆでした卵黄」とあります。"),
+           ("いつ卵白に進めばいいですか？", "ガイドの目安表では、離乳中期（7〜8か月ごろ）の量が「卵黄1〜全卵1/3」となっていて、卵黄から全卵へ進む流れが示されています。進め方に迷うときや、湿疹があるお子さんは、主治医の先生に相談してください。"),
+           ("湿疹があるのですが、卵を始めていいですか？", "日本小児アレルギー学会の提言は、湿疹（アトピー性皮膚炎）のある赤ちゃんについて、医師の管理のもとで卵を始めることをすすめています。自己判断で始める前に、主治医の先生に相談してください。"),
+           ("卵アレルギーと言われています。この表で進めていいですか？", "すでに診断されている・疑われている場合は、このページの目安ではなく、主治医の先生の指示に従ってください。自宅で食べる量を決めるときも、先生の指示が基本です。記録表は、その経過を残すのに使えます。"),
+           ("食べたあと、口のまわりが赤くなりました。", "それ以上食べさせず、様子を見ながら受診を考えてください。息苦しそう・ぐったりしている・くり返し吐くなどのときは、すぐに救急を受診してください。時刻と写真を残しておくと伝えやすくなります。")]
+    faq_h, faq_ld = faq(qas)
+    body = "\n".join([
+        '<p class="intro noprint">離乳食の卵は、<b>しっかり加熱した卵黄から始めて、全卵へ</b>進めるのが、国のガイドで示されている流れです。<br>「授乳・離乳の支援ガイド」の目安量と、試した日・量・様子を書ける記録表（A4）をまとめました。</p>',
+        '<div class="noprint">',
+        sec("国のガイドにある、卵の進め方"),
+        steps_html(["離乳食に慣れて、おかゆ・野菜・豆腐や白身魚などを食べられるようになったら、<b>固ゆでした卵黄</b>を少量から。",
+                    "様子をみながら、少しずつ量を増やします。",
+                    "卵黄に慣れたら、<b>全卵</b>へ進めます（ガイドの表では、離乳中期に「卵黄1〜全卵1/3」）。"]),
+        sec("時期ごとの目安量（1回あたり）"), stage,
+        sec("アレルギーが心配なとき"),
+        '<p class="intro">ガイドには、卵などを始める時期を遅らせても、食物アレルギーの予防になるという科学的な根拠はない、と書かれています。一方で、<b>湿疹がある赤ちゃんや、すでに食物アレルギーと診断されている・疑われている場合は、主治医の先生の指示のもとで進める</b>ことが大切です。日本小児アレルギー学会の提言も、湿疹のある赤ちゃんの卵は医師の管理のもとで、としています。</p>',
+        "</div>",
+        sec("卵の記録表（印刷用）"),
+        '<div class="printbar noprint"><button class="btn" type="button" onclick="window.print()">卵の記録表を印刷する（A4）</button></div>',
+        rec,
+        '<div class="noprint">',
+        sec("記録のコツ"),
+        '<ul class="karte">\n'
+        '  <li><div><b>卵の形と量を具体的に</b><p>「固ゆで卵黄 小さじ1/2」「卵白 1さじ」など、形と量をそのまま書きます。</p></div></li>\n'
+        '  <li><div><b>時刻</b><p>食べた時刻と、気になる様子が出た時刻を書くと、受診のときに伝わりやすくなります。</p></div></li>\n'
+        '  <li><div><b>受診できる時間帯に</b><p>新しい形や量を試すのは、すぐ病院にかかれる平日の日中が安心です。</p></div></li>\n'
+        '</ul>',
+        sec("スマートフォンで残すなら"),
+        appcard('卵を含む食べたものや、症状・負荷試験と自宅での摂取の経過は、<a href="/arekko/">アレルギーっ子ノート</a>でも残せます。'),
+        sec("よくある質問"), faq_h,
+        sources_html([SRC_CFA_GUIDE, SRC_CFA_START, SRC_JSPACI_EGG, SRC_ALLERGY_PORTAL]),
+        '<p class="disclaimer">このページは、国のガイドにある目安と、記録表の紹介です。食べさせる時期や量の判断はしません。湿疹がある・食物アレルギーと診断されている・心配な症状がある場合は、主治医の先生の指示に従ってください。</p>',
+        "</div>"])
+    write_page(path, "離乳食の卵の進め方｜卵黄から全卵へのスケジュール（目安量）と記録表",
+               "離乳食の卵は、しっかり加熱した卵黄から始めて全卵へ。こども家庭庁「授乳・離乳の支援ガイド」の時期ごとの目安量（中期 卵黄1〜全卵1/3、後期 全卵1/2、完了期 全卵1/2〜2/3）と、試した日・量・様子を書ける印刷用の記録表（A4）。",
+               "離乳食の卵の進め方", "卵黄から全卵へ。ガイドの目安量と記録表", body,
+               crumbs=[("子ども", "/kodomo/"), ("離乳食の卵の進め方", path)], color=col, extra_ld=[faq_ld], article=True,
+               related=[("離乳食の食材チェック表", "/kodomo/rinyushoku/check/", "はじめて食べた日・量・様子。アレルギー表示29品目つき"),
+                        ("子どもの食物アレルギーと、おうちの記録", "/kodomo/allergy/", "食べたもの・症状・負荷試験の経過")])
+
+
+# ---------- 体重の目安（猫・犬） ----------
+SRC_KIENZLE = ("Kienzle E, Moik K. A pilot study of the body weight of pure-bred client-owned adult cats. Br J Nutr 2011",
+               "https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/pilot-study-of-the-body-weight-of-purebred-clientowned-adult-cats/AE1E83F87E2C8921C8D0A38D40C0DC2B",
+               "理想体型（BCS5）の猫の、品種別・オスメス別の平均体重")
+SRC_MURPHY = ("Murphy BA, et al. Frontiers in Veterinary Science 2023", "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2023.1241080/full",
+              "成猫の理想体重は2〜7kgと幅がある")
+SRC_JFMS_KITTEN = ("Assessment of body weight for age determination in kittens. J Feline Med Surg 2019", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10814655",
+                   "子猫の週齢ごとの実測体重、「1か月で約450g」の目安と、その限界")
+SRC_FCI = ("FCI（国際畜犬連盟）犬種標準", "https://www.fci.be/en/Nomenclature/", "犬種ごとの体重・体高の規定（JKCはFCIに加盟）")
+SRC_AKC = ("AKC（アメリカンケネルクラブ）犬種標準", "https://www.akc.org/expert-advice/dog-breeds/", "FCIに体重の規定がない犬種の参考値")
+SRC_JKC_REG = ("ジャパンケネルクラブ「犬種別犬籍登録頭数」2025年", "https://www.jkc.or.jp/archives/enrollment/", "掲載する犬種の選び方（登録の多い順）")
+
+CAT_BREEDS = [("メインクーン", 6.1, 4.8), ("サイベリアン", 5.3, 4.1), ("ノルウェージャン・フォレスト・キャット", 5.1, 3.9),
+              ("ブリティッシュ・ショートヘア", 5.1, 3.6), ("ラグドール", 4.8, 4.2), ("バーマン", 4.3, 3.5), ("ソマリ", 4.2, 3.1),
+              ("ロシアンブルー", 4.2, 2.9), ("ペルシャ", 4.1, 3.1), ("アビシニアン", 4.1, 2.8), ("エキゾチック・ショートヘア", 4.0, 2.9),
+              ("シャム／オリエンタル", 3.4, 2.9), ("血統のない猫（ヨーロピアン・ショートヘア）", 4.3, 3.4)]
+KITTEN = [("生まれたとき", "約110g"), ("2週", "約300g"), ("4週（1か月）", "約480g"), ("6週", "約660g"), ("8週（2か月）", "約0.9〜1.0kg"),
+          ("10週", "約1.2kg"), ("12週（3か月）", "約1.5kg"), ("14週", "約1.7kg"), ("16週（4か月）", "約1.9kg"), ("20週（5か月）", "約2.2kg")]
+# (犬種, 体重, 出どころ)
+DOG_BREEDS = [("トイ・プードル", "体重の規定なし（体高24〜28cm）", "FCI"),
+              ("チワワ", "1〜3kg（理想1.5〜2.5kg）", "FCI"),
+              ("ミニチュア・ダックスフンド", "FCIは規定なし（胸囲で区分）。AKCは約5kg（11ポンド）以下", "FCI・AKC"),
+              ("ポメラニアン", "FCIは数値なし。AKCは約1.4〜3.2kg（3〜7ポンド）", "FCI・AKC"),
+              ("ミニチュア・シュナウザー", "約4〜8kg", "FCI"),
+              ("マルチーズ", "3〜4kg", "FCI"),
+              ("フレンチ・ブルドッグ", "オス9〜14kg、メス8〜13kg", "FCI"),
+              ("ヨークシャー・テリア", "3.2kgまで", "FCI"),
+              ("シー・ズー", "4.5〜8kg（理想4.5〜7.5kg）", "FCI"),
+              ("ゴールデン・レトリーバー", "FCIは規定なし。AKCはオス約29〜34kg、メス約25〜29kg", "FCI・AKC"),
+              ("パグ", "理想6.3〜8.1kg", "FCI"),
+              ("ウェルシュ・コーギー・ペンブローク", "オス10〜12kg、メス9〜11kg", "FCI"),
+              ("ボーダー・コリー", "体重の規定なし（体高 オス53cm前後）", "FCI"),
+              ("柴", "FCIは規定なし。AKCの平均の目安はオス約10kg、メス約8kg", "FCI・AKC"),
+              ("キャバリア・キング・チャールズ・スパニエル", "5.4〜8kg", "FCI"),
+              ("パピヨン", "2.5kg未満の区分と、オス2.5〜4.5kg・メス2.5〜5kgの区分", "FCI"),
+              ("ラブラドール・レトリーバー", "FCIは規定なし。AKCはオス約29〜36kg、メス約25〜32kg", "FCI・AKC"),
+              ("ジャック・ラッセル・テリア", "体高5cmにつき1kg（体高25cmで約5kg）", "FCI"),
+              ("ビーグル", "体重の規定なし（体高33〜40cm）", "FCI"),
+              ("秋田", "体重の規定なし（体高 オス67cm・メス61cm前後）", "FCI")]
+
+
+def build_taiju():
+    # 猫
+    a, an, pet = "neko", "猫", "猫さん"
+    path = "/neko/taiju/"
+    btr = "\n".join("    <tr><th>%s</th><td>%.1fkg</td><td>%.1fkg</td></tr>" % b for b in CAT_BREEDS)
+    ktr = "\n".join("    <tr><th>%s</th><td>%s</td></tr>" % k for k in KITTEN)
+    qas = [("うちの子は平均より重いのですが、太りすぎですか？", "体重だけでは決められません。骨格の大きさで理想の体重は変わるので、体型の早見表（BCS）で肋骨の触れ方やくびれを見るのが基本です。論文でも、平均4kgを一律の基準にするのは適切ではないとされています。"),
+           ("理想の体重は、どうやって決めればいいですか？", "体型が理想の範囲（BCS5前後）のときの体重を、その子の基準にするのが分かりやすい方法です。健康診断のときに、先生と一緒に確かめておくと安心です。"),
+           ("子猫の体重から、月齢は分かりますか？", "論文では、体重で月齢を推定できるのはおよそ生後10週までで、それ以降は個体差が大きくなるとされています。"),
+           ("体重はどのくらいの間隔で量ればいいですか？", "環境省のガイドラインは週に1回ほどを目安にしています。少しずつの変化は見た目では気づきにくいので、日付と一緒に残しておくと比べやすくなります。")]
+    faq_h, faq_ld = faq(qas)
+    body = "\n".join([
+        '<p class="intro">成猫の理想の体重は<b>2〜7kgほど</b>と幅があり、品種・オスかメスか・骨格で大きく変わります。<br>理想体型（BCS5）の猫を量った研究の平均と、子猫の週齢ごとの体重をまとめました。</p>',
+        sec("血統のない猫の平均体重"),
+        '<p class="intro">ドイツで理想体型（BCS5）の猫を量った研究では、血統のない猫（ヨーロピアン・ショートヘア）の平均は<b>オス約4.3kg、メス約3.4kg</b>でした。どの品種でも、オスのほうがはっきり重い結果です。</p>',
+        sec("品種別の平均体重（理想体型の猫）", "Kienzle & Moik（2011）より。量った頭数が少ない品種は外しています。"),
+        '<div class="tablewrap"><table class="bcs wtab">\n    <tr><th>品種</th><th>オス</th><th>メス</th></tr>\n%s\n</table></div>' % btr,
+        '<p class="aside">キャットショーと動物病院に来た猫を量った値で、去勢・避妊の有無でも差があります（例: オスのメインクーンは未去勢6.3kg、去勢済み4.9kg）。</p>',
+        sec("子猫の体重の目安（週齢ごと）", "子猫を実際に量った研究の平均です。"),
+        '<div class="tablewrap"><table class="bcs wtab">\n    <tr><th>週齢</th><th>平均体重</th></tr>\n%s\n</table></div>' % ktr,
+        '<p class="aside">「生後1か月ごとに約450g（1ポンド）増える」という目安がよく使われますが、同じ論文は、体重で月齢が分かるのはおよそ10週までとしています。</p>',
+        sec("体重の量り方"),
+        steps_html(["%sを抱いて体重計に乗り、自分の体重を引きます（環境省のガイドラインの方法）。" % pet,
+                    "同じ体重計・同じ時間帯（ごはんの前など）で量ると、変化が見やすくなります。",
+                    "週に1回ほど量って、日付と一緒に残します。"]),
+        sec("体重と一緒に見たいこと"),
+        '<ul class="karte">\n'
+        '  <li><div><b>体型（BCS）</b><p>肋骨の触れ方・くびれ・お腹の線。<a href="/neko/bcs/">体型の早見表</a></p></div></li>\n'
+        '  <li><div><b>食べた量とカロリー</b><p><a href="/neko/calorie/">カロリー計算</a>で、今のごはんの量の目安を確かめられます。</p></div></li>\n'
+        '  <li><div><b>飲んだ水の量</b><p>体重が減ってきたときは、水の量も一緒に。<a href="/neko/insuiryo/">飲水量の測り方</a></p></div></li>\n'
+        '</ul>',
+        '<p class="aside">体重を毎日・毎週つけるなら、<a href="/neko/">病気ごとの記録のまとめ</a>にあるアプリや記録表も使えます。</p>',
+        sec("よくある質問"), faq_h,
+        sources_html([SRC_KIENZLE, SRC_JFMS_KITTEN, SRC_MURPHY, SRC_ENV_BCS]),
+        '<p class="disclaimer">このページの数字は、研究で量った猫の平均です。その子の体重が多いか少ないかを判断するものではありません。体重の増減が気になるときは、記録を持ってかかりつけの獣医さんにご相談ください。</p>'])
+    write_page(path, "猫の体重 平均と標準｜品種別・オスメス別の表と子猫の週齢別体重",
+               "猫の平均体重・標準体重の目安。理想体型（BCS5）の猫を量った研究から、血統のない猫（オス約4.3kg・メス約3.4kg）と品種別・オスメス別の平均、子猫の週齢ごとの体重をまとめました。体重の量り方と、体型（BCS）との見方も。",
+               "猫の体重 平均と標準", "品種別・オスメス別と、子猫の週齢ごとの目安", body,
+               crumbs=[("猫", "/neko/"), ("猫の体重", path)], color="brand", extra_ld=[faq_ld], article=True)
+
+    # 犬
+    path = "/inu/taiju/"
+    dtr = "\n".join("    <tr><th>%s</th><td>%s</td><td>%s</td></tr>" % d for d in DOG_BREEDS)
+    qas = [("犬種標準の体重から外れていたら、太りすぎ・やせすぎですか？", "犬種標準は、ドッグショーなどで基準にする「その犬種らしい姿」の決まりで、健康のための体重ではありません。同じ犬種でも骨格で理想の体重は変わるので、体型の早見表（BCS）とあわせて見るのが基本です。"),
+           ("トイ・プードルやビーグルに体重の数字がないのはなぜですか？", "FCIの犬種標準は、犬種によって体重ではなく体高（肩までの高さ）で決めています。その場合は体重の数字が書かれていません。"),
+           ("ミックス犬の理想の体重は？", "親の犬種から決めるのは難しいので、体型が理想の範囲（BCS4〜5）のときの体重を、その子の基準にするのが分かりやすい方法です。健康診断のときに先生と確かめておくと安心です。"),
+           ("体重はどのくらいの間隔で量ればいいですか？", "環境省のガイドラインは週に1回ほどを目安にしています。小型犬は抱っこして一緒に乗り、自分の体重を引く方法が使えます。")]
+    faq_h, faq_ld = faq(qas)
+    body = "\n".join([
+        '<p class="intro">日本で登録の多い犬種について、犬種標準（FCI、一部はAKC）にある成犬の体重をまとめました。<br>犬種標準は「その犬種らしい姿」の決まりで、健康のための理想体重とは別のものです。その子の理想は、体型（BCS）とあわせて見てください。</p>',
+        sec("犬種別の成犬の体重（犬種標準）", "ジャパンケネルクラブの2025年の登録頭数が多い順に並べています。"),
+        '<div class="tablewrap"><table class="bcs brd">\n    <tr><th>犬種</th><td><b>体重（標準）</b></td><td><b>出どころ</b></td></tr>\n%s\n</table></div>' % dtr,
+        '<p class="aside">ジャパンケネルクラブ（JKC）はFCIに加盟していて、犬種標準は基本的にFCIのものです。AKCの値はポンドからの換算です。</p>',
+        sec("体重の量り方"),
+        steps_html(["小型犬は、抱っこして体重計に乗り、自分の体重を引きます（環境省のガイドラインの方法）。",
+                    "大きな犬は、動物病院やペットショップの体重計を借りると正確です。",
+                    "同じ体重計・同じ時間帯で、週に1回ほど量って、日付と一緒に残します。"]),
+        sec("体重と一緒に見たいこと"),
+        '<ul class="karte">\n'
+        '  <li><div><b>体型（BCS）</b><p>肋骨の触れ方・くびれ・お腹の線。<a href="/inu/bcs/">体型の早見表</a></p></div></li>\n'
+        '  <li><div><b>食べた量とカロリー</b><p><a href="/inu/calorie/">カロリー計算</a>で、今のごはんの量の目安を確かめられます。</p></div></li>\n'
+        '  <li><div><b>年齢</b><p><a href="/inu/nenrei/">年齢の人間換算</a>。シニアになったら、体重の変化を少しこまめに。</p></div></li>\n'
+        '</ul>',
+        '<p class="aside">体重を毎日・毎週つけるなら、<a href="/inu/">病気ごとの記録のまとめ</a>にあるアプリや記録表も使えます。</p>',
+        sec("よくある質問"), faq_h,
+        sources_html([SRC_FCI, SRC_AKC, SRC_JKC_REG, SRC_ENV_BCS]),
+        '<p class="disclaimer">このページの数字は、犬種標準に書かれている値です。その子の体重が多いか少ないかを判断するものではありません。体重の増減が気になるときは、記録を持ってかかりつけの獣医さんにご相談ください。</p>'])
+    write_page(path, "犬種別の成犬の体重一覧｜トイプードル・チワワ・柴など20犬種の標準体重",
+               "日本で登録の多い20犬種（トイ・プードル、チワワ、ミニチュア・ダックスフンド、ポメラニアン、柴など）の成犬の体重を、犬種標準（FCI・AKC）から一覧にしました。体重の量り方と、体型（BCS）との見方も。",
+               "犬種別の成犬の体重", "犬種標準にある体重と、量り方", body,
+               crumbs=[("犬", "/inu/"), ("犬種別の体重", path)], color="brand", extra_ld=[faq_ld], article=True)
+
+
 # ---------- 英語のページ ----------
 def en_nav(ja_href):
     return '  <nav class="nav" aria-label="Language"><a href="%s" lang="ja">日本語</a></nav>' % ja_href
@@ -1587,6 +2069,10 @@ if __name__ == "__main__":
     build_kusuri()
     build_bcs()
     build_insuiryo()
+    build_nenrei()
+    build_calorie()
+    build_rinyushoku()
+    build_taiju()
     build_apps()
     build_library()
     build_en()
