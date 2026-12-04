@@ -8,7 +8,7 @@
 - 英語のアプリページ3本と英語のカウンターもここで作る（中身は apps_data.py の EN_APPS）。
 - 英語のプライバシー・サポート・獣医さん向け資料は作らない（手書きのまま）。
 """
-import hashlib, html as _html, json, os, re, sys
+import datetime, hashlib, html as _html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from apps_data import APPS, EN_APPS  # noqa: E402
@@ -17,7 +17,7 @@ BASE = "https://omamorikarte.com"
 SITE = "おまもりカルテ"
 OPERATOR = "おまもりカルテ"
 ORG = {"@type": "Organization", "name": OPERATOR, "alternateName": "Omamori Karte", "url": BASE + "/"}
-TODAY = "2026-12-02"
+TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GA = "G-S0J031RBH2"
 
@@ -86,6 +86,26 @@ SPRITE = """<svg class="sprite" aria-hidden="true" focusable="false">
 <symbol id="ic-sheet" viewBox="0 0 40 40">
 <rect x="8" y="4" width="24" height="32" rx="3" style="fill:#fff;stroke:#4A3F35;stroke-width:2.4"/>
 <path d="M8 13H32M16 13V36M13 20H28M13 26H28M13 31H28" style="fill:none;stroke:#4A3F35;stroke-width:1.6;stroke-opacity:.55"/>
+</symbol>
+<symbol id="ic-calc" viewBox="0 0 40 40">
+<rect x="9" y="4" width="22" height="32" rx="4" style="fill:#FFF3DD;stroke:#4A3F35;stroke-width:2.4"/>
+<rect x="13" y="8" width="14" height="7" rx="1.5" style="fill:#fff;stroke:#4A3F35;stroke-width:1.6"/>
+<g style="fill:#4A3F35;fill-opacity:.6"><circle cx="15" cy="21" r="1.7"/><circle cx="20" cy="21" r="1.7"/><circle cx="25" cy="21" r="1.7"/><circle cx="15" cy="26" r="1.7"/><circle cx="20" cy="26" r="1.7"/><circle cx="25" cy="26" r="1.7"/><circle cx="15" cy="31" r="1.7"/><circle cx="20" cy="31" r="1.7"/></g>
+<circle cx="25" cy="31" r="1.9" style="fill:#E9A04B"/>
+</symbol>
+<symbol id="ic-scale" viewBox="0 0 40 40">
+<rect x="5" y="12" width="30" height="23" rx="7" style="fill:#E6F0E8;stroke:#4A3F35;stroke-width:2.4"/>
+<path d="M12 23A8 8 0 0 1 28 23" style="fill:none;stroke:#4A3F35;stroke-width:2"/>
+<path d="M20 23L24.5 17.5" style="fill:none;stroke:#E37465;stroke-width:2.6;stroke-linecap:round"/>
+<circle cx="20" cy="23" r="1.8" style="fill:#4A3F35"/>
+</symbol>
+<symbol id="ic-pill" viewBox="0 0 40 40">
+<g transform="rotate(-40 20 20)"><rect x="6" y="14" width="28" height="12" rx="6" style="fill:#fff;stroke:#4A3F35;stroke-width:2.4"/>
+<path d="M20 15.2H12A4.8 4.8 0 0 0 12 24.8H20Z" style="fill:#F5C9C1"/><path d="M20 14V26" style="stroke:#4A3F35;stroke-width:2"/></g>
+</symbol>
+<symbol id="ic-egg" viewBox="0 0 40 40">
+<path d="M20 5C13.5 5 9 15.5 9 23A11 11 0 0 0 31 23C31 15.5 26.5 5 20 5Z" style="fill:#FFF6E2;stroke:#4A3F35;stroke-width:2.4"/>
+<circle cx="20" cy="24" r="5.2" style="fill:#F4C14F"/>
 </symbol>
 </svg>"""
 
@@ -239,6 +259,10 @@ PUBLISHED = {
     "/neko/kokyusu/": "2026-11-30", "/inu/kokyusu/": "2026-11-30",
     "/neko/jinzo/hika-tenteki-kirokuhyo/": "2026-11-30", "/inu/jinzo/hika-tenteki-kirokuhyo/": "2026-11-30",
     "/neko/tonyo/insulin-kirokuhyo/": "2026-11-30", "/inu/tonyo/insulin-kirokuhyo/": "2026-11-30",
+    "/neko/kokyusu/kirokuhyo/": "2026-12-03", "/inu/kokyusu/kirokuhyo/": "2026-12-03", "/neko/kusuri/": "2026-12-03",
+    "/neko/bcs/": "2026-12-03", "/inu/bcs/": "2026-12-03", "/neko/insuiryo/": "2026-12-03", "/inu/insuiryo/": "2026-12-03",
+    "/inu/nenrei/": "2026-12-04", "/neko/nenrei/": "2026-12-04", "/neko/calorie/": "2026-12-04", "/inu/calorie/": "2026-12-04",
+    "/kodomo/rinyushoku/check/": "2026-12-04", "/kodomo/rinyushoku/tamago/": "2026-12-04", "/neko/taiju/": "2026-12-04", "/inu/taiju/": "2026-12-04",
 }
 LASTMOD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
 try:
@@ -388,8 +412,10 @@ def row_icon(href):
         return '<img src="/img/app/%s.webp" width="38" height="38" alt="" loading="lazy">' % slug
     if "kokyu" in href or "counter" in href:
         return '<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-counter"/></svg>'
-    if "kirokuhyo" in href:
-        return '<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-sheet"/></svg>'
+    for keys, ic in ((("kirokuhyo", "rinyushoku/check"), "sheet"), (("nenrei", "calorie", "insuiryo"), "calc"),
+                     (("bcs", "taiju"), "scale"), (("kusuri",), "pill"), (("tamago",), "egg")):
+        if any(k in href for k in keys):
+            return '<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-%s"/></svg>' % ic
     return ""
 
 
