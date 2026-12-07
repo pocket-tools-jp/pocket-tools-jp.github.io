@@ -986,13 +986,12 @@ def build_sheets():
         suffix = "" if a == "neko" else "（犬）"
         icc = "International Cat Care" if a == "neko" else "International Cat Care（猫向けの資料）"
         fluid_tips = ["<b>輸液を温めておく。</b>ぬるま湯を入れたボウルに5〜10分つけて温められる、と説明されています（%s）。" % icc,
-                      "<b>輸液のバッグは高いところに吊るす。</b>頭より1mほど上が目安とされています（VCA）。",
+                      "<b>輸液のバッグは高いところに吊るす。</b>" + ("猫さんより90cmほど上が目安とされています（Zoetis）。" if a == "neko" else "体より60cm以上高いところが目安とされています（PetMD）。"),
                       "<b>なでる・声をかける・おやつで気をそらす。</b>終わるまでの数分のあいだ、ごはんやおやつで気をそらす方法が紹介されています（%s）。" % icc]
         if a == "neko":
-            fluid_tips += ["<b>居場所を決める。</b>洗濯かご、キャリーの下半分、厚い毛布の上など、体がおさまる場所を使う方法が紹介されています（VCA）。一人でするときは、両手が空くので助けになります。",
-                           "<b>針をつけずに練習しておく。</b>同じ場所・同じごほうびで、流れに慣れてもらいます（VCA）。"]
+            fluid_tips += ["<b>居場所を決める。</b>箱・キャリー・洗面台など、体がおさまる場所を使う方法が紹介されています（The Cat Doctor）。一人でするときは、両手が空くので助けになります。"]
         else:
-            fluid_tips += ["<b>皮膚をアルコールで拭く必要は、ふつうはない</b>と説明されています（VCA）。においや冷たさを嫌がる子もいます。"]
+            fluid_tips += ["<b>刺す場所は、毎回変える。</b>同じ場所に続けて入れないよう説明されています（PetMD）。2枚目の図に書いておくと、順番を確かめられます。"]
         app_j = ('スマートフォンで記録して、刺した場所の順番や量をグラフと一緒に残したい方は、<a href="/nyanjin/">にゃん腎ノート</a>（猫の腎臓病の記録アプリ）もあります。<br><a href="/neko/jinzo/hika-tenteki-qa/">皮下点滴の困りごとQ&amp;Aへ</a>　<a href="/neko/jinzo/">猫の腎臓病の記録のまとめへ</a>'
                  if a == "neko" else
                  '<a href="/inu/jinzo/">犬の腎臓病の記録のまとめへ</a><br>犬の腎臓病のための専用アプリは、いま準備を検討しています。')
@@ -1011,7 +1010,7 @@ def build_sheets():
              ("うまく入らなかった日は、どう書けばいいですか？", "入った量と「途中で抜けた」「嫌がって中断した」などをそのまま書いておきます。"),
              ("印刷すると何枚になりますか？", "1枚目が1か月分の記録表、2枚目が刺した場所のメモです。2枚目は最初に1回書けば、毎月使い回せます。")],
             label="記録表と場所のメモを印刷する（A4・2枚）",
-            sources=[SRC_ICC_FLUID, SRC_VCA_FLUID_CAT] + ([SRC_VCA_FLUID_DOG] if a == "inu" else []),
+            sources=[SRC_ICC_FLUID] + ([SRC_ZOETIS_FLUID, SRC_CATDOCTOR] if a == "neko" else []) + [SRC_PETMD_FLUID],
             second=map_page("cat" if a == "neko" else "dog", "刺した場所"),
             guide=[
                 ("記録しておくと、診察で役立つこと", [
@@ -1025,8 +1024,8 @@ def build_sheets():
                  '<p class="intro">飼い主向けの資料では、次のように説明されています。</p>'
                  + '<ul class="karte">\n' + "\n".join("  <li><div><b>%s</b><p>%s</p></div></li>" % x for x in [
                      ("首のうしろ〜肩甲骨のあたり", ("%sは、首のうしろの皮膚をつまみ上げ、できた「テント」の中に針を入れる、と説明しています。" % icc)
-                      + "VCAは、背中の真ん中の、肩甲骨の高さを挙げています。"),
-                     ("腰のあたり（背中の真ん中から少し左右）", "VCAは、別の場所として腰骨の高さを挙げています。"),
+                      + ("Zoetisも、背中の肩甲骨のあいだがいちばん多いと説明しています。" if a == "neko" else "PetMDは、背中の皮膚の、左右の肩甲骨のあたりから挙げています。")),
+                     ("背中の、肩甲骨から腰までのあいだ", "PetMDは、犬も猫も、左右の肩甲骨から左右の腰までの背中の皮膚を使い、毎回場所を変えると説明しています。"),
                      ("何か所に分けるかは、獣医さんが決める", "量・回数・1か所か何か所かは、獣医療チームが指示するものとされています（%s）。教わった場所を、2枚目の図に書いておきます。" % icc),
                  ]) + "\n</ul>"),
                 ("落ち着いてする・一人でするときの工夫", steps_html(fluid_tips)),
@@ -1034,7 +1033,7 @@ def build_sheets():
                 ("病院に確認・連絡するよう、資料に書かれていること", [
                     ("次の点滴の時間になっても、前の液がはっきり残っている", "足す前に、獣医療チームに確認するよう書かれています（%s）。" % icc),
                     ("刺した場所の腫れが引かない。かたい・熱い・痛がる", "すぐに相談するよう書かれています（%s）。" % icc),
-                    ("輸液がにごっている・色が変わっている", "そのバッグは使わないよう書かれています（VCA）。"),
+                    ("輸液がにごっている・色が変わっている", "そのバッグは使わないよう書かれています（%s）。" % icc),
                 ]),
                 ("続けるためのコツ", steps_html([
                     "時間をだいたい決めておくと、%sも家族も流れに慣れやすくなります。" % pet,
@@ -1058,11 +1057,11 @@ def build_sheets():
             app_t,
             [("インスリンの単位は、どう決めますか？", "単位は病院で指示されたものを書きます。この記録表は、打った単位を残しておくためのものです。"),
              ("打つ場所は、どこがいいですか？", "資料で説明されている場所は、上の「インスリンを打つ場所」にまとめました。病院で教わった場所を2枚目の図に書いておくと、順番を記録できます。"),
-             ("食べなかったときは、どうすればいいですか？", "AAHAのガイドラインは、食べないとき・吐いたときの対応を前もって病院と決めておくようすすめています。記録表には、食べた量をそのまま書いておきます。"),
-             ("打ったかどうか分からなくなったときは？", "飼い主向けの資料は、追加で打たず、次の回をいつもの時刻に打つよう説明しています（VCA）。打ったらすぐ記録表に書く習慣にしておくと、こうした迷いを減らせます。"),
+             ("食べなかったときは、どうすればいいですか？", "米国動物病院協会（AAHA）の飼い主向け資料は、獣医師の指示がないかぎり、食べていないときは打たずに病院へ電話するよう書いています。対応を前もって病院と決めておくと慌てません。記録表には、食べた量をそのまま書いておきます。"),
+             ("打ったかどうか分からなくなったときは？", "飼い主向けの資料は、打てたか分からないときに2回目を打たないよう説明しています（International Cat Care）。打ちすぎるより、1回抜けるほうがよいとされています。気になるときは病院に電話してください。打ったらすぐ記録表に書く習慣にしておくと、こうした迷いを減らせます。"),
              ("印刷すると何枚になりますか？", "1枚目が1か月分の記録表、2枚目が打った場所のメモです。2枚目は最初に1回書けば、毎月使い回せます。")],
             label="記録表と場所のメモを印刷する（A4・2枚）",
-            sources=([SRC_CORNELL_DM, SRC_ICC_DM, SRC_VCA_DM_CAT] if a == "neko" else [SRC_VCA_DM_DOG]) + [SRC_AAHA],
+            sources=([SRC_CORNELL_DM, SRC_ICC_DM] if a == "neko" else [SRC_VETSULIN_DOG, SRC_ICC_DM]) + [SRC_AAHA_OWNER, SRC_AAHA],
             second=map_page("cat" if a == "neko" else "dog", "打った場所"),
             guide=[
                 ("記録しておくと、診察で役立つこと", [
@@ -1075,23 +1074,26 @@ def build_sheets():
                 ("インスリンを打つ場所は、資料ではどう説明されているか",
                  '<p class="intro">飼い主向けの資料では、次のように説明されています。</p>'
                  + '<ul class="karte">\n' + "\n".join("  <li><div><b>%s</b><p>%s</p></div></li>" % x for x in [
-                     ("肩〜肩甲骨のあいだの、ゆるい皮膚", "Cornell大学 Feline Health Center と International Cat Care は、肩甲骨のあいだのゆるい皮膚をつまんで皮下に打つ、と説明しています。"
-                      if a == "neko" else "VCAは、肩の皮膚がいちばん打ちやすいことが多い、と説明しています。"),
-                     ("体のいろいろな場所を使う", "VCAは、肩の皮膚は打ちやすいが、体のいろいろな場所を使うのがいちばんよい、としています。教わった場所は、2枚目の図に書いておけます。"),
+                     ("肩甲骨のあいだの、ゆるい皮膚" if a == "neko" else "背中の、肩甲骨のうしろから腰の手前まで", "Cornell大学 Feline Health Center と International Cat Care は、肩甲骨のあいだのゆるい皮膚をつまんで皮下に打つ、と説明しています。"
+                      if a == "neko" else "犬用インスリンのメーカー（Merck）は、背中の真ん中から左右に2〜5cmほど離れた、肩甲骨のうしろから腰の手前までの皮膚を挙げています。"),
+                     ("教わった場所を、図に書いておく", "病院で教わった場所と順番を、2枚目の図に書いておけます。") if a == "neko" else
+                     ("左右を交互に", "同じ場所に続けて打つと効きにくくなることがあるため、左右を替え、打った場所を記録するようすすめています（Merck）。教わった場所は、2枚目の図に書いておけます。"),
                  ]) + "\n</ul>"),
                 ("打てたか分からないときは、追加で打たない",
-                 '<p class="intro">注射がうまく入ったか分からないとき、資料は「追加のインスリンは打たない」「次の回を、いつもの時刻に打つ」と説明しています（VCA%s）。</p>'
-                 % ("、International Cat Care" if a == "neko" else "")),
+                 '<p class="intro">%s打ちすぎると、低血糖になる危険があります。心配なときは、病院に電話してください。</p>'
+                 % ("International Cat Careは、うまく打てたか分からないときに2回目を打たないよう説明しています。多く打つより、1回抜けるほうがよいとされています。" if a == "neko" else
+                    "犬用インスリンのメーカー（Merck）は、一部しか入らなかったときも打ち直さず、次の回にいつもの量を打つよう説明しています。International Cat Care（猫向けの資料）も、打てたか分からないときは2回目を打たない、としています。")),
                 ("ごはんと注射のタイミング",
-                 '<p class="intro">VCAは、ごはんを食べてから（食べているあいだに）打つよう説明しています。%s食べないとき・吐いたときにどうするかは、あらかじめ獣医さんと決めておくよう、米国動物病院協会（AAHA）のガイドラインに書かれています。</p>'
-                 % ("Cornell大学は、注射のときにごはんをあげるようすすめる獣医師が多いとしつつ、決定的な根拠はないとも書いています。" if a == "neko" else "")),
+                 '<p class="intro">%sAAHAの飼い主向け資料は、<b>獣医師の指示がないかぎり、食べていないときはインスリンを打たず、病院に電話する</b>よう書いています。食べないとき・吐いたときにどうするかを、あらかじめ獣医さんと決めておきます。</p>'
+                 % ("Cornell大学は、注射のときにごはんをあげるようすすめる獣医師が多いとしつつ、決定的な根拠はないとも書いています。" if a == "neko" else
+                    "米国動物病院協会（AAHA）のガイドラインは、犬では同じ量のごはんを1日2回、注射のときにあげるとしています。")),
                 ("低血糖のサインとして、資料に挙がっているもの",
                  '<p class="intro">元気がない、眠そうにしている、ふらつく、力が入らない、ふるえ、けいれんなど（AAHA%s）。注射のあとにこうした様子が見られたら、すぐにかかりつけの獣医さんに連絡してください。</p>'
                  % ("、Cornell大学" if a == "neko" else "")),
                 ("打ち忘れ・二重打ちを防ぐために", steps_html([
                     "打ったら、その場ですぐに記録表に書きます。",
                     "家族で打つときは、記録表を1枚に決めて、冷蔵庫など全員が見る場所に貼ります。",
-                    "打ったかどうか分からなくなったら、追加では打たず、次の回をいつもの時刻に（VCA）。"])),
+                    "打ったかどうか分からなくなったら、追加では打たず、病院に電話します。"])),
             ])
 
 
@@ -1160,17 +1162,17 @@ def build_counters():
                '猫の呼吸数を毎日記録できる専用アプリは、いま準備を検討しています。それまでは、<a href="%s">印刷できる呼吸数の記録表</a>に日付と一緒に書いておくと、診察で見せられます。<br><a href="/neko/">猫の持病と、おうちの記録へ</a>' % sheet)
         purr = ("ゴロゴロと喉を鳴らしているときは、胸の動きが分かりにくくなります。おさまってから数えます。" if a == "neko"
                 else "いびきや寝言、足をぴくぴく動かしているときは、落ち着いてから数えます。")
-        skip = (("ゴロゴロと喉を鳴らしているとき", "ゴロゴロしているあいだは呼吸が速くなるため、おさまってから数えるよう書かれています（Tufts大学、VCA）。") if a == "neko"
+        skip = (("ゴロゴロと喉を鳴らしているとき", "ゴロゴロしているあいだは呼吸が速くなるため、おさまってから数えるよう書かれています（Tufts大学）。") if a == "neko"
                 else ("ハアハアと口で息をしているとき（パンティング）", "パンティングのあいだは数えず、落ち着いてから数えるよう書かれています（Tufts大学）。"))
         acvim = "猫の心筋症についての米国獣医内科学会（ACVIM）の合意声明も、おうちで安静時・睡眠時の呼吸数を数えることをすすめ、30回未満を目安としています。" if a == "neko" else ""
-        meyasu = ('<p class="intro">大学の動物病院が飼い主向けに出している資料では、犬も猫も、寝ているとき・静かに休んでいるときの呼吸数は<b>1分あたり15〜30回</b>が通常とされています（Texas A&M大学、VCA）。'
+        meyasu = ('<p class="intro">大学の動物病院が飼い主向けに出している資料では、犬も猫も、寝ているとき・静かに休んでいるときの呼吸数は<b>1分あたり15〜30回</b>が通常とされています（Texas A&M大学）。'
                   '<b>続けて30回を超える</b>ときは獣医師に連絡するよう書かれており、35回を基準にしている大学病院もあります（Tufts大学、Missouri大学）。%s</p>' % acvim
                   + '<ul class="karte">\n' + "\n".join("  <li><div><b>%s</b><p>%s</p></div></li>" % x for x in [
                       ("高かったら、まず数えなおす", "Texas A&M大学の資料は、数時間のうちに何回か数えなおし、高いままなら獣医師に連絡するようすすめています。"),
                       ("ふだんとの差も見る", "Missouri大学は、3日続けて2〜3割以上増えたときも、連絡の目安に挙げています。毎日の回数を並べておくと、この差に気づけます。"),
                       skip,
                       ("口を開けて息をしている・苦しそうなとき", "息をするのに力が要っているサインとされています（Tufts大学）。回数を数えるより先に、すぐ獣医師に連絡してください。"),
-                      ("その子の目安は、先生に確認する", "獣医師がその子に合わせて別の基準を決めることがある、と書かれています（VCA）。聞いた回数を記録表に書いておきます。"),
+                      ("その子の目安は、先生に確認する", "30回より少なくても多いと判断されることがあるので、その子の基準を獣医師に聞くよう書かれています（Texas A&M大学）。聞いた回数を記録表に書いておきます。"),
                   ]) + "\n</ul>")
         freq = '<p class="intro">Texas A&M大学の資料では、心不全で利尿薬を使っている場合は1日1回、症状のない心臓病では獣医師の指示で週に1〜2回、とされています。</p>'
         guide = [
@@ -1198,7 +1200,7 @@ def build_counters():
             "寝ている%sの呼吸数（安静時呼吸数）を、30秒タップして数える無料カウンター。大学病院の資料にある目安（1分あたり15〜30回）、数え方・測り方のコツ、数える頻度、印刷できる記録表つき。インストール不要。" % an,
             "%sの呼吸数カウンター" % an, "寝ている%sの呼吸を、30秒タップして数えます。" % pet,
             [(an, "/%s/" % a), ("呼吸数カウンター", "/%s/kokyusu/" % a)], "%sの呼吸数の数え方・測り方" % an, app, qas, guide=guide,
-            sources=[SRC_TAMU, SRC_VCA_BREATH, SRC_TUFTS, SRC_MISSOURI] + ([SRC_ACVIM_CAT] if a == "neko" else []))
+            sources=[SRC_TAMU, SRC_TUFTS, SRC_MISSOURI] + ([SRC_ACVIM_CAT] if a == "neko" else []))
         back = ('<a href="/%s/kokyusu/">%sの呼吸数カウンター</a>で数えて、この表に書き込めます。' % (a, an)
                 + ('<br>毎日の回数をグラフで見たいときは、犬の心臓病の記録アプリ <a href="/wanshin/">わん心ノート</a> もあります。' if a == "inu"
                    else '<br>猫の呼吸数を記録できる専用アプリは、いま準備を検討しています。'))
@@ -1218,7 +1220,7 @@ def build_counters():
                    "<a href=\"/%s/kokyusu/\">呼吸数カウンター</a>などで数えたら、その日の行に時刻と1分あたりの回数を書きます。" % a,
                    "受診のときに、そのまま持っていくか、写真を撮って見せます。"],
             disclaimer="この記録表は、記録のための道具です。回数の良し悪しの判断はしません。体調のことは、かかりつけの獣医さんにご相談ください。",
-            sources=[SRC_TAMU, SRC_VCA_BREATH])
+            sources=[SRC_TAMU])
     # 犬猫共通（以前からあるURL。英語版と対になっている）
     counter_page("/tools/kokyu-counter/",
         "呼吸数カウンター｜犬猫の寝ているときの呼吸を30秒で数える",
@@ -1233,8 +1235,6 @@ def build_counters():
 SRC_TAMU = ("Texas A&M University 獣医教育病院 循環器科「Home Breathing Rate Evaluation」",
             "https://vetmed.tamu.edu/hospital/wp-content/uploads/sites/15/2018/01/cardiology-home-breathing.pdf",
             "安静時・睡眠時の呼吸数の目安（15〜30回/分）、数え方、数えなおし、数える頻度")
-SRC_VCA_BREATH = ("VCA Animal Hospitals「Home Breathing Rate Evaluation」", "https://vcahospitals.com/know-your-pet/home-breathing-rate-evaluation",
-                  "15〜30回/分、続けて30回を超えるときは連絡、獣医師が別の基準を決めることがある")
 SRC_TUFTS = ("Tufts University Cummings School「Monitoring Heart Disease Treatment at Home」",
              "https://vet.tufts.edu/foster-hospital-small-animals/specialty-services/cardiology/heartsmart/heart-disease-treatments/monitoring-heart-disease-treatment-home",
              "35回/分を超える・苦しそうなときは連絡、ハアハアしているとき・ゴロゴロ中は数えない、口を開けた呼吸")
@@ -1244,19 +1244,17 @@ SRC_MISSOURI = ("University of Missouri Veterinary Health Center「At-Home Monit
 SRC_ACVIM_CAT = ("ACVIM consensus statement: cardiomyopathies in cats（J Vet Intern Med 2020）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255676/",
                  "猫の心筋症で、おうちでの安静時・睡眠時呼吸数の測定をすすめ、30回/分未満を目安としている")
 SRC_ICC_FLUID = ("International Cat Care「How to give subcutaneous fluids to your cat」", "https://icatcare.org/articles/how-to-give-subcutaneous-fluids-to-your-cat",
-                 "刺す場所、輸液の温め方、バッグの高さ、気をそらす工夫、ふくらみ、獣医療チームに確認する場面")
-SRC_VCA_FLUID_CAT = ("VCA Animal Hospitals「Subcutaneous Fluid Administration in Cats」", "https://vcahospitals.com/know-your-pet/subcutaneous-fluid-administration-in-cats",
-                     "刺す場所（肩甲骨の高さ・腰骨の高さ）、バッグの高さ、居場所の工夫、にごった輸液")
-SRC_VCA_FLUID_DOG = ("VCA Animal Hospitals「Subcutaneous Fluid Administration in Dogs」", "https://vcahospitals.com/know-your-pet/subcutaneous-fluid-administration-in-dogs",
-                     "刺す場所、バッグの高さ、皮膚のアルコール消毒")
+                 "刺す場所、輸液の温め方、気をそらす工夫、ふくらみ、にごった輸液、獣医療チームに確認する場面")
+SRC_PETMD_FLUID = ("PetMD「How to Give Subcutaneous Fluids to Dogs and Cats」", "https://www.petmd.com/general-health/how-give-subcutaneous-fluids-dogs-and-cats",
+                   "刺す場所（背中の肩甲骨から腰まで）、場所を毎回変える、バッグの高さ")
+SRC_VETSULIN_DOG = ("Merck Animal Health「Syringe Administration（Vetsulin・犬）」", "https://www.merck-animal-health-usa.com/hub/vetsulin/dogs/syringe-administration-canine/",
+                    "打つ場所、左右を交互に、一部しか入らなかったときは打ち直さない")
+SRC_AAHA_OWNER = ("AAHA「Does Your Pet Have Diabetes?」（飼い主向け）", "https://www.aaha.org/link/c95008b64a2c4184baf2dd0d97db3d64.aspx",
+                  "食べていないときは、獣医師の指示がないかぎり打たずに電話する")
 SRC_CORNELL_DM = ("Cornell Feline Health Center「Feline Diabetes」",
                   "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-diabetes",
                   "打つ場所（肩甲骨のあいだ）、ごはんと注射のタイミング、低血糖のサイン")
 SRC_ICC_DM = ("International Cat Care「Diabetes mellitus in cats」", "https://icatcare.org/articles/diabetes-mellitus-in-cats", "打つ場所、打てたか分からないときは追加で打たない")
-SRC_VCA_DM_CAT = ("VCA Animal Hospitals「Diabetes Mellitus: Insulin Treatment in Cats」", "https://vcahospitals.com/know-your-pet/diabetes-mellitus-insulin-treatment-in-cats",
-                  "体のいろいろな場所を使う、打てたか分からないとき、食べてから打つ")
-SRC_VCA_DM_DOG = ("VCA Animal Hospitals「Diabetes Mellitus: Insulin Treatment in Dogs」", "https://vcahospitals.com/know-your-pet/diabetes-mellitus-insulin-treatment-in-dogs",
-                  "体のいろいろな場所を使う、打てたか分からないとき、食べてから打つ")
 SRC_AAHA = ("AAHA Diabetes Management Guidelines for Dogs and Cats（2018、2022更新）",
             "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/diabetes/2018-aaha-diabetes-management-guidelines-2022-update.pdf",
             "低血糖のサイン、食べないとき・吐いたときの対応を事前に獣医師と決めておくこと")
