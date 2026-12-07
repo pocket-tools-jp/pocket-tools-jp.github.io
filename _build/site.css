@@ -309,6 +309,9 @@ table.bcs tr:first-child th,table.bcs tr:first-child td{background:var(--kinari)
 table.bcs tr.ideal th,table.bcs tr.ideal td{background:var(--accent-soft)}
 table.bcs td b{display:block;font-size:13px;color:var(--ai)}
 table.wtab td,table.wtab th{text-align:center;width:auto}
+table.side tr th:first-child{min-width:6em;font-size:14px;padding-left:6px;padding-right:6px}
+table.wide5{min-width:660px;font-size:14px}
+table.wide5 tr th:first-child{position:sticky;left:0;background:var(--kinari)}
 .calc{display:grid;gap:12px;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
 .calc label{display:grid;gap:4px;font-weight:700;font-size:14.5px;color:var(--ai)}
 .calc label span{font-weight:500;color:var(--muted)}
