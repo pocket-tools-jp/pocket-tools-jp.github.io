@@ -129,14 +129,14 @@
   </div>
   <p class="foot-meta">Omamori Karte — made in Japan.</p>
 </div></footer>
-<script>var MSG={"done": "<strong>{n}</strong> breaths in 30 seconds — <strong>{m}</strong> breaths per minute."};</script><script>
+<script>var MSG={"done": "<strong>{n}</strong> breaths in 30 seconds — <strong>{m}</strong> breaths per minute.", "dur": 30, "mul": 2};</script><script>
 (function(){
-  var DUR=30, n=0, left=DUR, t=null, run=false;
+  var DUR=MSG.dur||30, MUL=MSG.mul||2, n=0, left=DUR, t=null, run=false;
   var $=function(id){return document.getElementById(id)};
   var tap=$('tap'), cnt=$('count'), tm=$('time'), res=$('result'), st=$('start'), rs=$('reset');
   function show(){cnt.textContent=n; tm.textContent=left;}
   function end(){clearInterval(t); run=false; tap.disabled=true; tap.classList.remove('on');
-    res.innerHTML=MSG.done.replace('{n}',n).replace('{m}',n*2); res.hidden=false; st.hidden=true; rs.hidden=false;}
+    res.innerHTML=MSG.done.replace('{n}',n).replace('{m}',n*MUL); res.hidden=false; st.hidden=true; rs.hidden=false;}
   st.onclick=function(){n=0; left=DUR; show(); res.hidden=true; run=true; tap.disabled=false; tap.classList.add('on'); st.hidden=true; rs.hidden=false;
     t=setInterval(function(){left--; show(); if(left<=0) end();},1000);};
   rs.onclick=function(){clearInterval(t); run=false; n=0; left=DUR; show(); res.hidden=true; tap.disabled=true; tap.classList.remove('on'); st.hidden=false; rs.hidden=true;};

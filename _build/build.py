@@ -149,12 +149,12 @@ def pic_sheet(tint, head, marks):
 
 COUNTER_JS = """<script>
 (function(){
-  var DUR=30, n=0, left=DUR, t=null, run=false;
+  var DUR=MSG.dur||30, MUL=MSG.mul||2, n=0, left=DUR, t=null, run=false;
   var $=function(id){return document.getElementById(id)};
   var tap=$('tap'), cnt=$('count'), tm=$('time'), res=$('result'), st=$('start'), rs=$('reset');
   function show(){cnt.textContent=n; tm.textContent=left;}
   function end(){clearInterval(t); run=false; tap.disabled=true; tap.classList.remove('on');
-    res.innerHTML=MSG.done.replace('{n}',n).replace('{m}',n*2); res.hidden=false; st.hidden=true; rs.hidden=false;}
+    res.innerHTML=MSG.done.replace('{n}',n).replace('{m}',n*MUL); res.hidden=false; st.hidden=true; rs.hidden=false;}
   st.onclick=function(){n=0; left=DUR; show(); res.hidden=true; run=true; tap.disabled=false; tap.classList.add('on'); st.hidden=true; rs.hidden=false;
     t=setInterval(function(){left--; show(); if(left<=0) end();},1000);};
   rs.onclick=function(){clearInterval(t); run=false; n=0; left=DUR; show(); res.hidden=true; tap.disabled=true; tap.classList.remove('on'); st.hidden=false; rs.hidden=true;};
@@ -271,6 +271,8 @@ PUBLISHED = {
     "/neko/jinzo/kensachi/": "2026-12-07", "/neko/jinzo/hika-tenteki-qa/": "2026-12-07", "/kodomo/allergy/hinmoku/": "2026-12-07",
     "/kodomo/rinyushoku/calendar/": "2026-12-07", "/kodomo/allergy/hannou/": "2026-12-07",
     "/inu/kusuri/": "2026-12-07", "/inu/tenkan-kirokuhyo/": "2026-12-07", "/neko/tenkan-kirokuhyo/": "2026-12-09",
+    "/neko/taion/": "2026-12-19", "/inu/taion/": "2026-12-19", "/neko/oshikko/": "2026-12-19", "/inu/oshikko/": "2026-12-19",
+    "/neko/shinpakusu/": "2026-12-19", "/inu/shinpakusu/": "2026-12-19", "/inu/shinzo/seki-kirokuhyo/": "2026-12-19", "/neko/jinzo/gohan-kirokuhyo/": "2026-12-19",
 }
 LASTMOD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
 try:
@@ -323,7 +325,11 @@ RELATED = {
              ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を、体重1kgあたりで"),
              ("猫の年齢 人間換算", "/neko/nenrei/", "早見表と計算ツール。1歳で15歳、以降1年に4歳"),
              ("猫のカロリー計算", "/neko/calorie/", "体重から1日に必要なカロリーとフードの量"),
-             ("猫の体重 平均と標準", "/neko/taiju/", "品種別・オスメス別と、子猫の週齢ごとの目安")],
+             ("猫の体重 平均と標準", "/neko/taiju/", "品種別・オスメス別と、子猫の週齢ごとの目安"),
+             ("猫のおしっこの回数と記録表", "/neko/oshikko/", "1日何回？目安と、1か月分のトイレの記録表"),
+             ("猫の体温の測り方と記録表", "/neko/taion/", "平熱の範囲・測り方・印刷できる記録表"),
+             ("猫の心拍数カウンター", "/neko/shinpakusu/", "15秒タップして、1分あたりの回数を出します"),
+             ("猫の腎臓病 ごはんの記録表", "/neko/jinzo/gohan-kirokuhyo/", "療法食への切り替えと、食べた割合の記録")],
     "inu": [("犬の呼吸数カウンター", "/inu/kokyusu/", "寝ているときの呼吸を30秒タップして数えます"),
             ("犬の呼吸数の記録表", "/inu/kokyusu/kirokuhyo/", "呼吸数を1か月分。印刷できます"),
             ("犬の皮下点滴の記録表", "/inu/jinzo/hika-tenteki-kirokuhyo/", "量と刺した場所を1か月分。印刷できます"),
@@ -334,6 +340,10 @@ RELATED = {
             ("犬の飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を、体重1kgあたりで"),
             ("犬の年齢 人間換算", "/inu/nenrei/", "小型犬・中型犬・大型犬の早見表と計算ツール"),
             ("犬のカロリー計算", "/inu/calorie/", "体重から1日に必要なカロリーとフードの量"),
+            ("犬のおしっこの回数と記録表", "/inu/oshikko/", "間隔と量の目安と、1か月分の記録表"),
+            ("犬の体温の測り方と記録表", "/inu/taion/", "平熱の範囲・測り方・印刷できる記録表"),
+            ("犬の心拍数カウンター", "/inu/shinpakusu/", "15秒タップして、1分あたりの回数を出します"),
+            ("犬の心臓病 咳の記録表", "/inu/shinzo/seki-kirokuhyo/", "咳の時間帯・きっかけを1か月分。印刷できます"),
             ("犬種別の成犬の体重", "/inu/taiju/", "20犬種の標準体重と、量り方")],
 }
 
@@ -606,6 +616,14 @@ LIBRARY = [
     ("犬種別の成犬の体重", "/inu/taiju/", "登録の多い20犬種の標準体重（FCI・AKC）と量り方", "inu"),
     ("猫の腎臓の検査値 早見表", "/neko/jinzo/kensachi/", "クレアチニン・BUN・SDMAの範囲とステージ。印刷できる記録表つき", "neko jinzo"),
     ("猫の皮下点滴の困りごとQ&amp;A", "/neko/jinzo/hika-tenteki-qa/", "一人でする・針の向き・ふくらみ・入れすぎたとき", "neko jinzo"),
+    ("猫の腎臓病 ごはんの記録表", "/neko/jinzo/gohan-kirokuhyo/", "療法食への切り替えの進め方と、食べた割合を残す1か月分の表", "neko jinzo"),
+    ("猫のおしっこの回数と記録表", "/neko/oshikko/", "1日何回？資料にある目安と、1か月分のトイレの記録表", "neko jinzo tonyo"),
+    ("犬のおしっこの回数と記録表", "/inu/oshikko/", "外へ出る間隔と量の目安、1か月分のおしっこの記録表", "inu jinzo tonyo"),
+    ("猫の体温の測り方と記録表", "/neko/taion/", "平熱の範囲、おうちでの測り方、印刷できる記録表", "neko"),
+    ("犬の体温の測り方と記録表", "/inu/taion/", "平熱の範囲、おうちでの測り方、印刷できる記録表", "inu"),
+    ("猫の心拍数カウンター", "/neko/shinpakusu/", "15秒タップして数える。資料にある目安と触り方", "neko"),
+    ("犬の心拍数カウンター", "/inu/shinpakusu/", "15秒タップして数える。資料にある目安と触り方", "inu shinzo"),
+    ("犬の心臓病 咳の記録表", "/inu/shinzo/seki-kirokuhyo/", "咳の原因と、時間帯・きっかけを残す1か月分の表", "inu shinzo"),
     ("離乳食の進め方カレンダー", "/kodomo/rinyushoku/calendar/", "月齢別の早見表と、印刷できる1か月のカレンダー", "kodomo allergy"),
     ("離乳食のアレルギー反応と記録", "/kodomo/allergy/hannou/", "出るまでの時間・出る場所・救急の目安。印刷できる記録表つき", "kodomo allergy"),
     ("食物アレルギーの表示品目一覧", "/kodomo/allergy/hinmoku/", "28品目から29品目へ。義務9・推奨20とラベルの見かた", "kodomo allergy"),
@@ -688,6 +706,10 @@ def build_animal_hubs():
         cards([
             ("腎臓の検査値 早見表", "/neko/jinzo/kensachi/", "クレアチニン・BUN・SDMAの範囲とステージ。印刷できる記録表つき", None),
             ("皮下点滴の困りごとQ&amp;A", "/neko/jinzo/hika-tenteki-qa/", "一人でする・針の向き・ふくらみ・入れすぎたとき", None),
+            ("腎臓病 ごはんの記録表", "/neko/jinzo/gohan-kirokuhyo/", "療法食への切り替えと、食べた割合の記録。印刷できます", None),
+            ("おしっこの回数と記録表", "/neko/oshikko/", "1日何回？目安と、1か月分のトイレの記録表", None),
+            ("体温の測り方と記録表", "/neko/taion/", "平熱の範囲・測り方・印刷できる記録表", None),
+            ("心拍数カウンター", "/neko/shinpakusu/", "15秒タップして、1分あたりの回数を出します", None),
             ("薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順。飲ませたあとの水", None),
             ("てんかん 発作の記録表", "/neko/tenkan-kirokuhyo/", "発作が起きたらすることと、連絡の目安。印刷できます", None),
             ("体型の早見表（BCS）", "/neko/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None),
@@ -718,6 +740,10 @@ def build_animal_hubs():
         ]),
         sec("おうちケアの読みもの"),
         cards([
+            ("心臓病 咳の記録表", "/inu/shinzo/seki-kirokuhyo/", "咳の原因と、時間帯・きっかけを1か月分。印刷できます", None),
+            ("おしっこの回数と記録表", "/inu/oshikko/", "間隔と量の目安と、1か月分の記録表", None),
+            ("体温の測り方と記録表", "/inu/taion/", "平熱の範囲・測り方・印刷できる記録表", None),
+            ("心拍数カウンター", "/inu/shinpakusu/", "15秒タップして、1分あたりの回数を出します", None),
             ("薬の飲ませ方と投薬チェック表", "/inu/kusuri/", "おやつで包む・直接飲ませる手順。液体の薬", None),
             ("てんかん 発作の記録表", "/inu/tenkan-kirokuhyo/", "発作が起きたらすることと、救急の目安。印刷できます", None),
             ("体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None),
@@ -880,6 +906,8 @@ def build_disease_hubs():
         [("皮下点滴の記録表", "/neko/jinzo/hika-tenteki-kirokuhyo/", "日付・量・刺した場所を1か月分。印刷できます", None),
          ("皮下点滴の困りごとQ&amp;A", "/neko/jinzo/hika-tenteki-qa/", "一人でする・針の向き・ふくらみ・入れすぎたとき", None),
          ("腎臓の検査値 早見表", "/neko/jinzo/kensachi/", "クレアチニン・BUN・SDMAの範囲とステージ。印刷できる記録表つき", None),
+         ("ごはんの記録表", "/neko/jinzo/gohan-kirokuhyo/", "療法食への切り替えの進め方と、食べた割合を1か月分", None),
+         ("おしっこの回数と記録表", "/neko/oshikko/", "1日何回？目安と、1か月分のトイレの記録表", None),
          ("飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
          ("薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順と、印刷できるチェック表", None)],
         '毎日の記録をワンタップでつけて、検査の数値をグラフにし、先生に見せるPDFにまとめるアプリが <a href="/nyanjin/">にゃん腎ノート</a> です。記録は無料・広告なし。',
@@ -941,6 +969,8 @@ def build_disease_hubs():
          ("体重と食欲", "週に1回でも、続けて残すと流れが見えます。")],
         [("犬の呼吸数カウンター", "/inu/kokyusu/", "寝ているときの呼吸を30秒タップして数えます", None),
          ("呼吸数の記録表（犬）", "/inu/kokyusu/kirokuhyo/", "寝ているときの呼吸数を1か月分。印刷できます", None),
+         ("咳の記録表", "/inu/shinzo/seki-kirokuhyo/", "咳の原因と、時間帯・きっかけを1か月分。印刷できます", None),
+         ("犬の心拍数カウンター", "/inu/shinpakusu/", "15秒タップして、1分あたりの回数を出します", None),
          ("体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None)],
         '暗い画面の夜用モードで呼吸数を数えてそのまま記録し、お薬・咳・体重とあわせて先生に見せるPDFにまとめるアプリが <a href="/wanshin/">わん心ノート</a> です。記録は無料・広告なし。',
         [("呼吸数は、1分間ずっと数えないといけませんか？", "このサイトのカウンターは30秒数えて2倍し、1分あたりの回数を出します。数え方は、かかりつけの獣医さんに教わった方法を優先してください。"),
@@ -1227,13 +1257,15 @@ COUNTER_T = {
 }
 
 
-def counter_page(path, title, desc, h1, tag, crumbs, how_title, app, qas, extra="", alternates=None, lang="ja", guide=None, sources=None, **kw):
-    t = COUNTER_T[lang]
+def counter_page(path, title, desc, h1, tag, crumbs, how_title, app, qas, extra="", alternates=None, lang="ja", guide=None, sources=None,
+                 text=None, dur=30, mul=2, **kw):
+    """text: COUNTER_T の文言を上書きする辞書（心拍数など、呼吸数以外を数えるとき）。dur 秒数えて mul 倍する。"""
+    t = dict(COUNTER_T[lang], **(text or {}))
     parts = [
         '<div class="panel">',
         '  <div class="nums">',
         '    <div class="num"><b id="count">0</b><span>%s</span></div>' % t["count"],
-        '    <div class="num"><b id="time">30</b><span>%s</span></div>' % t["time"],
+        '    <div class="num"><b id="time">%d</b><span>%s</span></div>' % (dur, t["time"]),
         "  </div>",
         '  <button id="tap" type="button" disabled>%s</button>' % t["tap"],
         '  <div class="btns"><button id="start" class="btn" type="button">%s</button><button id="reset" class="btn line" type="button" hidden>%s</button></div>' % (t["start"], t["reset"]),
@@ -1257,7 +1289,7 @@ def counter_page(path, title, desc, h1, tag, crumbs, how_title, app, qas, extra=
         lds.append(faq_ld)
     if sources:
         parts.append(sources_html(sources))
-    msg = '<script>var MSG=%s;</script>' % json.dumps({"done": t["done"]}, ensure_ascii=False)
+    msg = '<script>var MSG=%s;</script>' % json.dumps({"done": t["done"], "dur": dur, "mul": mul}, ensure_ascii=False)
     write_page(path, title, desc, h1, tag, "\n".join(p for p in parts if p), crumbs=crumbs, color="shinzo",
                extra_ld=lds, scripts=msg + COUNTER_JS, alternates=alternates, lang=lang, article=(lang == "ja" and bool(guide)), **kw)
 
@@ -2760,6 +2792,381 @@ TENKAN_COLS = ["日付", "始まった時刻", "続いた時間", "意識", "体
 TENKAN_TOP = "".join('<div>%s <span style="min-width:%dpx">&nbsp;</span></div>' % x for x in (("名前", 130), ("今の薬と量", 220), ("病院の電話", 130), ("夜間の病院", 130)))
 
 
+# ---- 体温・おしっこ・心拍数・咳・腎臓病のごはん（2026-12-19 追加） ----
+SRC_MERCK_TEMP = ("Merck Veterinary Manual「Normal Rectal Temperature Ranges」", "https://www.merckvetmanual.com/special-subjects/reference-guides/normal-rectal-temperature-ranges",
+                  "直腸で測った体温の範囲（猫38.1〜39.2℃、犬37.5〜39.2℃）")
+SRC_MERCK_FEVER_DOG = ("Merck Veterinary Manual（飼い主向け）「Fever of Unknown Origin in Dogs」", "https://www.merckvetmanual.com/dog-owners/metabolic-disorders-of-dogs/fever-of-unknown-origin-in-dogs",
+                       "発熱のときの体温の範囲、41.1℃以上は危険な高さ")
+SRC_MERCK_FEVER_CAT = ("Merck Veterinary Manual（飼い主向け）「Fever of Unknown Origin in Cats」", "https://www.merckvetmanual.com/cat-owners/metabolic-disorders-of-cats/fever-of-unknown-origin-in-cats",
+                       "発熱のときの体温の範囲、41.1℃以上は危険な高さ")
+SRC_MERCK_FEVER_PRO = ("Merck Veterinary Manual「Fever of Unknown Origin in Animals」", "https://www.merckvetmanual.com/metabolic-disorders/fever-of-unknown-origin/fever-of-unknown-origin-in-animals",
+                       "熱中症・運動・けいれんなど、病気の発熱ではない体温の上昇")
+SRC_PENN_FIRSTAID = ("University of Pennsylvania School of Veterinary Medicine「Small Animal First Aid Tips」", "https://www.vet.upenn.edu/wp-content/uploads/2026/03/Penn-Vet-Small-Animal-First-Aid-Tip-Sheet.pdf",
+                     "直腸・耳での測り方、潤滑剤、嫌がる子には無理をしない、人の薬は中毒の原因")
+SRC_WSU_CAT = ("Washington State University Extension「4-H Cat Project Unit 2」", "https://wpcdn.web.wsu.edu/wp-ecommerce/uploads/sites/2/product-3209-sku-EM4900E.pdf",
+               "猫は2人で測る、入れる深さは約1インチ（約2.5cm）")
+SRC_AMC_TEMP = ("Animal Medical Center（ニューヨークの非営利の動物病院）「Taking Your Pet's Temperature」", "https://www.amcny.org/taking-your-pets-temperature",
+                "耳の体温計・わきの下で測るときの注意")
+SRC_UCD_VITALS = ("University of California, Davis 獣医学部 California Veterinary Emergency Team「Normal Vital Signs」（2024年4月）",
+                  "https://cvet.vetmed.ucdavis.edu/sites/g/files/dgvnsk13661/files/inline-files/CVET%20Vital%20Signs%2004_2024%20(1).pdf",
+                  "体温の範囲（犬100.0〜102.8°F、猫100.0〜102.5°F）")
+SRC_CORNELL_HEAT = ("Cornell Riney Canine Health Center「Heatstroke: A medical emergency」",
+                    "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/heatstroke-medical-emergency",
+                    "犬の体温の範囲、熱中症は105°F（約40.6℃）以上、すぐ冷やして病院へ")
+SRC_ENV_HEAT = ("環境省 熱中症予防情報サイト掲載「ペットの熱中症と対策」（平成31年度熱中症対策シンポジウム資料）", "https://www.wbgt.env.go.jp/pdf/sympo/20190602_5.pdf",
+                "体温が40℃を超えると熱中症の危険、病院に連絡して体を冷やす")
+SRC_AAFP_BEHAV = ("AAFP（全米猫獣医師協会）「Feline Behavior Guidelines」（2004年）", "https://catvets.com/wp-content/uploads/2024/01/FelineBehaviorGLS.pdf",
+                  "猫のおしっこは平均1日2回（±2）・うんちは1回、トイレの数と掃除の回数")
+SRC_MERCK_URINE = ("Merck Veterinary Manual「Urine Volume and Specific Gravity」", "https://www.merckvetmanual.com/multimedia/table/urine-volume-and-specific-gravity",
+                   "1日の尿量（猫10〜20mL/kg、犬20〜100mL/kg）")
+SRC_TVP_PUPD = ("Schmid SM. A Stepwise Diagnostic Approach to Polyuria and Polydipsia. Today's Veterinary Practice", "https://todaysveterinarypractice.com/internal-medicine/companion-animal-polyuria-and-polydipsia/",
+                "多尿は1日50mL/kgを超える尿量、多い原因の病気")
+SRC_CORNELL_FLUTD = ("Cornell Feline Health Center「Feline Lower Urinary Tract Disease」",
+                     "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-lower-urinary-tract-disease",
+                     "おしっこの変化のサイン、尿道の詰まりは緊急、オスに多い、トイレの数")
+SRC_CORNELL_SOIL = ("Cornell Feline Health Center「Feline Behavior Problems: House Soiling」",
+                    "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-behavior-problems-house-soiling",
+                    "腎臓・甲状腺の病気や糖尿病でおしっこが増える、固まりは毎日取る")
+SRC_ICC_BLOCK = ("International Cat Care「Urethral obstruction in cats」", "https://icatcare.org/articles/urethral-obstruction-in-cats", "尿道の詰まりのサイン、すぐ病院へ")
+SRC_MERCK_UE_CAT = ("Merck Veterinary Manual（飼い主向け）「Urinary Emergencies in Cats」", "https://www.merckvetmanual.com/cat-owners/kidney-and-urinary-tract-disorders-of-cats/urinary-emergencies-in-cats",
+                    "詰まったときの様子、すぐ獣医師に連絡")
+SRC_MERCK_UE_DOG = ("Merck Veterinary Manual（飼い主向け）「Urinary Emergencies in Dogs」", "https://www.merckvetmanual.com/dog-owners/kidney-and-urinary-tract-disorders-of-dogs/urinary-emergencies-in-dogs",
+                    "おしっこが出ないときの様子、すぐ救急へ")
+SRC_OSU_DOG = ("Ohio State University Indoor Pet Initiative「Housetraining」", "https://indoorpet.osu.edu/dogs/puppy/housetraining-dogs",
+               "成犬は約4時間ごとに外へ出る機会を、子犬は月齢×1時間が目安")
+SRC_CORNELL_PUPD = ("Cornell Riney Canine Health Center「Canine Polyuria and Polydipsia (PU/PD)」（2024年4月）", "https://riney.vet.cornell.edu/member-benefits-health-tips/polyuria-polydipsia-april-2024",
+                    "犬の飲水量の目安、多い原因の病気、受診まで水を制限しない")
+SRC_CORNELL_UTI = ("Cornell Riney Canine Health Center「Urinary tract infections」",
+                   "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/urinary-tract-infections",
+                   "犬の尿路感染のサイン")
+SRC_MERCK_HR = ("Merck Veterinary Manual「Resting Heart Rates」", "https://www.merckvetmanual.com/multimedia/table/resting-heart-rates", "安静時の心拍数（猫120〜140、犬70〜120）")
+SRC_MERCK_TRIAGE = ("Merck Veterinary Manual「Parameters to Evaluate During Triage」", "https://www.merckvetmanual.com/multimedia/table/parameters-to-evaluate-during-triage",
+                    "診察のときの心拍数（小型犬70〜120、大型犬60〜120、猫150〜220）")
+SRC_MERCK_HEART_DOG = ("Merck Veterinary Manual（飼い主向け）「Introduction to Heart and Blood Vessel Disorders in Dogs」",
+                       "https://www.merckvetmanual.com/dog-owners/heart-and-blood-vessel-disorders-of-dogs/introduction-to-heart-and-blood-vessel-disorders-in-dogs",
+                       "犬は1分間に60〜120回、呼吸に合わせて速さが変わるのは普通、脈は太ももで触れる")
+SRC_MERCK_HEART_DX = ("Merck Veterinary Manual「Diagnosis of Heart Disease in Animals」", "https://www.merckvetmanual.com/circulatory-system/diagnosis-of-heart-disease/diagnosis-of-heart-disease-in-animals",
+                      "猫は診察室では160〜180回を超えることが多い")
+SRC_REDCROSS_DOG = ("American Red Cross「What's a Normal Dog Temperature, Heart and Breathing Rate?」", "https://www.redcross.org/take-a-class/resources/learn-pet-first-aid/dog/normal-temperature-heart-breathing-rate",
+                    "体格別の心拍数、心臓の拍動を触る場所")
+SRC_REDCROSS_CAT = ("American Red Cross「What's a Normal Cat Temperature, Heart and Breathing Rate?」", "https://www.redcross.org/take-a-class/resources/learn-pet-first-aid/cat/normal-temperature-heart-breathing-rate",
+                    "猫の心拍数、胸と内ももで触る場所")
+SRC_TUFTS_COUGH = ("Tufts University Cummings School「Coughing」", "https://vet.tufts.edu/foster-hospital-small-animals/specialty-services/cardiology/heartsmart/heart-disease-symptoms/coughing",
+                   "咳の原因、動画・時間帯・きっかけ・回数を残す、ひどい咳と呼吸の苦しさは緊急")
+SRC_MERCK_HF = ("Merck Veterinary Manual「Heart Failure in Dogs and Cats」", "https://www.merckvetmanual.com/circulatory-system/heart-failure-in-dogs-and-cats/heart-failure-in-dogs-and-cats",
+                "咳と心雑音のある犬の多くは心不全ではない、飼い主が寝ているときの呼吸数を数える")
+SRC_MERCK_HF_DOG = ("Merck Veterinary Manual（飼い主向け）「Heart Failure in Dogs」", "https://www.merckvetmanual.com/dog-owners/heart-and-blood-vessel-disorders-of-dogs/heart-failure-in-dogs",
+                    "うっ血性心不全では、咳止めは一般にすすめられない")
+SRC_CORNELL_TRACHEA = ("Cornell Riney Canine Health Center「Tracheal collapse」",
+                       "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/tracheal-collapse",
+                       "気管虚脱の咳、悪くなるきっかけ、すぐ受診するサイン")
+SRC_IRIS_DIET = ("IRIS「Diets for Cats with Chronic Kidney Disease (CKD)」", "https://www.iris-kidney.com/diets-for-cats-with-chronic-kidney-disease-ckd",
+                 "療法食の中身、切り替えの進め方、温める、薬を混ぜない、入院中は始めない、栄養の確認項目")
+SRC_ICC_CKD = ("International Cat Care「Chronic kidney disease (CKD) in cats」", "https://icatcare.org/articles/chronic-kidney-disease-ckd-in-cats",
+               "切り替えは7〜14日以上かけて、食べないときは元のごはんを出して連絡、水の工夫")
+SRC_TUFTS_KIDNEY = ("Tufts University Petfoodology「My pet has kidney disease – what kind of diet should I feed?」", "https://sites.tufts.edu/petfoodology/2016/05/03/my-pet-has-kidney-disease-what-kind-of-diet-should-i-feed/",
+                    "一般のフードとの違い、腎臓病のときに避けるおやつ（たんぱく質・塩分の多いもの）")
+
+
+def record_page(path, title, desc, h1, tag, crumbs, color, top, sheet_title, btn, sheet, bottom, qas, sources, disclaimer):
+    """読みもの → 印刷用の表 → 読みもの、の順に並べるページ。top / bottom は HTML の部品のリスト。"""
+    faq_h, faq_ld = faq(qas)
+    body = "\n".join(['<div class="noprint">'] + top + ["</div>", sec(sheet_title), print_btn(btn), sheet, '<div class="noprint">'] + bottom +
+                     [sec("よくある質問"), faq_h, sources_html(sources), '<p class="disclaimer">%s</p>' % disclaimer, "</div>"])
+    write_page(path, title, desc, h1, tag, body, crumbs=crumbs, color=color, extra_ld=[faq_ld], article=True)
+
+
+def month_sheet(head_rows, cols, legend):
+    """1か月分の表（印刷ボタンなし。ボタンは record_page が出す）。"""
+    return sheet_html(head_rows, cols, legend).split("\n", 1)[1]
+
+
+def build_taion():
+    for a in ("neko", "inu"):
+        an = ANIMAL[a]
+        path = "/%s/taion/" % a
+        rng = "38.1〜39.2℃" if a == "neko" else "37.5〜39.2℃"
+        merck_fever = SRC_MERCK_FEVER_CAT if a == "neko" else SRC_MERCK_FEVER_DOG
+        steps = ["<b>ペット用に分けた、先のやわらかいデジタル体温計</b>を用意します。人と共用にはしません。",
+                 "先に、<b>水性の潤滑剤かワセリン</b>を塗ります（Pennsylvania大学）。",
+                 ("<b>2人で行います。</b>1人が体を支えて落ち着かせ、もう1人が測ります（Washington州立大学）。" if a == "neko"
+                  else "できれば<b>2人で</b>。1人が体を支えて声をかけ、もう1人が測ります。"),
+                 "しっぽの付け根を持ち上げ、体温計をまっすぐ、そっと入れます。" + ("猫では約2.5cmが目安とされています（Washington州立大学）。" if a == "neko" else "深さは、体温計の説明書と、かかりつけの獣医さんの指示に合わせます。"),
+                 "座りこんだり動いたりしないよう、しっぽを支えたまま（Pennsylvania大学）、体温計の音が鳴るまで待ちます。",
+                 "抜いたら数字を読み、時刻と一緒に書きます。体温計は拭いて消毒します。"]
+        rows = ([("Merck Veterinary Manual", "38.1〜39.2℃"), ("California大学Davis校", "37.8〜39.2℃<br><small>100.0〜102.5°F</small>")] if a == "neko" else
+                [("Merck Veterinary Manual", "37.5〜39.2℃"), ("Cornell大学", "38.1〜39.2℃<br><small>100.5〜102.5°F</small>"), ("California大学Davis校", "37.8〜39.3℃<br><small>100.0〜102.8°F</small>")])
+        heat = ("Cornell大学は、犬の熱中症を体温が約40.6℃（105°F）以上に上がった状態とし、すぐに体を冷やして動物病院で治療を受けるよう書いています。" if a == "inu"
+                else "暑い場所にいて体温が上がるのは、病気の発熱とは別のものです（Merck Veterinary Manual）。")
+        top = [
+            '<p class="intro">%sの体温について、資料にある<b>ふだんの範囲</b>と、<b>おうちでの測り方</b>をまとめました。下に、印刷できる体温の記録表があります。</p>' % an,
+            sec("%sの体温の範囲" % an, "おしり（直腸）で測った体温です。"),
+            table(["資料", "範囲"], rows, " stg"),
+            '<p class="aside">資料によって少し幅があります。<b>その子のふだんの体温</b>を、元気なときに何回か測って知っておくと、変化に気づきやすくなります。</p>',
+            sec("高いとき・低いとき"),
+            karte([("発熱", "Merck Veterinary Manualは、本当の発熱の多くは39.5〜41.1℃の範囲で、41.1℃以上は危険な高さとしています。"),
+                   ("熱中症", heat + "環境省のシンポジウム資料でも、体温が40℃を超えると熱中症の危険があるとされています。"),
+                   ("病気ではなくても上がるとき", "運動のあとや暑い場所では、体温が上がります（Merck Veterinary Manual）。落ち着いてから測りなおします。"),
+                   ("低いとき", "何℃から受診、という数字を示した資料は見つけられませんでした。ふだんより低く、元気がない・体が冷たいときは、病院に連絡してください。")]),
+            '<p class="aside">体温の数字だけで、病気かどうかは分かりません。元気や食欲がない、呼吸が苦しそうなど、<b>様子がおかしいときは、体温が範囲の中でも</b>かかりつけの獣医さんに相談してください。</p>',
+            sec("おうちでの測り方（おしりで測る）"),
+            steps_html(steps),
+            '<p class="aside"><b>嫌がる子には、無理に測りません。</b>Pennsylvania大学の資料も、嫌がる場合は行わないよう書いています。測り方は、一度かかりつけで教わっておくと安心です。</p>',
+            sec("耳やわきの下で測るとき"),
+            karte([("耳の体温計", "Pennsylvania大学の資料には、耳で測る方法も載っています。ただしAnimal Medical Centerは、耳の体温計の数字はおしりで測った体温と一致しないことがあり、人の子ども用の耳体温計は使わないよう書いています。"),
+                   ("わきの下", "Animal Medical Centerは、わきの下で測る方法は、くり返し測っても同じ結果になりにくいとしています。"),
+                   ("同じ方法で続ける", "測る場所が変わると数字が変わります。記録には、どこで測ったかも書いておきます。")]),
+            sec("気をつけること"),
+            karte([("人の解熱剤は飲ませない", "Pennsylvania大学は、人の薬（解熱鎮痛薬など）を、ペットによくある中毒の原因に挙げています。"),
+                   ("測る時間帯をそろえる", "遊んだあとや暑い日は変わります。同じ条件で測ると比べやすくなります。")]),
+        ]
+        sheet = blank_sheet(["日付", "時刻", "体温（℃）", "測った場所<br><small>おしり・耳</small>", "元気・食欲", "気づいたこと"], 20,
+                            "名前 <span>&nbsp;</span>　　ふだんの体温 <span>&nbsp;</span> ℃", "元気・食欲は ○ △ ×。運動のあと・暑い日など、いつもと条件が違うときはメモに。")
+        bottom = [sec("スマートフォンで残すなら"),
+                  appcard(('体重・ごはん・お薬と一緒に毎日の様子を残すなら、猫の腎臓病の記録アプリ <a href="/nyanjin/">にゃん腎ノート</a> があります。<br><a href="/neko/">猫の持病と、おうちの記録へ</a>' if a == "neko" else
+                           '寝ているときの呼吸数・お薬・咳と一緒に毎日の様子を残すなら、犬の心臓病の記録アプリ <a href="/wanshin/">わん心ノート</a> があります。<br><a href="/inu/">犬の持病と、おうちの記録へ</a>'))]
+        qas = [("%sの平熱は何度ですか？" % an, "Merck Veterinary Manualは、おしりで測った体温の範囲を%sとしています。資料によって少し幅があります。その子のふだんの体温を、元気なときに測って知っておくと役立ちます。" % rng),
+               ("人用の体温計で測れますか？", "衛生のため、人とは分けてペット用にしてください。Animal Medical Centerは、人の子ども用の耳体温計は使わないよう書いています。"),
+               ("耳を触ると熱いです。熱がありますか？", "触った感じだけでは分かりません。体温計で測るか、元気・食欲・呼吸の様子とあわせて獣医さんに相談してください。"),
+               ("熱があるとき、体を冷やしたほうがいいですか？", "原因によって違います。熱中症のときはすぐ冷やして病院へ、とされていますが、Merck Veterinary Manualは、病気による発熱のときに水で冷やすのは体の調節に逆らう、としています。自己判断せず、病院に電話で聞いてください。"),
+               ("毎日測ったほうがいいですか？", "測る頻度は、かかりつけの獣医さんと決めてください。嫌がる子に毎日測るのは負担になります。")]
+        record_page(path, "%sの体温｜平熱は何度？おうちでの測り方と記録表" % an,
+                    "%sの体温の範囲（直腸で%s）と、おうちでの測り方を大学などの資料からまとめました。耳やわきで測るときの注意、発熱と熱中症の目安、印刷できる体温の記録表つき。" % (an, rng),
+                    "%sの体温" % an, "平熱の範囲・測り方・記録表", [(an, "/%s/" % a), ("体温の測り方", path)], "brand",
+                    top, "体温の記録表（印刷用）", "体温の記録表を印刷する（A4・20回分）", sheet, bottom, qas,
+                    [SRC_MERCK_TEMP, SRC_UCD_VITALS] + ([SRC_CORNELL_HEAT] if a == "inu" else []) + [merck_fever, SRC_MERCK_FEVER_PRO, SRC_PENN_FIRSTAID] + ([SRC_WSU_CAT] if a == "neko" else []) + [SRC_AMC_TEMP, SRC_ENV_HEAT],
+                    "このページは、資料にある範囲と測り方の紹介です。体温の数字から病気かどうかの判断はしません。様子がおかしいときは、かかりつけの獣医さんにご相談ください。")
+
+
+def build_oshikko():
+    no_judge = ("回数が多いか少ないかを、判定してくれますか？", "いいえ。このページは資料の紹介と記録の道具です。記録を見せて、かかりつけの獣医さんに確認してください。")
+    disc = "このページは、資料にある目安の紹介と、記録のための表です。回数や量から病気かどうかの判断はしません。出ない・いきむ・血が混じるときは、すぐ動物病院に連絡してください。"
+    # 猫
+    path = "/neko/oshikko/"
+    top = [
+        '<p class="intro">猫のおしっこの回数について、資料にある目安と、おうちでの数え方をまとめました。下に、1か月分の<b>トイレの記録表</b>があります。腎臓病や糖尿病の経過を見るときにも使えます。</p>',
+        '<h2 class="h2s first">すぐ病院へ連絡するとき</h2>',
+        karte([("何度もトイレに行くのに、出ない・少ししか出ない", "尿道が詰まっているおそれがあります。Cornell大学は、尿道の詰まりを本当の緊急事態としています。"),
+               ("いきむ・鳴く・おしっこに血が混じる・陰部をしきりになめる", "Merck Veterinary Manualは、こうした様子があればすぐ獣医師に連絡するよう書いています。"),
+               ("とくにオスの猫", "オスは尿道が細く長いため詰まりやすく、治療しないと2〜3日で命に関わるとされています（International Cat Care、Merck Veterinary Manual）。")]),
+        sec("猫のおしっこは1日何回？"),
+        '<p class="intro">全米猫獣医師協会（AAFP）の指針は、<b>平均的な猫のおしっこは1日2回（±2回）、うんちは1日1回</b>としています。</p>',
+        table(["項目", "資料にある目安"],
+              [("おしっこの回数", "1日2回（±2回）<br><small>AAFP</small>"), ("うんちの回数", "1日1回<br><small>AAFP</small>"),
+               ("1日の尿の量", "体重1kgあたり10〜20mL<br><small>Merck Veterinary Manual</small>"), ("多尿とされる量", "体重1kgあたり50mLを超える<br><small>Today's Veterinary Practice</small>")], " stg"),
+        '<p class="aside">回数の数字だけで、病気かどうかは分かりません。大事なのは<b>その子のふだんと比べて増えた・減った</b>です。ふだんの回数を知るために、まず1〜2週間つけてみてください。</p>',
+        sec("回数や量が増える病気"),
+        '<p class="intro">Cornell大学は、腎臓の病気・甲状腺の病気・糖尿病では、水をたくさん飲み、おしっこの回数が増えることが多いと説明しています。慢性腎臓病では、おしっこの量が増え、それを補うように水を飲む量も増えます。</p>',
+        sec("おうちでの数え方"),
+        karte([("固まる砂なら、固まりの数と大きさ", "掃除のときに、おしっこの固まりの数を数えます。いつもより大きい・小さい・数が多いと感じたら、記録表に書きます。"),
+               ("掃除は毎日、同じ時間に", "Cornell大学は、固まる砂なら固まりとうんちを毎日取りのぞくよう書いています。AAFPは1日1〜2回としています。時間をそろえると、1日分として数えやすくなります。"),
+               ("システムトイレなら、シートの広がりと色", "回数は数えにくいので、シートを替えるときの広がり方や色を見ます。"),
+               ("多頭飼いのとき", "どの子のおしっこか分かりにくくなります。トイレの数は「頭数＋1」が目安とされています（AAFP、Cornell大学）。")]),
+    ]
+    sheet = month_sheet([], ["おしっこの回数<br><small>固まりの数</small>", "大きさ<br><small>大・中・小</small>", "うんち<br><small>回数</small>", "水・ごはん", "気づいたこと"],
+                        "掃除のときに数えて書きます。色・血・におい・トイレ以外でした・いきんでいた、などは「気づいたこと」に。")
+    bottom = [sec("スマートフォンで残すなら"),
+              appcard('おしっこ・うんち・体重・ごはん・皮下点滴をワンタップで記録して、先生に見せるPDFにまとめるなら、<a href="/nyanjin/">にゃん腎ノート</a>（猫の腎臓病の記録アプリ）があります。糖尿病の子には <a href="/nyanto/">にゃん糖ノート</a>。'
+                      '<br><a href="/neko/insuiryo/">猫の飲水量の測り方と計算</a>　<a href="/neko/jinzo/">猫の腎臓病（慢性腎臓病）のまとめへ</a>')]
+    qas = [("猫のおしっこが1日1回です。少ないですか？", "AAFPの指針では、平均は1日2回で、前後2回の幅があるとされています。急に減った、出にくそうにしている場合は、すぐ病院に連絡してください。ふだんの回数と比べてどうかを、獣医さんに伝えてください。"),
+           ("1日に5回以上トイレに行きます。", "回数が増えた理由は、量が増えた場合と、少しずつ何度も出している場合で違います。固まりの大きさも一緒に記録して、獣医さんに見せてください。いきんでいる・出ていないときは、すぐ連絡を。"),
+           ("何時間おしっこが出なかったら病院ですか？", "時間の長さより、様子が大事です。トイレに行くのに出ない、いきむ、鳴くときは、時間を待たずにすぐ連絡してください。尿道の詰まりは緊急とされています。"),
+           ("おしっこは、どうやって病院に持っていきますか？", "Cornell大学は、吸収しない専用のビーズを入れたトイレから採る方法を挙げています。採り方と容器は、病院に聞いてください。"),
+           no_judge]
+    record_page(path, "猫のおしっこの回数｜1日何回？トイレ回数の目安と記録表",
+                "猫のおしっこは1日何回？全米猫獣医師協会（AAFP）の指針にある目安（1日2回±2回）と、尿の量の目安、すぐ病院へ連絡するサイン、固まりの数での数え方をまとめました。印刷できる1か月分のトイレの記録表つき。",
+                "猫のおしっこの回数", "1日何回？ 目安と、トイレの記録表", [("猫", "/neko/"), ("おしっこの回数", path)], "jinzo",
+                top, "トイレの記録表（印刷用）", "トイレの記録表を印刷する（A4・1か月分）", sheet, bottom, qas,
+                [SRC_AAFP_BEHAV, SRC_MERCK_URINE, SRC_TVP_PUPD, SRC_CORNELL_FLUTD, SRC_CORNELL_SOIL, SRC_ICC_BLOCK, SRC_MERCK_UE_CAT, SRC_CORNELL_CKD2], disc)
+
+    # 犬
+    path = "/inu/oshikko/"
+    top = [
+        '<p class="intro">犬のおしっこの回数について、資料にある目安と、おうちでの記録のしかたをまとめました。下に、1か月分の<b>おしっこの記録表</b>があります。</p>',
+        '<h2 class="h2s first">すぐ病院へ連絡するとき</h2>',
+        karte([("いきむのに出ない・ぽたぽたとしか出ない", "Merck Veterinary Manualは、おしっこがまったく出ない様子の犬は、すぐに救急の治療が必要としています。"),
+               ("鳴く・血が混じる・勢いが弱い", "尿道が詰まっているときに見られるとされています（Merck Veterinary Manual）。")]),
+        sec("犬のおしっこは1日何回？"),
+        '<p class="intro">「成犬は1日◯回」と回数を示した大学や学会の資料は、見つけられませんでした。資料にあるのは、<b>外へ出る間隔</b>と<b>1日の尿の量</b>の目安です。</p>',
+        table(["項目", "資料にある目安"],
+              [("成犬の間隔", "できれば約4時間ごとに、外へ出る機会を<br><small>Ohio州立大学</small>"), ("子犬の間隔", "月齢×1時間（前後1時間）がおおよその目安<br><small>Ohio州立大学</small>"),
+               ("1日の尿の量", "体重1kgあたり20〜100mL<br><small>Merck Veterinary Manual</small>"), ("多尿とされる量", "体重1kgあたり50mLを超える<br><small>Today's Veterinary Practice</small>")], " stg"),
+        '<p class="aside">尿の量は、資料によって幅があります。大事なのは<b>その子のふだんと比べて増えた・減った</b>です。まず1〜2週間つけて、ふだんの回数を知っておきます。</p>',
+        sec("回数や量が増える病気"),
+        '<p class="intro">Cornell大学は、水を飲む量とおしっこが増える原因として、尿路感染・糖尿病・腎臓病・副腎の病気・子宮蓄膿症・肝臓の病気を挙げ、気づいたら受診するようすすめています。<b>診てもらうまで、水は制限しない</b>よう書かれています。</p>',
+        karte([("少しずつ何度もする", "Cornell大学は、尿路感染のサインとして、いきむ・少量を何度もする・家の中での失敗・血が混じる、を挙げています。"),
+               ("1回の量が多く、回数も多い", "水を飲む量も増えていないか、あわせて見ます。")]),
+        sec("おうちでの記録のしかた"),
+        karte([("回数は、正の字で", "散歩のときと、家のトイレシートの両方を数えます。"),
+               ("量は「多い・ふつう・少ない」で", "シートなら広がり方、外なら出ている時間の長さが手がかりになります。"),
+               ("色と、いつもと違う様子", "濃い・薄い・赤っぽい、いきんでいた、夜中に起きてした、失敗した、など。"),
+               ("飲んだ水の量も一緒に", "おしっこが増えたと感じたら、水の量も測っておくと診察で役立ちます。")]),
+    ]
+    sheet = month_sheet([], ["おしっこの回数", "量<br><small>多・ふつう・少</small>", "うんち<br><small>回数</small>", "水・ごはん", "気づいたこと"],
+                        "回数は正の字で。色・血・いきんでいた・夜中にした・失敗した、などは「気づいたこと」に。")
+    bottom = [sec("あわせて使える道具"),
+              cards([("犬の飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+                     ("犬の腎臓病と、おうちの記録", "/inu/jinzo/", "皮下点滴・ごはん・体重・検査の数値", None),
+                     ("犬の糖尿病と、おうちの記録", "/inu/tonyo/", "インスリン・血糖値・食べた量・体重", None)])]
+    qas = [("成犬のおしっこは、1日何回がふつうですか？", "回数を示した大学や学会の資料は見つけられませんでした。Ohio州立大学は、成犬には約4時間ごとに外へ出る機会を、としています。その子のふだんの回数を記録して、そこからの変化を見てください。"),
+           ("どのくらい我慢できますか？", "Ohio州立大学は、成犬は8時間以上我慢できると考えてよい、としたうえで、できれば約4時間ごとに機会をつくるようすすめています。病気によっては、もっと頻繁に必要になります。"),
+           ("おしっこが増えたので、水を減らしてもいいですか？", "減らさないでください。Cornell大学は、診てもらうまでは、その水が必要だと考えるよう書いています。"),
+           no_judge]
+    record_page(path, "犬のおしっこの回数｜1日何回？間隔と量の目安、記録表",
+                "犬のおしっこは1日何回？大学の資料にある外へ出る間隔の目安（成犬は約4時間ごと）と1日の尿の量、回数が増える病気、すぐ病院へ連絡するサインをまとめました。印刷できる1か月分のおしっこの記録表つき。",
+                "犬のおしっこの回数", "間隔と量の目安と、おしっこの記録表", [("犬", "/inu/"), ("おしっこの回数", path)], "brand",
+                top, "おしっこの記録表（印刷用）", "おしっこの記録表を印刷する（A4・1か月分）", sheet, bottom, qas,
+                [SRC_OSU_DOG, SRC_MERCK_URINE, SRC_TVP_PUPD, SRC_CORNELL_PUPD, SRC_CORNELL_UTI, SRC_MERCK_UE_DOG], disc)
+
+
+def build_shinpaku():
+    for a in ("neko", "inu"):
+        an = ANIMAL[a]
+        path = "/%s/shinpakusu/" % a
+        if a == "inu":
+            rows = [("安静時<br><small>Merck Veterinary Manual</small>", "70〜120回"), ("飼い主向けの解説<br><small>Merck Veterinary Manual</small>", "60〜120回"),
+                    ("小型犬（約14kg以下）<br><small>American Red Cross</small>", "100〜140回"), ("中型・大型犬<br><small>American Red Cross</small>", "60〜100回"), ("1歳未満の子犬<br><small>American Red Cross</small>", "120〜160回")]
+            where = [("左の胸", "左の前足のひじが胸に当たるあたり（5番目の肋骨のあたり）で、心臓の拍動を感じられます。体の右側を下にして寝かせ、その場所に手を当てます（American Red Cross）。"),
+                     ("後ろ足の内もも", "犬の脈は、ふつう太ももの動脈で触れます（Merck Veterinary Manual）。足の付け根の内側に、指をそっと当てます。")]
+            kuse = ("速くなったり遅くなったりする", "静かにしている健康な犬では、息を吸うと速く、吐くと遅くなり、リズムが不規則なのがふつうです（Merck Veterinary Manual）。")
+            wide = "体が大きい動物ほど、心拍はゆっくりになります（Merck Veterinary Manual）。"
+            srcs = [SRC_MERCK_HR, SRC_MERCK_HEART_DOG, SRC_REDCROSS_DOG, SRC_ACVIM_MMVD]
+            app = '心臓病のわんちゃんの毎日の記録には、<a href="/wanshin/">わん心ノート</a>（寝ているときの呼吸数・お薬・咳・体重）があります。<br><a href="/inu/kokyusu/">犬の呼吸数カウンター</a>　<a href="/inu/shinzo/">犬の心臓病（僧帽弁閉鎖不全症）のまとめへ</a>'
+            desc = "犬の心拍数を、15秒タップして数えるカウンター（無料・登録なし）。資料にある目安（安静時70〜120回、小型犬は100〜140回）、胸と内ももでの触り方、呼吸に合わせて速さが変わる理由をまとめました。"
+            ans = "Merck Veterinary Manualの表では、安静時は70〜120回です。American Red Crossは、小型犬100〜140回、中型・大型犬60〜100回、子犬120〜160回としています。"
+            also = '<p class="aside">心臓病の犬について、ACVIM（米国獣医内科学会）の指針は、おうちで呼吸数と心拍数を見ることをすすめたうえで、悪化を早く知る手がかりとして<b>寝ているときの呼吸数</b>がふだんより増えることを挙げています。毎日ひとつ数えるなら、<a href="/inu/kokyusu/">呼吸数</a>から始めるのがおすすめです。</p>'
+        else:
+            rows = [("安静時<br><small>Merck Veterinary Manual</small>", "120〜140回"), ("診察のとき<br><small>Merck Veterinary Manual</small>", "150〜220回"), ("応急手当の資料<br><small>American Red Cross</small>", "160〜220回")]
+            where = [("左の胸", "左の前足のひじが胸に当たるあたり（5番目の肋骨のあたり）で、心臓の拍動を感じられます（American Red Cross）。"),
+                     ("後ろ足の内もも", "足が体につながる付け根の内側に、人さし指と中指を軽く当てます（American Red Cross）。")]
+            kuse = ("病院では速くなる", "Merck Veterinary Manualは、診察室の猫では160〜180回を超えることが多いとしています。おうちで落ち着いているときの回数とは、分けて考えます。")
+            wide = ""
+            srcs = [SRC_MERCK_HR, SRC_MERCK_TRIAGE, SRC_MERCK_HEART_DX, SRC_REDCROSS_CAT]
+            app = '猫の心拍数を毎日記録できる専用アプリは、いまありません。日付と一緒にメモしておくと、診察で見せられます。<br><a href="/neko/kokyusu/">猫の呼吸数カウンター</a>　<a href="/neko/">猫の持病と、おうちの記録へ</a>'
+            desc = "猫の心拍数を、15秒タップして数えるカウンター（無料・登録なし）。資料にある目安（安静時120〜140回、診察のときは150〜220回）と、胸と内ももでの触り方をまとめました。"
+            ans = "Merck Veterinary Manualの表では、安静時は120〜140回、診察のときの目安は150〜220回です。American Red Crossは160〜220回としています。"
+            also = '<p class="aside">心臓の病気の経過を見るときは、<a href="/neko/kokyusu/">寝ているときの呼吸数</a>もあわせて数えておくと、診察で役立ちます。</p>'
+        guide = [
+            ("資料にある、%sの心拍数の目安" % an,
+             table(["資料", "1分あたり"], rows, " stg") +
+             '<p class="aside">資料によって数字に幅があります。%s<b>その子が落ち着いているときの回数</b>を何回か数えて、ふだんの値を知っておくのがいちばんの手がかりです。</p>' % wide),
+            ("どこで触るか", where),
+            ("数えるときのコツ", [
+                ("落ち着いているときに", "寝ているとき、静かに休んでいるときに数えます。遊んだあとや来客のあとは避けます。"),
+                kuse,
+                ("嫌がったらやめる", "押さえつけて数えると、それだけで速くなります。なでながら、そっと手を当てます。"),
+                ("うまく触れないとき", "分かりにくい子もいます。触る場所は、診察のときに獣医さんに教わると確かです。")]),
+            ("何回なら連絡するか",
+             '<p class="intro">心拍数が何回を超えたら連絡、という数字を示した飼い主向けの資料は、見つけられませんでした。<b>連絡の目安は、かかりつけの獣医さんに確認してください。</b></p>' + also +
+             '<p class="aside">ぐったりしている、失神した、呼吸が苦しそうなときは、数えるより先に、すぐ病院へ連絡してください。</p>'),
+        ]
+        qas = [("%sの心拍数は、1分間に何回がふつうですか？" % an, ans + "資料で幅があるので、その子のふだんの回数を知っておくことが大切です。"),
+               ("なぜ15秒なのですか？", "%sの心拍は速いので、長く数えると数えまちがいが増えます。このカウンターは15秒数えて4倍し、1分あたりの回数を出します。" % an),
+               ("数えた回数は保存されますか？", "このページには保存されません。日付と一緒にメモしておいてください。"),
+               ("回数が多いか少ないかを、判定してくれますか？", "いいえ。このページは数えるための道具と、資料の紹介です。回数の良し悪しは判断しません。記録を見せて、かかりつけの獣医さんに確認してください。")]
+        text = dict(tap="心臓の拍動1回ごとにタップ", start="はじめる（15秒）",
+                    how=["落ち着いているとき（寝ているとき・静かに休んでいるとき）に数えます。", "左の胸か、後ろ足の内ももに手を当てて、<strong>トクン</strong>という拍動を探します。",
+                         "「はじめる」を押して、拍動1回ごとに大きなボタンをタップします。15秒で止まり、4倍して1分あたりの回数を出します。"],
+                    done="15秒で <strong>{n}回</strong>。1分あたり <strong>{m}回</strong> です。")
+        counter_page(path, "%sの心拍数カウンター｜15秒タップで数える・1分あたりの目安" % an, desc,
+                     "%sの心拍数カウンター" % an, "15秒タップして、1分あたりの回数を出します", [(an, "/%s/" % a), ("心拍数カウンター", path)],
+                     "数え方", app, qas, guide=guide, sources=srcs, text=text, dur=15, mul=4)
+
+
+def build_seki():
+    path = "/inu/shinzo/seki-kirokuhyo/"
+    top = [
+        '<p class="intro">心臓病のわんちゃんの<b>咳</b>を、診察で伝えやすい形で残すための記録表です。咳の原因と、残しておくとよいことを、大学や学会の資料からまとめました。</p>',
+        '<h2 class="h2s first">すぐ病院へ連絡するとき</h2>',
+        karte([("ひどい咳に、呼吸の苦しさが重なっている", "Tufts大学は、これを緊急とし、すぐに獣医師の診察を受けるよう書いています。"),
+               ("失神した", "ひどい咳・呼吸が苦しい・失神は、急いで受診が必要な場合があるとされています（Tufts大学）。"),
+               ("歯ぐきや舌が青っぽい", "Cornell大学は、呼吸が苦しい・歯ぐきや舌が青くなる・失神するときは、すぐ受診するよう書いています（気管虚脱の資料）。")]),
+        sec("咳は、心臓のせいとは限りません"),
+        karte([("心不全で、肺に水がたまる", "Tufts大学は、心臓病の咳は、肺やそのまわりに水がたまって起こることが多いとしています。利尿薬を使っている子の咳がひどくなるのは、心不全が悪くなっているサインのことがあります。"),
+               ("大きくなった心臓が、気管支を押す", "ACVIMの指針は、肺に水がなくても、大きくなった心臓がそばの気管支を押して咳が出ることがある、としています。"),
+               ("気管や気管支の病気", "僧帽弁の病気になりやすい犬は、気管や気管支の病気も一緒に持っていることが多く、咳があるからといって心不全とは限りません（ACVIM）。Merck Veterinary Manualは、咳と心雑音のある犬の多くは心不全ではなく、慢性気管支炎によることが多いとしています。"),
+               ("気管虚脱", "小型犬に多く、ガーガーという乾いた咳が特徴です。興奮・運動・暑さと湿気・首への圧迫で悪くなります（Cornell大学）。")]),
+        '<p class="aside">どれが原因かは、X線などの検査で獣医さんが見分けます。<b>おうちでできるのは、咳の様子をそのまま残すこと</b>です。</p>',
+        sec("残しておくとよいこと", "Tufts大学が、獣医師に伝える材料として挙げているものです。"),
+        karte([("動画", "咳をしているところを撮っておきます。音と姿勢が、そのまま伝わります。"),
+               ("時間帯", "決まった時間に出るかどうか。朝・昼・夜・寝ているとき。"),
+               ("きっかけ", "興奮したとき、食べたあと、水を飲んだあと、夜。"),
+               ("回数", "1日にどのくらいか。正の字や「多い・少ない」で十分です。")]),
+        sec("咳と一緒に、寝ているときの呼吸数を"),
+        '<p class="intro">Merck Veterinary Manualは、肺に水がたまっていないかを知る手がかりとして、飼い主が寝ているときの呼吸数を数えること（ぐっすり寝ているとき・涼しい場所で）を挙げています。ACVIMの指針も、ふだんより呼吸数が増えることを、悪化を早く知る手がかりとしています。咳だけでは分からないことが、呼吸数と並べると見えてきます。</p>',
+        cards([("犬の呼吸数カウンター", "/inu/kokyusu/", "寝ているときの呼吸を30秒タップして数えます", None)]),
+    ]
+    sheet = month_sheet([("咳が出た時間帯", 4), ("きっかけ", 3), ("そのほか", 2)],
+                        ["朝", "昼", "夜", "寝て<br>いるとき", "興奮", "食後・<br>水のあと", "散歩・<br>運動", "寝ているとき<br>の呼吸数", "動画・気づいたこと"],
+                        "時間帯ときっかけは、出たら○か正の字。動画を撮った日は「動」。吐き出した・苦しそうだった、などは右の欄に。")
+    bottom = [sec("スマートフォンで残すなら"),
+              appcard('咳・寝ているときの呼吸数・お薬・体重をまとめて記録し、先生に見せるPDFにするなら、<a href="/wanshin/">わん心ノート</a>（犬の心臓病の記録アプリ）があります。<br><a href="/inu/shinzo/">犬の心臓病（僧帽弁閉鎖不全症）のまとめへ</a>')]
+    qas = [("咳が出たら、心臓病が悪くなったということですか？", "そうとは限りません。ACVIMの指針は、咳があるからといって心不全の症状とは限らないとしています。気管や気管支の病気でも咳は出ます。記録と動画を持って、獣医さんに相談してください。"),
+           ("咳止めを飲ませてもいいですか？", "自己判断では飲ませないでください。Merck Veterinary Manualは、うっ血性心不全の治療では、咳止めは一般にはすすめられないとしています。使うかどうかは獣医さんが決めます。"),
+           ("夜や明け方に咳が出ます。", "時間帯は、獣医さんが原因を考える材料になります。この表の「夜」「寝ているとき」に印をつけ、できれば動画も撮ってください。"),
+           ("どのくらい咳が出たら受診ですか？", "回数の目安を示した資料は見つけられませんでした。増えてきた、呼吸数も増えている、元気や食欲が落ちたときは、早めに連絡してください。呼吸が苦しそうなとき・失神したときは、すぐに。"),
+           ("猫でも使えますか？", "Tufts大学とCornell大学は、猫は心臓病で咳をすることが少ないとしています。猫の咳は、ほかの原因を調べるために受診してください。")]
+    record_page(path, "犬の心臓病 咳の記録表（印刷用）｜咳の原因と、残しておくこと",
+                "心臓病の犬の咳の記録表（A4・1か月分・無料）。咳が出た時間帯・きっかけ・寝ているときの呼吸数を書けます。咳の原因（肺の水・心臓の拡大・気管や気管支の病気）と、すぐ受診するサインを大学と学会の資料から。",
+                "犬の心臓病 咳の記録表", "咳の原因と、残しておくこと", [("犬", "/inu/"), ("心臓病", "/inu/shinzo/"), ("咳の記録表", path)], "shinzo",
+                top, "咳の記録表（印刷用）", "咳の記録表を印刷する（A4・1か月分）", sheet, bottom, qas,
+                [SRC_TUFTS_COUGH, SRC_TUFTS_DOG, SRC_ACVIM_MMVD, SRC_MERCK_HF, SRC_MERCK_HF_DOG, SRC_CORNELL_TRACHEA,
+                 ("Cornell University College of Veterinary Medicine「Pets Get Heart Disease Too」", "https://www.vet.cornell.edu/pets-get-heart-disease-too", "猫は心臓病で咳をすることがとても少ない")],
+                "このページは、資料の紹介と、記録のための表です。咳の原因の判断や、お薬の判断はしません。咳が続くとき・ひどくなったときは、かかりつけの獣医さんにご相談ください。")
+
+
+def build_gohan():
+    path = "/neko/jinzo/gohan-kirokuhyo/"
+    top = [
+        '<p class="intro">腎臓病の猫さんの<b>ごはん</b>を、診察で伝えやすい形で残すための記録表です。腎臓用の療法食のことと、切り替えの進め方を、IRIS（国際獣医腎臓病研究グループ）などの資料からまとめました。</p>',
+        sec("腎臓用の療法食とは"),
+        '<p class="intro">IRISは、腎臓用の療法食を、<b>リンを減らし、質のよいたんぱく質の量を調整し、カロリーを高め</b>、ビタミンB群・オメガ3脂肪酸・抗酸化成分・カリウムを加えた食事と説明しています。</p>',
+        karte([("資料にある効果", "IRISは、これまでの研究は、腎臓用の食事のほうが経過がよい（より長く生き、尿毒症の発作が少ない）という結論を強く支えている、としています。"),
+               ("いつから", "IRISは、ステージ2で検討し、ステージ3と4では与えることをすすめています。始める時期は、かかりつけの獣医さんと決めます。"),
+               ("一般のフードとの違い", "Tufts大学は、お店で買える一般のフードは、腎臓病の子にはリンとたんぱく質が多すぎる、としています。")]),
+        sec("切り替えの進め方"),
+        '<p class="intro">IRISは、元のごはんに新しいごはんを少しずつ混ぜ、<b>2〜3週間かけて</b>切り替える方法を示し、猫は3週間かけたほうが受け入れやすいとしています。</p>',
+        table(["週", "腎臓用", "元のごはん"], [("1週目", "25％", "75％"), ("2週目", "50％", "50％"), ("3週目", "75％", "25％"), ("4週目", "100％", "—")]),
+        karte([("混ぜるのを嫌がる子は、並べて出す", "International Cat Careは、7〜14日以上かけて切り替えること、古いごはんと新しいごはんを少しずつ隣に並べて出す方法を挙げています。混ぜると食べなくなる子もいるので、少量で試します。"),
+               ("少し温める", "IRISは、缶詰は室温より少し温かくして出すようすすめています。International Cat Careは、30℃前後としています。"),
+               ("少しずつ、回数を分けて", "少量を何回かに分けると、食べやすくなります（IRIS）。"),
+               ("ごはんに薬を混ぜない", "IRISは、薬をごはんに混ぜると食べる量が減ったり、そのごはんを嫌いになったりするため、すすめていません。"),
+               ("具合が悪いときに始めない", "IRISは、入院中には新しい療法食を始めず、落ち着いて家に戻ってから試すよう書いています。")]),
+        sec("食べないとき"),
+        karte([("何も食べないより、元のごはんを", "International Cat Careは、新しいごはんをまったく食べないときは、元のごはんを出し続けて、動物病院に連絡するよう書いています。"),
+               ("食べない時間を長くしない", "Cornell大学は、慢性腎臓病の猫は、比較的短いあいだ食べないだけでも大きな問題が起こりうるとし、切り替え中もかならず食べていることを確かめるよう書いています。"),
+               ("全部を切り替えられなくても", "IRISは、100％に切り替えられないときは、療法食を一部だけ混ぜる方法もカロリーを保つ助けになる、としています。International Cat Careは、食欲を助ける薬について獣医さんに相談する方法も挙げています。")]),
+        '<p class="aside">何日食べなければ受診、という日数を示した資料は見つけられませんでした。食べる量が減ってきたら、早めに連絡してください。この記録表の「食べた割合」が、そのまま説明の材料になります。</p>',
+        sec("おやつ・水"),
+        karte([("上にのせるものは少しだけ", "IRISは、療法食への興味を引くために上にのせるものは、1日のカロリーの10％未満としています。"),
+               ("避けたいおやつ", "Tufts大学は、肉やチーズなどたんぱく質の多いもの、チーズ・パン・ハムなど塩分の多いものを避けるよう書いています。"),
+               ("水をたくさん飲めるように", "Cornell大学とInternational Cat Careは、できればウェットの療法食にすること、きれいな水を家の何か所かに置くこと、流れる水の器を試すことを挙げています。")]),
+        sec("記録しておくと、診察で役立つこと"),
+        '<p class="intro">IRISは、栄養の確認として、<b>体重・体型・筋肉のつき方・食べているカロリー</b>と、フード・おやつ・サプリメント・薬を飲ませるために使うものまで含めた食事の内容を見るよう書いています。おうちでは、何を・どのくらい食べたかを毎日ひとこと残しておくと、そのまま伝えられます。</p>',
+    ]
+    sheet = month_sheet([("朝", 2), ("夜", 2), ("そのほか", 4)],
+                        ["ごはんの<br>種類", "食べた<br>割合", "ごはんの<br>種類", "食べた<br>割合", "おやつ・<br>その他", "吐いた", "体重", "気づいたこと"],
+                        "食べた割合は「10割・5割・2割」のように。種類は 療＝療法食、元＝元のごはん、ウ＝ウェット、ド＝ドライ など、分かる書き方で。体重は量った日だけ。")
+    bottom = [sec("あわせて使える道具"),
+              cards([("猫のカロリー計算", "/neko/calorie/", "体重から1日に必要なカロリーとフードの量", None),
+                     ("猫の体型の早見表（BCS）", "/neko/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None),
+                     ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+                     ("猫の腎臓病（慢性腎臓病）", "/neko/jinzo/", "症状・検査・ステージ・治療の流れと、おうちの記録", None)]),
+              sec("スマートフォンで残すなら"),
+              appcard('ごはん・体重・お薬・皮下点滴をワンタップで記録して、検査の数値と一緒に先生に見せるPDFにまとめるなら、<a href="/nyanjin/">にゃん腎ノート</a>（猫の腎臓病の記録アプリ）があります。')]
+    qas = [("療法食を食べてくれません。", "まず、元のごはんを出して食べられるようにし、動物病院に連絡してください（International Cat Care）。切り替えをゆっくりにする、温める、並べて出す、などの方法があります。"),
+           ("療法食は、どのメーカーのものがよいですか？", "このページでは扱いません。その子の検査の数値や好みで変わるため、かかりつけの獣医さんと決めてください。"),
+           ("療法食と、ふつうのフードを混ぜてもいいですか？", "IRISは、100％に切り替えられないときに、療法食を一部混ぜる方法もカロリーを保つ助けになるとしています。割合は、獣医さんと相談してください。"),
+           ("リンの吸着剤を使えば、ふつうのごはんでもいいですか？", "IRISは、たんぱく質の多いごはんにリン吸着剤を足す方法の効果は疑わしい、としています。使うかどうかは獣医さんが決めます。"),
+           ("手作りのごはんでもいいですか？", "このページでは扱いません。かならず獣医さんに相談してください。")]
+    record_page(path, "猫の腎臓病 ごはんの記録表（印刷用）｜療法食への切り替えと、食べないとき",
+                "腎臓病の猫のごはんの記録表（A4・1か月分・無料）。朝夜に食べた種類と割合、おやつ、体重を書けます。腎臓用の療法食の中身、3週間かけた切り替えの進め方、食べないときにすることを、IRISなどの資料から。",
+                "猫の腎臓病 ごはんの記録表", "療法食への切り替えと、食べないとき", [("猫", "/neko/"), ("腎臓病", "/neko/jinzo/"), ("ごはんの記録表", path)], "jinzo",
+                top, "ごはんの記録表（印刷用）", "ごはんの記録表を印刷する（A4・1か月分）", sheet, bottom, qas,
+                [SRC_IRIS_DIET, SRC_ICC_CKD, SRC_CORNELL_CKD2, SRC_TUFTS_KIDNEY],
+                "このページは、資料の紹介と、記録のための表です。フードの種類や量の判断はしません。食事の内容は、かかりつけの獣医さんにご相談ください。")
+
+
 def build_tenkan():
     path = "/inu/tenkan-kirokuhyo/"
     qas = [("発作が1回だけで、すぐ元気になりました。受診は必要ですか？", "はい。短い発作が1回だけでも、受診して相談するようTexas A&M大学はすすめています。動画と記録を持っていきます。夜間に迷うときは、救急の病院に電話で聞いてください。"),
@@ -3032,6 +3439,11 @@ if __name__ == "__main__":
     build_hannou()
     build_inu_kusuri()
     build_tenkan()
+    build_taion()
+    build_oshikko()
+    build_shinpaku()
+    build_seki()
+    build_gohan()
     build_neko_tenkan()
     build_apps()
     build_library()

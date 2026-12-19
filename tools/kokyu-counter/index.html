@@ -133,14 +133,14 @@
   </div>
   <p class="foot-meta"><a href="/kiroku/">記録のしかた・道具の一覧</a>　<a href="https://omamorikarte.com/pocket-tools-jp/privacy.html">プライバシーポリシー・お問い合わせ</a><br>English: <a href="/kidney-notes/" lang="en">Kidney Notes</a>　<a href="/heart-notes/" lang="en">Heart Notes</a>　<a href="/diabetes-notes/" lang="en">Diabetes Notes</a><br>© おまもりカルテ　最終更新 2026-12-19</p>
 </div></footer>
-<script>var MSG={"done": "30秒で <strong>{n}回</strong>。1分あたり <strong>{m}回</strong> です。"};</script><script>
+<script>var MSG={"done": "30秒で <strong>{n}回</strong>。1分あたり <strong>{m}回</strong> です。", "dur": 30, "mul": 2};</script><script>
 (function(){
-  var DUR=30, n=0, left=DUR, t=null, run=false;
+  var DUR=MSG.dur||30, MUL=MSG.mul||2, n=0, left=DUR, t=null, run=false;
   var $=function(id){return document.getElementById(id)};
   var tap=$('tap'), cnt=$('count'), tm=$('time'), res=$('result'), st=$('start'), rs=$('reset');
   function show(){cnt.textContent=n; tm.textContent=left;}
   function end(){clearInterval(t); run=false; tap.disabled=true; tap.classList.remove('on');
-    res.innerHTML=MSG.done.replace('{n}',n).replace('{m}',n*2); res.hidden=false; st.hidden=true; rs.hidden=false;}
+    res.innerHTML=MSG.done.replace('{n}',n).replace('{m}',n*MUL); res.hidden=false; st.hidden=true; rs.hidden=false;}
   st.onclick=function(){n=0; left=DUR; show(); res.hidden=true; run=true; tap.disabled=false; tap.classList.add('on'); st.hidden=true; rs.hidden=false;
     t=setInterval(function(){left--; show(); if(left<=0) end();},1000);};
   rs.onclick=function(){clearInterval(t); run=false; n=0; left=DUR; show(); res.hidden=true; tap.disabled=true; tap.classList.remove('on'); st.hidden=false; rs.hidden=true;};
