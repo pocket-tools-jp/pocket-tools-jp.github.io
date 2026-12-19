@@ -12,6 +12,7 @@ import datetime, hashlib, html as _html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from apps_data import APPS, EN_APPS  # noqa: E402
+import photos  # noqa: E402
 
 BASE = "https://omamorikarte.com"
 SITE = "おまもりカルテ"
@@ -370,6 +371,7 @@ def write_page(path, title, desc, h1, tag, body, crumbs=None, color="brand", ext
     """hero を渡さなければ下層ページの見出し帯を作る。wrap=True で本文を .page（読みやすい幅）に入れる。"""
     accent, dark, soft = COLORS[color]
     url = BASE + path
+    body = photos.insert(path, body)
     lds = []
     if path == "/":
         lds.append(dict({"@context": "https://schema.org"}, **ORG))

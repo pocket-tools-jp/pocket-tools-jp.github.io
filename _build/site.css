@@ -85,6 +85,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.shots:focus-visible{
 .lead{color:#6A5E52;margin-top:8px;max-width:40em;font-size:15.5px}
 .page{max-width:760px;margin:0 auto;padding:30px 20px 64px}
 .page.wide{max-width:1040px}
+.photo{margin:0 0 26px}
+.photo img{display:block;width:100%;height:auto;border-radius:16px}
+.h2s+.photo{margin-top:16px}
 .page>.intro{font-size:16px;line-height:2}
 .h2s{font-family:var(--disp);font-size:21px;color:var(--ai);line-height:1.5;margin:52px 0 6px;letter-spacing:.02em;padding-left:14px;position:relative}
 .h2s::before{content:"";position:absolute;left:0;top:.3em;bottom:.3em;width:5px;border-radius:3px;background:var(--accent)}
@@ -350,7 +353,7 @@ h2[id]{scroll-margin-top:16px}
 @media print{
   @page{size:A4;margin:10mm}
   body{line-height:1.4}
-  .noprint,.site-head,.site-foot,.sprite,.hero-sub .crumb,.hero-sub .tag,.hero-sub .fb{display:none!important}
+  .noprint,.photo,.site-head,.site-foot,.sprite,.hero-sub .crumb,.hero-sub .tag,.hero-sub .fb{display:none!important}
   .hero-sub{background:none}
   .hero-sub .in{display:block;padding:0;max-width:none}
   .hero-sub .copy{padding:0 0 4px}
