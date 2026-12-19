@@ -35,6 +35,7 @@ COLORS = {
 }
 # 病気のまとめページ → (色, 顔)
 ICON = {
+    "/inu/geri/": ("brand", "dog"), "/neko/geri/": ("brand", "cat"), "/neko/benpi/": ("jinzo", "cat"), "/neko/kaze/": ("tonyo", "cat"), "/neko/konaien/": ("kojosen", "cat"), "/neko/aids-hakketsubyo/": ("shinzo", "cat"), "/inu/ninchisho/": ("kojosen", "dog"),
     "/inu/cushing/": ("brand", "dog"), "/inu/suien/": ("tonyo", "dog"), "/inu/kikankyodatsu/": ("shinzo", "dog"), "/inu/bokoen/": ("jinzo", "dog"), "/inu/kojosen/": ("kojosen", "dog"), "/inu/addison/": ("brand", "dog"), "/neko/bokoen/": ("jinzo", "cat"),
     "/neko/shinzo/": ("shinzo", "cat"), "/inu/tenkan/": ("kojosen", "dog"),
     "/neko/jinzo/": ("jinzo", "cat"), "/neko/tonyo/": ("tonyo", "cat"), "/neko/kojosen/": ("kojosen", "cat"),
@@ -275,6 +276,7 @@ PUBLISHED = {
     "/kodomo/rinyushoku/calendar/": "2026-12-07", "/kodomo/allergy/hannou/": "2026-12-07",
     "/inu/kusuri/": "2026-12-07", "/inu/tenkan-kirokuhyo/": "2026-12-07", "/neko/tenkan-kirokuhyo/": "2026-12-09",
     "/neko/taion/": "2026-12-19", "/inu/taion/": "2026-12-19", "/neko/oshikko/": "2026-12-19", "/inu/oshikko/": "2026-12-19",
+    "/inu/geri/": "2026-12-20", "/neko/geri/": "2026-12-20", "/neko/benpi/": "2026-12-20", "/neko/kaze/": "2026-12-20", "/neko/konaien/": "2026-12-20", "/neko/aids-hakketsubyo/": "2026-12-20", "/inu/ninchisho/": "2026-12-20",
     "/inu/cushing/": "2026-12-20", "/inu/suien/": "2026-12-20", "/inu/kikankyodatsu/": "2026-12-20", "/inu/bokoen/": "2026-12-20", "/inu/kojosen/": "2026-12-20", "/inu/addison/": "2026-12-20", "/neko/bokoen/": "2026-12-20",
     "/neko/shinzo/": "2026-12-20", "/inu/tenkan/": "2026-12-20", "/inu/jinzo/gohan-kirokuhyo/": "2026-12-20",
     "/neko/shinpakusu/": "2026-12-19", "/inu/shinpakusu/": "2026-12-19", "/inu/shinzo/seki-kirokuhyo/": "2026-12-19", "/neko/jinzo/gohan-kirokuhyo/": "2026-12-19",
@@ -617,6 +619,13 @@ LIBRARY = [
     ("犬の気管虚脱", "/inu/kikankyodatsu/", "咳の特徴・グレード・治療の流れと、記録のしかた", "inu"),
     ("犬の甲状腺機能低下症", "/inu/kojosen/", "症状・検査・治療の流れと、記録のしかた", "inu"),
     ("犬のアジソン病", "/inu/addison/", "症状・検査・治療の流れと、急に悪くなったとき", "inu"),
+    ("猫の下痢・血便", "/neko/geri/", "病院へ行く目安・原因と、印刷できる便の記録表", "neko"),
+    ("猫の便秘", "/neko/benpi/", "何日で受診？原因・治療と、印刷できる便の記録表", "neko jinzo"),
+    ("猫風邪・くしゃみ", "/neko/kaze/", "症状・治るまでの日数・うつり方・治療の流れ", "neko"),
+    ("猫の口内炎・歯周病", "/neko/konaien/", "症状・原因・治療の流れと、抜歯のあと", "neko"),
+    ("猫エイズ・猫白血病", "/neko/aids-hakketsubyo/", "2つの違い・検査・ほかの猫との暮らし方", "neko"),
+    ("犬の下痢・血便", "/inu/geri/", "病院へ行く目安・食事と、印刷できる便の記録表", "inu"),
+    ("犬の認知症", "/inu/ninchisho/", "症状・夜鳴きの原因・治療の流れと、おうちの工夫", "inu"),
     ("犬の腎臓病の食事と記録表", "/inu/jinzo/gohan-kirokuhyo/", "療法食・おやつ・食べてはいけないものと、1か月分の記録表", "inu jinzo"),
     ("子どもの食物アレルギーと、おうちの記録", "/kodomo/allergy/", "食べたもの・症状・負荷試験と自宅での摂取の経過", "kodomo allergy"),
     ("猫の薬の飲ませ方と、投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順、飲ませたあとの水。印刷できるチェック表", "neko jinzo kojosen"),
@@ -711,6 +720,11 @@ def build_animal_hubs():
             ("猫の甲状腺機能亢進症", "/neko/kojosen/", "お薬・体重・T4と腎臓の検査の数値", None),
             ("猫の心臓病", "/neko/shinzo/", "肥大型心筋症の症状・検査・ステージと、呼吸数の記録", None),
             ("猫の膀胱炎・尿路結石", "/neko/bokoen/", "すぐ病院へ行くサイン・原因・療法食はいつまで", None),
+            ("猫の下痢・血便", "/neko/geri/", "病院へ行く目安・原因と、印刷できる便の記録表", None),
+            ("猫の便秘", "/neko/benpi/", "何日で受診？原因・治療と、印刷できる便の記録表", None),
+            ("猫風邪・くしゃみ", "/neko/kaze/", "症状・治るまでの日数・うつり方・治療の流れ", None),
+            ("猫の口内炎・歯周病", "/neko/konaien/", "症状・原因・治療の流れと、抜歯のあと", None),
+            ("猫エイズ・猫白血病", "/neko/aids-hakketsubyo/", "2つの違い・検査・ほかの猫との暮らし方", None),
         ]),
         sec("ブラウザで使える道具"),
         cards([
@@ -754,6 +768,8 @@ def build_animal_hubs():
             ("犬の膀胱炎・尿路結石", "/inu/bokoen/", "症状・結石の種類・療法食はいつまで", None),
             ("犬の甲状腺機能低下症", "/inu/kojosen/", "症状・検査の見方・治療の流れ", None),
             ("犬のアジソン病", "/inu/addison/", "症状・急に悪くなったとき・生涯の治療", None),
+            ("犬の下痢・血便", "/inu/geri/", "病院へ行く目安・食事と、印刷できる便の記録表", None),
+            ("犬の認知症", "/inu/ninchisho/", "症状・夜鳴きの原因・治療の流れと、おうちの工夫", None),
         ]),
         sec("ブラウザで使える道具"),
         cards([
@@ -804,15 +820,18 @@ def build_animal_hubs():
 
 
 # ---------- 病気ごとの入口 ----------
-def disease_hub(path, crumbs, color, title, desc, h1, tag, who, items, tools, app, qas, about=None, sources=None):
+def disease_hub(path, crumbs, color, title, desc, h1, tag, who, items, tools, app, qas, about=None, sources=None, sheet=None):
     """items: (見出し, 説明)。tools: cards() の形。app: HTMLの文 または None。
-    about: 病気そのものの説明（HTMLの部品のリスト）。渡すと記事ページとして出す。sources: 出典。"""
+    about: 病気そのものの説明（HTMLの部品のリスト）。渡すと記事ページとして出す。sources: 出典。
+    sheet: (見出し, 印刷ボタンの文字, 表のHTML)。渡すと、印刷したときは表だけが出る。"""
     doctor = DOCTOR[path.split("/")[1]]
     feats = '<ul class="karte">\n' + "\n".join("  <li><div><b>%s</b><p>%s</p></div></li>" % (a, b) for a, b in items) + "\n</ul>"
     faq_html, faq_ld = faq(qas)
     parts = ['<p class="intro">%s</p>' % who] + list(about or []) + [
              sec("おうちでつけておくと、診察で伝えやすいこと"), feats,
              '<p class="aside">全部をつける必要はありません。どれを優先するかは、%sに聞いてみてください。</p>' % doctor]
+    if sheet:
+        parts = ['<div class="noprint">'] + parts + ["</div>", sec(sheet[0]), print_btn(sheet[1]), sheet[2], '<div class="noprint">']
     if tools:
         parts += [sec("使える道具"), cards(tools)]
     if app:
@@ -824,6 +843,8 @@ def disease_hub(path, crumbs, color, title, desc, h1, tag, who, items, tools, ap
         parts.append('<p class="disclaimer">このページは、公開されている資料の紹介と、記録のしかたの案内です。診断・治療・お薬や点滴の量の判断はしません。症状だけで病気かどうかは分かりません。気になることは、%sにご相談ください。</p>' % (doctor if doctor.startswith('主治医') else 'かかりつけの' + doctor))
     else:
         parts.append('<p class="disclaimer">このページは記録のしかたの紹介です。診断・治療・お薬や点滴の量の判断はしません。体調やお薬のことは、%sにご相談ください。</p>' % (doctor if doctor.startswith('主治医') else 'かかりつけの' + doctor))
+    if sheet:
+        parts.append("</div>")
     write_page(path, title, desc, h1, tag, "\n".join(parts), crumbs=crumbs, color=color, extra_ld=[faq_ld], article=bool(about))
 
 
@@ -1576,6 +1597,323 @@ def inu_bokoen_about():
     ]
 
 
+SRC_CORNELL_DGERI = ("Cornell Riney Canine Health Center「Diarrhea」（2024年3月更新）", "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/diarrhea",
+                     "受診の目安、消化のよい食事、原因、検査、人の下痢止めを使わないこと")
+SRC_MERCK_DGI = ("Merck Veterinary Manual（飼い主向け）「Disorders of the Stomach and Intestines in Dogs」", "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs",
+                 "大腸炎のときの便の様子、パルボウイルス、人用の便秘薬の危険")
+SRC_MERCK_AHDS = ("Merck Veterinary Manual「Acute Hemorrhagic Diarrhea Syndrome in Dogs」", "https://www.merckvetmanual.com/digestive-system/diseases-of-the-large-intestine-in-small-animals/acute-hemorrhagic-diarrhea-syndrome-in-dogs",
+                  "急に血の混じった下痢が大量に出る病気、点滴の治療、抗生物質の位置づけ")
+SRC_TUFTS_CHRONIC = ("Tufts University Petfoodology「What's the Best Diet for Dogs with Chronic Diarrhea?」（2023年）", "https://sites.tufts.edu/petfoodology/2023/03/06/whats-the-best-diet-for-dogs-with-chronic-diarrhea/",
+                     "長く続く下痢の原因と、食事の選び方")
+SRC_CORNELL_CGERI = ("Cornell Feline Health Center「Diarrhea」", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/diarrhea",
+                     "原因、早めに受診する目安、市販薬の注意")
+SRC_ICC_GERI = ("International Cat Care「Diarrhoea in cats」", "https://icatcare.org/articles/diarrhoea-in-cats", "症状、血が混じるとき、記録すること、検査と治療")
+SRC_CORNELL_BENPI = ("Cornell Feline Health Center「Constipation」（2021年更新）", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/constipation",
+                     "原因、治療の種類、食物繊維の働きと注意")
+SRC_ICC_BENPI = ("International Cat Care「Constipation in cats」", "https://icatcare.org/articles/constipation-in-cats", "症状、腎臓病や関節炎との関係、トイレの工夫、治療の流れ")
+SRC_ICC_FLU = ("International Cat Care「Cat flu – upper respiratory infection」（2025年9月更新）", "https://icatcare.org/articles/cat-flu-upper-respiratory-infection",
+               "原因のウイルス、うつり方、食べないときの工夫、治ったあとのキャリア、部屋を分けること")
+SRC_CORNELL_RESP = ("Cornell Feline Health Center「Respiratory Infections」", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/respiratory-infections",
+                    "ヘルペスウイルスとカリシウイルス、真菌の感染、ワクチンの働き")
+SRC_MERCK_FRDC = ("Merck Veterinary Manual「Feline Respiratory Disease Complex」", "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/feline-respiratory-disease-complex",
+                  "潜伏期間、症状が続く日数、人への感染")
+SRC_CORNELL_DENTAL = ("Cornell Feline Health Center「Feline Dental Disease」（2017年更新）", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-dental-disease",
+                      "歯肉炎・歯周炎・歯が溶ける病気の症状と治療、歯みがきの4週間の練習")
+SRC_ICC_DENTAL = ("International Cat Care「Dental Disease in Cats」（2025年9月更新）", "https://icatcare.org/articles/dental-disease-in-cats", "かかる割合、歯肉炎の段階、慢性歯肉口内炎、検診の間隔")
+SRC_ICC_BRUSH = ("International Cat Care「How to brush your cat's teeth」（2025年9月更新）", "https://icatcare.org/articles/how-to-brush-your-cats-teeth", "歯みがきの慣らし方、人用の歯みがき粉を使わないこと")
+SRC_FCGS = ("Therapeutic Management of Feline Chronic Gingivostomatitis: A Systematic Review（Front Vet Sci 2016）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4947586/",
+            "慢性歯肉口内炎の割合、抜歯をしたあとの経過")
+SRC_CORNELL_FIV = ("Cornell Feline Health Center「Feline Immunodeficiency Virus (FIV)」（2021年更新）", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feline-immunodeficiency-virus-fiv",
+                   "うつり方、3つの時期、検査、暮らしの管理、人にうつらないこと")
+SRC_ICC_FIV = ("International Cat Care「Feline immunodeficiency virus (FIV)」", "https://icatcare.org/articles/feline-immunodeficiency-virus-fiv", "症状、子猫の再検査、ほかの猫との暮らし")
+SRC_ICC_FELV = ("International Cat Care「Feline leukaemia virus (FeLV)」", "https://icatcare.org/articles/feline-leukaemia-virus-felv", "うつり方、感染したあとの経過、症状、管理、ワクチン")
+SRC_AAFP_RETRO = ("2020 AAFP Feline Retrovirus Testing and Management Guidelines（J Feline Med Surg 2020）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11135720/",
+                  "検査と再検査、ワクチンのすすめ方、半年ごとの健診、感染した猫の経過")
+SRC_JP_FIV = ("An Updated Nation-Wide Epidemiological Survey of FIV Infection in Japan（J Vet Med Sci 2010）", "https://www.jstage.jst.go.jp/article/jvms/72/8/72_09-0574/_article/-char/en", "2008年の国内の、外に出る猫1,770頭の調査")
+SRC_JP_RETRO = ("Recent prevalence of FCoV, FIV and FeLV infections in Japan（J Vet Med Sci）", "https://agris.fao.org/search/en/records/6472483908fd68d54600899e", "2001年の国内の、健康な猫1,358頭の調査")
+SRC_CORNELL_CDS = ("Cornell Riney Canine Health Center「Cognitive dysfunction syndrome」（2025年10月更新）", "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/cognitive-dysfunction-syndrome",
+                   "病気のしくみ、症状、診断、治療の種類")
+SRC_CORNELL_SENIOR = ("Cornell Riney Canine Health Center「Senior dog dementia」", "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/senior-dog-dementia",
+                      "夜の歩き回りや粗相の工夫、日課、似た症状の前庭の病気")
+SRC_AAHA_CCDS = ("AAHA「First ever guidelines published for diagnosis and monitoring of canine cognitive dysfunction」", "https://www.aaha.org/trends-magazine/publications/first-ever-guidelines-published-for-diagnosis-and-monitoring-of-canine-cognitive-dysfunction/",
+                 "国際的な専門家グループの指針: 2段階の診断と、3段階の重さの区分")
+SRC_JP_NIGHT = ("夜間行動を主訴に行動診療科を受診した高齢犬24頭の後ろ向き調査（日本獣医師会雑誌 2022）", "https://www.jstage.jst.go.jp/article/jvma/75/11/75_e199/_article/-char/ja", "夜に鳴く・歩き回る犬に見つかった病気")
+SRC_TOKYO_CCD = ("Physical signs of canine cognitive dysfunction（J Vet Med Sci 2019）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6943310/", "10歳以上の犬の飼い主への国内の調査。体の変化と認知機能不全")
+
+
+SRC_ENOVAT = ("犬の急な下痢への抗生物質と栄養補助食品の効果をまとめた論文（ENOVAT、Vet J）", "https://pubmed.ncbi.nlm.nih.gov/38049062/", "軽い〜中くらいの下痢での、抗生物質の効果")
+SRC_CORNELL_POISON = ("Cornell Feline Health Center「Poisons」", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/poisons", "人の風邪薬や痛み止めによる中毒")
+SRC_CORNELL_LIPID = ("Cornell Feline Health Center「Hepatic Lipidosis」", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/hepatic-lipidosis", "食べない猫に起こる肝臓の病気")
+SRC_MERCK_RHIN = ("Merck Veterinary Manual「Rhinitis and Sinusitis in Dogs and Cats」", "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/rhinitis-and-sinusitis-in-dogs-and-cats", "猫風邪以外の、鼻の症状の原因")
+
+
+def stool_sheet(who):
+    """便の記録表（1か月分）。"""
+    cols = ["回数", "かたさ<br><small>固・普・軟・水</small>", "色・血・<br>ゼリー状のもの", "吐いた<br><small>回数</small>", "食べたもの・量", "気づいたこと"]
+    note = "かたさは、固い＝固、形がある＝普、形がくずれる＝軟、水のよう＝水。いきんでいた・元気がない・お薬・写真を撮った、などは右の欄に。"
+    if who == "neko":
+        note = note.replace("いきんでいた", "いきんでいた・鳴いた・トイレ以外でした")
+    return ("便の記録表（印刷用）", "便の記録表を印刷する（A4・1か月分）", month_sheet([], cols, note))
+
+
+def inu_geri_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ連絡するとき</h2>',
+        karte([("急に、血の混じった下痢がたくさん出た", "いちごジャムのような便が急に大量に出る病気（急性出血性下痢症候群）があります。短い時間で体の水分を失うため、早い点滴が治療の中心です（Merck Veterinary Manual）。"),
+               ("黒いタールのような便", "胃や腸の上のほうなどで出血しているおそれがあります（Cornell大学）。"),
+               ("吐いている・食べない・ぐったりしている", "下痢と一緒に吐くと、脱水が早く進みます（Cornell大学）。"),
+               ("子犬や、ワクチンが済んでいない犬", "命に関わるパルボウイルス感染症のことがあります（Merck Veterinary Manual）。ほかの犬にうつるので、病院に入る前に電話で伝えてください。")]),
+        '<p class="aside">鮮やかな血が少しだけのときも、Cornell大学は受診をすすめています。元気があっても、便の写真を撮って相談してください。</p>',
+        sec("元気で食欲もあるとき"),
+        '<p class="intro">犬の下痢の多くは軽く、自然におさまるとされています（Cornell大学）。元気も食欲もいつもどおりなら、新しい水をいつでも飲めるようにして、便の様子を見ます。<b>2日ほどたってもおさまらないとき</b>は、受診してください。</p>',
+        '<p class="aside">子犬、シニア犬、持病のある犬、お薬を飲んでいる犬は、日数を待たずに、早めに相談してください。</p>',
+        sec("便の様子と、考えられること"),
+        karte([("少しずつ何度も。ゼリー状のものや、赤い血が混じる", "大腸が炎症を起こしているときに見られます。いきむ、がまんできない、も特徴です。"),
+               ("黒いタール状", "胃や小腸など、上のほうの出血のおそれがあります。"),
+               ("やせてきた・吐く", "大腸より、小腸の病気で見られやすい様子です。"),
+               ("急に、血の混じった水のような便が大量に", "急性出血性下痢症候群やパルボウイルスなどが考えられます。すぐ病院へ連絡してください。")]),
+        '<p class="aside">Merck Veterinary ManualとCornell大学の資料によります。便の見た目だけでは、原因は決められません。</p>',
+        sec("よくある原因"),
+        karte([("食べたもの", "拾い食い、食べ慣れないもの、おやつの食べすぎ、フードの急な切り替え。"),
+               ("ストレス", "ペットホテル、通院、引っ越しなど（Cornell大学）。"),
+               ("寄生虫・ウイルス・細菌", "便の検査で調べます。"),
+               ("ほかの病気", '<a href="/inu/suien/">膵炎</a>、<a href="/inu/addison/">アジソン病</a>、肝臓の病気、異物、腫瘍など（Cornell大学）。くり返すときは、隠れた病気がないかを調べます。')]),
+        sec("下痢のときの食事"),
+        karte([("元気な犬の軽い下痢なら", "Tufts大学は、獣医師と相談したうえでの短い期間の例として、白いごはんと、皮と骨を除いた鶏むね肉（2対1）を挙げています。油や味つけはなし。脂の多い肉は避けます。"),
+               ("長く続けない", "栄養がかたよるため、数日でふだんのフードに戻します（Tufts大学）。2〜3日でよくならなければ受診を（Cornell大学）。"),
+               ("フードを替えたばかりなら", "いったん元のフードに戻し、便が固まってから、1〜2週間かけて替えます（Cornell大学）。"),
+               ("さつまいも・ヨーグルト", "下痢のときにすすめる記載は、今回調べた資料に見つかりませんでした。あげる前に、獣医さんに聞いてください。")]),
+        '<p class="aside">絶食については、12〜24時間あけてから食べさせる方法が紹介されている資料もあります（Cornell大学）。ただ、子犬や小型犬、糖尿病など持病のある犬では危険なことがあります。<b>自己判断で食事を抜かず、電話で確認してください。</b></p>',
+        sec("病院で受ける検査と治療"),
+        karte([("便の検査", "寄生虫などを調べます。便を持っていくと役立ちます（Cornell大学）。"),
+               ("X線・血液検査", "異物や、全身の病気が疑われるときに行います。"),
+               ("治療", "消化のよい療法食、整腸剤、吐き気止め、点滴など、原因と様子に合わせて選びます。"),
+               ("抗生物質", "軽い〜中くらいの急な下痢では、抗生物質を使っても経過はほとんど変わらないとされています（複数の試験をまとめた論文）。使うかどうかは獣医さんが決めます。")]),
+        sec("長く続く・くり返す下痢"),
+        '<p class="intro">数週間から数か月続く下痢は、慢性の下痢として原因を調べます。寄生虫、腸の炎症、脂肪の多い食事が合わないことなどがあり、<b>食物アレルギーは、むしろ少ない原因</b>とされています（Tufts大学）。脂肪を減らす、食物繊維を増やすなど、合う食事は犬によって違うので、食べたものと便の記録が手がかりになります。</p>',
+    ]
+
+
+def neko_geri_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ連絡するとき</h2>',
+        karte([("食べない・ぐったりしている・吐いている", "下痢が1〜2日より長く続き、こうした様子もあるときは、できるだけ早く受診するよう書かれています（Cornell大学）。"),
+               ("血がたくさん出た・黒いタールのような便", "黒い便は、腸の上のほうの出血のおそれがあります（International Cat Care）。"),
+               ("水のような便が何度も出る", "脱水が進みます。"),
+               ("子猫や、ワクチンが済んでいない猫", "猫汎白血球減少症など、重い感染症のことがあります。待たずに連絡してください。")]),
+        sec("血が少し混じるとき"),
+        '<p class="intro">International Cat Careは、大量でなければ、血が混じっただけで緊急とは限らないとしたうえで、<b>病院で診てもらう必要はある</b>と書いています。便の写真を撮って、予約を取ってください。</p>',
+        sec("元気はあるとき"),
+        '<p class="intro">猫の下痢の多くは短い期間でおさまります（Cornell大学）。始まったばかりで軽く、元気も食欲もあるなら、様子を見ることもあります。<b>数日続くとき</b>は受診してください（International Cat Care）。</p>',
+        '<p class="aside">猫は、食べない状態が続くと、肝臓の病気（肝リピドーシス）を起こすことがあります（Cornell大学）。食欲が落ちたら、下痢が軽くても早めに連絡してください。</p>',
+        sec("よくある原因"),
+        karte([("フードの急な切り替え", "数日の下痢になることがあります（Cornell大学）。"),
+               ("ストレス", "長い移動、病院やホテルでの宿泊など（Cornell大学）。"),
+               ("寄生虫や感染症", "子猫や、保護したばかりの猫では、とくに便の検査が役立ちます。"),
+               ("腸の病気", "腸の炎症やリンパ腫など。"),
+               ("腸以外の病気", '<a href="/neko/kojosen/">甲状腺機能亢進症</a>、<a href="/neko/jinzo/">腎臓病</a>、肝臓の病気など（Cornell大学）。シニアの猫で続くときは、血液検査で調べます。')]),
+        sec("病院で受ける検査"),
+        karte([("便の検査", "寄生虫や、原因になる細菌などを調べます。"),
+               ("血液検査・尿検査", "ほかの病気や、ビタミンB12の不足がないかを見ます。"),
+               ("食事を替えて試す", "フードを替えて、便が変わるかを見ます。"),
+               ("X線・超音波・内視鏡", "長く続くときに、腸の様子を調べます。")]),
+        '<p class="aside">検査の内容は、International Cat Careの資料によります。</p>',
+        sec("治療と、おうちでできること"),
+        karte([("消化のよい食事", "原因にかかわらず役立つことが多いとされています。種類は獣医さんと相談します（International Cat Care）。"),
+               ("水分", "いつでも飲めるようにします。重いときは、病院で点滴をします。"),
+               ("整腸剤", "腸内の細菌を整えるもので、役立つことがあるとされています（International Cat Care）。猫用のものを、病院で相談してください。"),
+               ("人の下痢止めは使わない", "市販の薬には、猫に害のあるものがあります（Cornell大学）。"),
+               ("トイレを分ける", "多頭飼いでは、どの子の便かが分かり、うつる病気を広げにくくなります。")]),
+    ]
+
+
+def neko_benpi_about():
+    return [
+        '<h2 class="h2s first">先に、おしっこが出ているかを確かめます</h2>',
+        '<p class="intro">トイレで何度もいきむ姿は、便秘にも、<b>おしっこが出ない緊急の状態</b>にも見えます（International Cat Care）。おしっこの固まりがない、少ししか出ない、とくにオスの猫では、尿道が詰まっているおそれがあります。夜間でも、すぐ病院に連絡してください。くわしくは<a href="/neko/bokoen/">猫の膀胱炎・尿路結石</a>へ。</p>',
+        karte([("便秘でも、早めに受診するとき", "いきんでも出ない、痛がって鳴く、食べない、吐く、元気がない。"),
+               ("水のような便が少しだけ出る", "固い便がたまり、そのすき間から液だけが出ていることがあります。下痢と間違えやすい様子です（International Cat Care）。")]),
+        sec("何日出なかったら便秘？"),
+        '<p class="intro">「◯日出なければ受診」と日数を示した大学や学会の資料は、見つけられませんでした。全米猫獣医師協会（AAFP）の指針は、平均的な猫のうんちを<b>1日1回</b>としています。大事なのは、ふだんとの違いです。回数が減った、小さく固い、いきむ、のどれかがあれば、日数を待たずに相談してください。</p>',
+        sec("よくある症状"),
+        karte([("トイレにいる時間が長い・いきむ", "砂を何度も掘ることもあります。"),
+               ("小さくて固い、乾いた便", "出る回数も減ります。"),
+               ("出すときに鳴く", "痛みのサインです。"),
+               ("食欲が落ちる・吐く", "重くなったときに見られます。")]),
+        sec("よくある原因"),
+        karte([("水分が足りない", '<a href="/neko/jinzo/">慢性腎臓病</a>の猫は、尿が増えて軽い脱水になりやすく、便秘につながります（International Cat Care）。'),
+               ("関節の痛み", "シニアの猫では、トイレをまたぐ、しゃがむのがつらくて、がまんしていることがあります。"),
+               ("トイレが気に入らない", "汚れている、うるさい場所にある、砂が合わない、ほかの猫と取り合いになる。"),
+               ("飲みこんだ毛や異物", "腸の中で便が通りにくくなります（Cornell大学）。"),
+               ("骨盤のけが・神経の病気・お薬の影響", "原因が見つからないことも多くあります（Cornell大学）。")]),
+        sec("病院で受ける検査と治療"),
+        karte([("検査", "お腹を触る、X線、血液検査と尿検査で、たまり具合と原因を調べます。"),
+               ("便をやわらかくする薬・腸を動かす薬", "種類と量は、獣医さんが決めます。"),
+               ("浣腸", "病院で行います。鎮静が要ることもあります（Cornell大学）。"),
+               ("たまった便を取り出す", "重いときは、入院して点滴をし、麻酔をかけて取り出します（International Cat Care）。"),
+               ("手術", "腸が広がったまま動かなくなる「巨大結腸症」で、薬や食事では抑えられないときに考えます。")]),
+        '<p class="aside"><b>人用の便秘薬や浣腸を、自己判断で使わないでください。</b>人用の便秘薬は、動物、とくに猫にはとても危険なことがあります（Merck Veterinary Manual）。</p>',
+        sec("おうちでできること"),
+        karte([("水分を増やす", "ウェットフードにする、水の器を何か所かに置く。"),
+               ("トイレを入りやすくする", "ふちの低いもの、やわらかい砂、静かな場所。数を増やし、こまめに掃除します。"),
+               ("食物繊維", "増やすと役立つ猫もいますが、種類と量によっては、便が減らない、ゆるくなるなど、逆に働くこともあります（Cornell大学）。療法食も含めて、獣医さんに相談してください。"),
+               ("オリーブオイル・お腹のマッサージ", "便秘にすすめる記載は、今回調べた資料に見つかりませんでした。油を口に流しこむと、気管に入る危険もあります。試す前に獣医さんに聞いてください。")]),
+    ]
+
+
+def neko_kaze_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ連絡するとき</h2>',
+        karte([("口を開けて息をする・呼吸が苦しそう", "肺炎などのおそれがあります。夜間でも連絡してください。"),
+               ("食べない・飲まない", "においが分からず、のどや口も痛むため、食べなくなります。入院が要ることもあります（International Cat Care）。"),
+               ("目が開かない・目を痛がる", "ヘルペスウイルスでは、目の表面に傷ができることがあります。"),
+               ("子猫・シニアの猫・持病のある猫", "重くなりやすいとされています（International Cat Care）。")]),
+        sec("猫風邪とは"),
+        '<p class="intro">くしゃみ・鼻水・目やになどが出る感染症を、まとめて「猫風邪」と呼びます。9割以上は、<b>猫ヘルペスウイルス</b>か<b>猫カリシウイルス</b>、またはその両方によるとされています（International Cat Care）。</p>',
+        table(["", "猫ヘルペスウイルス", "猫カリシウイルス"],
+              [("出やすい症状", "くしゃみ、鼻水、強い結膜炎、目の傷", "口や舌の潰瘍、よだれ。足を引きずることも"),
+               ("治ったあと", "ほとんどの猫で体に残り、ストレスなどでまた出ることがある", "しばらくウイルスを出すが、多くは数か月でいなくなる"),
+               ("物についたウイルス", "2日ほど残ることがある", "10日ほど残ることがある")], " stg"),
+        '<p class="aside">International Cat Careの資料によります。症状だけで、どちらかを見分けるのは難しいとされています（Merck Veterinary Manual）。</p>',
+        sec("くしゃみだけのとき"),
+        '<p class="intro">たまに1〜2回で、元気も食欲もあり、鼻水や目やにがないなら、ほこりやにおいの刺激のこともあります。<b>続く、増えてくる、鼻水に色がつく、血が混じる、片方の鼻だけから出る</b>ときは、受診してください。歯の根元の膿、鼻の中の異物やできもの、真菌の感染など、猫風邪以外のこともあります（Merck Veterinary Manual）。</p>',
+        '<p class="aside">猫風邪が重かったあと、鼻の中が傷ついて、鼻水やくしゃみが長く続くこともあります（International Cat Care）。</p>',
+        sec("どのくらいで治る？"),
+        '<p class="intro">うつってから2〜6日で症状が出て、軽ければ<b>5〜10日</b>、重いと<b>6週間</b>ほど続くことがあるとされています（Merck Veterinary Manual）。多くは回復しますが、食べない状態が続くと治りが遅くなります。</p>',
+        sec("病院での治療"),
+        karte([("楽にする治療が中心", "痛み止め、点眼薬、点滴、鼻づまりをやわらげる吸入など。重いときは、抗ウイルス薬を使うこともあります（International Cat Care）。"),
+               ("抗生物質", "ウイルスには効きません。細菌の感染が重なったときに使います。"),
+               ("検査", "症状から診断することが多く、必要なら、のどや目をぬぐってウイルスを調べます。")]),
+        sec("おうちでできること"),
+        karte([("目と鼻をふく", "ぬるま湯でしめらせたコットンで、やさしく。目と鼻で別のものを使います。"),
+               ("においの立つ食事", "やわらかいフードを少し温めると、食べやすくなります（International Cat Care）。"),
+               ("暖かく、静かな場所で休ませる", "体を冷やさないようにします。"),
+               ("人の風邪薬は飲ませない", "風邪薬や痛み止めによる中毒が、猫でよく起きています（Cornell大学）。")]),
+        sec("ほかの猫・人にうつる？"),
+        karte([("ほかの猫には、うつります", "くしゃみのしぶき、食器、手や服からもうつります。症状のある猫は部屋を分け、食器とトイレも別にします（International Cat Care）。"),
+               ("人には", "猫ヘルペスウイルスと猫カリシウイルスは、人への危険は知られていません。猫のクラミジアによる人の結膜炎は報告があるので、目やにに触れたら手を洗ってください（Merck Veterinary Manual）。"),
+               ("予防はワクチン", "感染を完全には防げませんが、重くなるのを防ぐ効果があります。すべての猫にすすめられています（Cornell大学）。")]),
+    ]
+
+
+def neko_konaien_about():
+    return [
+        '<h2 class="h2s first">早めに受診するとき</h2>',
+        '<p class="intro"><b>食べたそうなのに食べない、よだれが出る、口を前足でこする、食べる途中で鳴く。</b>口の強い痛みのサインです。まったく食べないときは、その日のうちに連絡してください。</p>',
+        '<p class="aside">猫は痛みを隠すため、重い歯の病気があっても、症状がほとんど見えないことがあります（International Cat Care）。</p>',
+        sec("口の病気は、大きく4つ"),
+        table(["病名", "どんな病気か"],
+              [("歯肉炎", "歯ぐきの炎症。歯ぐきのふちが赤くなる。軽いうちなら、元に戻せる"),
+               ("歯周病（歯周炎）", "歯を支える組織が壊れる。元には戻らず、歯がぐらつく、抜ける"),
+               ("慢性歯肉口内炎", "炎症が歯ぐきを越えて、口の奥まで広がる。とても痛い"),
+               ("歯の吸収病巣", "歯が内側から溶ける。猫の3〜7割に見られるとされる")], " stg"),
+        '<p class="aside">Cornell大学とInternational Cat Careの資料によります。3歳以上の猫の最大85％に、何らかの歯の病気があると考えられています（International Cat Care）。</p>',
+        sec("猫の口内炎（慢性歯肉口内炎）"),
+        '<p class="intro">はっきりした原因は分かっていません。口の中の細菌やウイルスに、<b>免疫が強く反応しすぎる</b>ことが関わると考えられています。猫カリシウイルスや<a href="/neko/aids-hakketsubyo/">猫エイズ（FIV）</a>と関係することもあります（International Cat Care）。報告によって、猫の0.7〜12％に見られます。</p>',
+        sec("よくある症状"),
+        karte([("口臭が強くなった", "歯ぐきの赤み、出血も手がかりです。"),
+               ("食べ方が変わった", "ドライフードを嫌がる、首をかしげて食べる、口からこぼす。"),
+               ("よだれ・口をこする", "よだれに血が混じることもあります。"),
+               ("毛づくろいが減った・やせてきた", "口の痛みで、体をなめなくなります。")]),
+        sec("病院で受ける検査"),
+        karte([("口の中の診察", "くわしく見るには、麻酔や鎮静が必要なことがあります。"),
+               ("歯のX線", "歯ぐきの下に隠れた病気は、見た目では分かりません。"),
+               ("ウイルスの検査", "猫エイズ・猫白血病・カリシウイルスの検査をすすめられることがあります。"),
+               ("血液検査", "腎臓病や糖尿病など、口の病気に関わる病気がないかと、麻酔の前の確認のために行います。")]),
+        sec("治療の流れ"),
+        karte([("歯石を取る（スケーリング）", "麻酔をかけて、歯ぐきの下まできれいにします。固まった歯石は、歯みがきでは取れません。"),
+               ("抜歯", "歯周病が進んだ歯や、溶けて痛む歯は抜きます。"),
+               ("口内炎の薬", "痛み止めや、免疫の反応を抑える薬などを使います。抗生物質だけで歯肉炎がよくなるという根拠は、ほとんどないとされています（Cornell大学）。"),
+               ("口内炎の抜歯", "薬で抑えられないときなどに、奥歯すべて、または全部の歯を抜く治療があります。")]),
+        sec("口内炎の抜歯で、よくなる？"),
+        '<p class="intro">研究をまとめた論文（2016年）で紹介されている3つの報告では、抜歯のあと、完全によくなった猫が28〜60％、大きくよくなった猫を合わせると、およそ7〜8割でした。<b>残りの2〜3割は、あまり変わらないか、ぶり返しています。</b>よくなるまでに時間がかかることもあります。</p>',
+        '<p class="aside">歯をすべて抜いても、猫はとてもよく慣れるとされています（International Cat Care）。迷うときは、歯科にくわしい病院で意見を聞く方法もあります。</p>',
+        sec("おうちでできること"),
+        karte([("食べやすくする", "ウェットフードにする、少し温める、平たい皿にする。"),
+               ("歯みがき", "毎日できるのが理想です。猫用の歯みがき粉を使い、なめさせるところから、数週間かけて慣らします。<b>人用は使わないでください。</b>"),
+               ("痛みがあるあいだは、歯みがきをしない", "先に治療をして、始める時期を獣医さんに聞きます。"),
+               ("健診", "年に1回、口の病気をしたことがある猫は3〜6か月ごとに、口を診てもらうようすすめられています（International Cat Care）。")]),
+    ]
+
+
+def neko_retro_about():
+    return [
+        '<h2 class="h2s first">陽性と言われたら、まず知っておきたいこと</h2>',
+        karte([("人には、うつりません", "猫エイズウイルス（FIV）も猫白血病ウイルス（FeLV）も、病気を起こすのは猫の仲間です。"),
+               ("1回の検査で決まらないことがあります", "とくに子猫や、元気な猫の陽性では、もう一度調べるようすすめられています（AAFP）。"),
+               ("陽性だけで、できることがなくなるわけではありません", "AAFPの指針は、適切な世話を続ければ、とくに猫エイズでは、ほかの猫と変わらない長さを生きる猫もいるとしています。")]),
+        sec("猫エイズと猫白血病の違い"),
+        table(["", "猫エイズ（FIV）", "猫白血病（FeLV）"],
+              [("おもなうつり方", "けんかの咬み傷", "毛づくろい、食器やトイレの共有、咬み傷、母猫から"),
+               ("かかりやすい猫", "外に出る、去勢していないオス", "子猫・若い猫。大人になるほど、感染が続きにくい"),
+               ("感染したあと", "何年も症状が出ないことが多い", "打ち勝つ猫、体にひそむ猫、感染が続く猫に分かれる"),
+               ("起こりやすいこと", "口内炎、くり返す感染症", "貧血、リンパ腫、感染症"),
+               ("ワクチン", "国内で受けられるかは、病院に確認を", "ある。子猫と、外に出る猫などにすすめられる")], " stg"),
+        '<p class="aside">Cornell大学、International Cat Care、AAFP（全米猫獣医師協会）の2020年の指針によります。</p>',
+        sec("どのくらいの猫が感染している？"),
+        '<p class="intro">国内の2008年の調査では、<b>外に出る猫</b>1,770頭のうち、23.2％が猫エイズに陽性でした。2001年に健康な猫1,358頭を調べた報告では、猫エイズ14.1％、猫白血病5.6％でした。どちらも古い調査で、今の割合を示すものではありません。</p>',
+        sec("猫エイズ（FIV）の経過"),
+        karte([("感染してすぐ", "1〜3か月ごろに、熱やリンパ節の腫れが出ることがあります。軽くて気づかないことも多いとされています。"),
+               ("症状のない時期", "数か月から何年も続きます。この時期のまま過ごす猫もいます。"),
+               ("免疫が弱くなる時期", "<a href=\"/neko/konaien/\">口内炎</a>、皮膚や鼻、目の感染をくり返す、やせるなどの症状が出ます。")]),
+        '<p class="aside">Cornell大学の資料によります。</p>',
+        sec("猫白血病（FeLV）の経過"),
+        '<p class="intro">ウイルスに触れても、免疫が打ち勝つ猫もいます。感染が続く「進行性感染」になると、貧血やリンパ腫など、重い病気になる危険が高くなります。<b>猫エイズより、病気の進み方が早いことが多い</b>ので、健診と早めの受診が大切です（International Cat Care、AAFP）。</p>',
+        sec("検査の受け方"),
+        karte([("病院の血液検査", "少しの血液で、両方を同時に調べられます。"),
+               ("子猫が猫エイズ陽性だったとき", "母猫からもらった抗体に反応しているだけのことがあります。生後6か月を過ぎても陽性なら、感染していると考えます（Cornell大学）。"),
+               ("感染したかもしれない直後", "まだ陽性に出ないことがあります。猫エイズでは、60日以上あけて、もう一度調べます（AAFP）。"),
+               ("猫エイズのワクチンを打ったことがある猫", "感染していなくても、陽性に出ることがあります。接種歴を伝えてください。")]),
+        sec("陽性の猫との暮らし"),
+        karte([("室内で暮らす", "ほかの猫にうつさないためと、ほかの病気をもらわないためです。"),
+               ("避妊・去勢をする", "けんかと、感染の広がりを減らします。"),
+               ("生の肉・卵をあげない", "食べ物からの感染を避けます。"),
+               ("健診は半年に1回", "口の中、リンパ節、体重をよく診てもらいます。血液検査は、猫エイズで年1回、猫白血病で半年に1回が目安です（AAFP）。"),
+               ("いつもと違えば、早めに受診", "感染症が長引きやすいため、様子を見すぎないことが大切です。")]),
+        sec("ほかの猫と一緒に暮らせる？"),
+        '<p class="intro">まず、全員の検査を受けます。<b>猫エイズ</b>は、けんかをしない落ち着いた関係なら、うつる危険は低いとされています（Cornell大学）。ただし、分けて暮らすのが理想です。<b>猫白血病</b>は、毛づくろいや食器の共有でもうつるため、部屋を分け、陰性の猫にはワクチンを相談します。</p>',
+    ]
+
+
+def inu_ninchi_about():
+    return [
+        '<h2 class="h2s first">急に始まったときは、認知症と決めつけないで</h2>',
+        '<p class="intro">認知症（認知機能不全症候群）は、<b>ゆっくり進む</b>病気です。急に立てない、首がかたむく、目が左右に揺れる、ぐるぐる回る、けいれんする、ときは、前庭（バランス）の病気や脳の病気など、別の原因が考えられます。すぐ病院に連絡してください。</p>',
+        sec("どんな病気か"),
+        '<p class="intro">年をとるにつれて、脳の神経の細胞が少しずつ減り、働きが落ちていく病気です（Cornell大学）。「年のせい」と思われて、気づかれにくいとされています。国内で10歳以上の犬の飼い主に聞いた調査では、<b>16歳以上</b>でとくに多く見られました。</p>',
+        sec("症状の6つの手がかり", "英語の頭文字から「DISHAA（ディーシャ）」と呼ばれ、獣医師も使う見かたです。"),
+        karte([("迷う", "部屋のすみから出られない、慣れた場所で迷う、ぼんやり宙を見る。"),
+               ("人や動物との関わりが変わる", "急に甘える、避ける、家族が分からない様子。"),
+               ("眠りが変わる", "夜に歩き回る・鳴く、昼によく眠る。家族が最初に気づくことの多い変化です。"),
+               ("粗相が増える", "できていたトイレを失敗する。"),
+               ("動き方が変わる", "遊ばなくなる、落ち着かず歩き続ける。"),
+               ("不安・覚えていたことを忘れる", "こわがる、怒りっぽくなる、合図が通じない。")]),
+        '<p class="aside">同じ国内の調査では、目が見えにくい、においが分かりにくい、ふるえる、ふらつく、も認知機能不全と関係していました。</p>',
+        sec("夜鳴き・夜の歩き回りは、体の病気のことも"),
+        '<p class="intro">国内で、夜の行動に困って受診した高齢犬24頭を調べた報告では、認知機能不全が原因とされたのは約5割でした。一方、<b>8割以上に体の病気</b>が見つかり、皮膚の病気、腫瘍、<a href="/inu/cushing/">クッシング症候群</a>などがありました。原因の病気を治療して、夜の行動がなくなった犬も約2割いました。</p>',
+        '<p class="aside">痛みや、トイレに行きたいだけのこともあります。夜鳴きが始まったら、まず体の検査を受けてください。</p>',
+        sec("病院で受ける検査"),
+        karte([("飼い主の話と、症状の記録", "診断の中心になります。動画がとても役立ちます。"),
+               ("体の診察・血液検査・尿検査", "関節の痛み、目や耳の衰え、膀胱炎、ホルモンの病気など、似た症状の原因を調べます。"),
+               ("MRI", "脳腫瘍などを見分けるために行うことがあります。国際的な専門家の指針でも、症状と経過からの診断と、MRIなどを加えた診断の2段階が示されています（AAHA）。")]),
+        sec("治療の流れ"),
+        '<p class="intro">治す方法は見つかっていませんが、早く始めると、進み方をゆるやかにし、暮らしやすくできるとされています（Cornell大学）。</p>',
+        karte([("食事", "脳の働きを支える成分を加えた療法食があります。"),
+               ("薬", "症状に合わせて、進行をゆるやかにする薬や、不安・眠りの薬を使うことがあります。国内で使える薬は、獣医さんに聞いてください。"),
+               ("サプリメント", "研究は少なく、ほかの薬との飲み合わせもあるため、始める前に相談します。"),
+               ("ほかの病気の治療", "関節の痛みや太りすぎを一緒に治療することも、大切とされています（Cornell大学）。")]),
+        sec("おうちでできること"),
+        karte([("日課を変えない", "ごはんと散歩の時間をそろえます。家具や寝床、水の場所も動かしません。"),
+               ("夜は足もとを明るく", "常夜灯をつけると、すみで動けなくなりにくくなります。階段はふさぎます。"),
+               ("寝る前に、もう一度散歩", "よく眠れる犬もいます（Cornell大学）。"),
+               ("においを使った遊び", "においをかぐ散歩、おやつ探し。昼間に、無理のない刺激を。"),
+               ("粗相は叱らない", "外に出る回数を増やし、必要ならおむつも。皮膚が汚れたままにならないようにします。"),
+               ("迷子の備え", "首輪の連絡先と、マイクロチップの登録を確かめておきます。")]),
+        sec("家族が眠れないとき"),
+        '<p class="intro">夜の世話が続くと、家族の体も持ちません。<b>「眠れていない」と、そのまま獣医さんに伝えてください。</b>薬の調整や、日中の預かり、老犬ホームなど、相談できることがあります。人用の睡眠薬を飲ませるのは危険です。</p>',
+    ]
+
+
 def neko_jinzo_about():
     return [
         sec("どんな病気か"),
@@ -2000,6 +2338,158 @@ def build_disease_hubs():
         about=inu_addison_about(),
         sources=[SRC_CORNELL_ADD, SRC_AAHA_ENDO, SRC_LATHAN, SRC_IL_ADD, SRC_ADDCRISIS, SRC_MERCK_ADR,
                  ("Washington State University「What is Addison's disease?」", "https://hospital.vetmed.wsu.edu/2021/06/28/what-is-addisons-disease/", "腎臓病と似ること")])
+
+    # ---- 症状と、猫に多い病気・犬の認知症（2026-12-20 追加） ----
+    N_OSHIKKO = ("猫のおしっこの回数と記録表", "/neko/oshikko/", "1日何回？目安と、1か月分のトイレの記録表", None)
+    N_INSUI = ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None)
+    N_KUSURI = ("猫の薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順", None)
+    N_TAIJU = ("猫の体重 平均と標準", "/neko/taiju/", "品種別・オスメス別の目安と、子猫の週齢ごとの体重", None)
+    N_TAION = ("猫の体温の測り方と記録表", "/neko/taion/", "平熱の範囲・測り方・印刷できる記録表", None)
+    free_b = ("記録表は無料で使えますか？", "無料で、登録なしで印刷できます。コンビニのプリントでも使えます。")
+
+    disease_hub("/inu/geri/", [("犬", "/inu/"), ("下痢・血便", "/inu/geri/")], "brand",
+        "犬の下痢・血便｜元気があるとき・病院へ行く目安・食事と、便の記録表",
+        "犬の下痢や血便について、すぐ病院へ行くサイン、元気があるときの様子の見かた、便の様子から考えられること、原因、食事、検査と治療を、大学などの資料からまとめました。印刷できる便の記録表つき。",
+        "犬の下痢・血便", "病院へ行く目安・食事・便の記録表",
+        "犬の下痢と血便について、<b>すぐ病院へ行くサイン・様子の見かた・原因・食事</b>を、Cornell大学やMerck Veterinary Manualの資料などからまとめました。<br>後半に、そのまま診察で見せられる<b>便の記録表</b>があります。",
+        [("便の写真", "出てすぐに撮ります。色と形は、言葉より写真が伝わります。"),
+         ("回数とかたさ", "1日に何回、どのくらいのやわらかさか。"),
+         ("血・ゼリー状のもの", "鮮やかな赤か、黒っぽいか。"),
+         ("食べたものすべて", "フード、おやつ、拾い食い。フードを替えた日も。"),
+         ("吐いたか・元気・食欲", "時間も一緒に残すと、流れが伝わります。")],
+        [("犬の膵炎", "/inu/suien/", "吐く・お腹を痛がる・食べないときに考える病気", None),
+         ("犬のアジソン病", "/inu/addison/", "下痢や元気のなさをくり返すときに、調べることがある病気", None),
+         OSHIKKO_I, KUSURI_I],
+        None,
+        [("下痢ですが、元気はあります。病院へ行くべきですか？", "元気も食欲もあり、血も混じらない軽い下痢は、自然におさまることが多いとされています。2日ほど続くとき、血が混じるとき、吐くとき、子犬やシニア犬、持病のある犬では、受診してください。"),
+         ("ゼリー状の便が出ました。", "大腸の炎症で見られる粘液のことがあります（Merck Veterinary Manual）。続くとき、血が混じるときは、便か写真を持って受診してください。"),
+         ("人の下痢止めや整腸剤を飲ませてもいいですか？", "飲ませないでください。人の下痢止めは、犬によっては害になります（Cornell大学）。整腸剤も、犬用のものを獣医さんに相談してください。"),
+         ("散歩に行ってもいいですか？", "Cornell大学は、下痢のときは外へ出る機会を増やすよう書いています。運動は軽めに。うつる病気のこともあるので、便は必ず片づけ、ほかの犬との接触は避けてください。"),
+         free_b],
+        about=inu_geri_about(), sheet=stool_sheet("inu"),
+        sources=[SRC_CORNELL_DGERI, SRC_MERCK_DGI, SRC_MERCK_AHDS, SRC_TUFTS_BLAND, SRC_TUFTS_CHRONIC, SRC_ENOVAT])
+
+    disease_hub("/neko/geri/", [("猫", "/neko/"), ("下痢・血便", "/neko/geri/")], "brand",
+        "猫の下痢・血便｜元気はあるとき・病院へ行く目安・原因と、便の記録表",
+        "猫の下痢や血便について、すぐ病院へ行くサイン、元気はあるときの様子の見かた、血が少し混じるとき、原因、検査と治療を、大学と学会の資料からまとめました。印刷できる便の記録表つき。",
+        "猫の下痢・血便", "病院へ行く目安・原因・便の記録表",
+        "猫の下痢と血便について、<b>すぐ病院へ行くサイン・様子の見かた・原因・検査</b>を、Cornell大学やInternational Cat Careの資料からまとめました。<br>後半に、そのまま診察で見せられる<b>便の記録表</b>があります。",
+        [("便の様子と写真", "かたさ、色、血やゼリー状のものが混じるか。"),
+         ("回数と、いきんでいたか", "原因をしぼる手がかりになります（International Cat Care）。"),
+         ("食べたもの", "フードを替えた日、新しいおやつも。"),
+         ("体重", "週に1回。やせてきたら、早めに伝えます。"),
+         ("暮らしの変化", "来客、引っ越し、新しい猫など。")],
+        [N_TAIJU, N_INSUI, ("猫の甲状腺機能亢進症", "/neko/kojosen/", "シニアの猫で、下痢・やせる・よく食べるときに考える病気", None), N_KUSURI],
+        None,
+        [("下痢ですが、元気も食欲もあります。", "始まったばかりで軽いなら、様子を見ることもあります。数日続くとき、血が混じるとき、子猫のとき、食欲が落ちたときは、受診してください。"),
+         ("ゼリー状のものや、少しの血が混じります。", "腸が荒れているときに見られます。大量でなければ緊急とは限りませんが、受診は必要とされています（International Cat Care）。"),
+         ("下痢のとき、ごはんを抜いたほうがいいですか？", "自己判断で抜かないでください。猫は、食べない状態が続くと肝臓の病気を起こすことがあります。食事の内容は、電話で獣医さんに確認してください。"),
+         ("ちゅ〜るは、あげてもいいですか？", "原因によっては、決めたフード以外をあげないほうがよいことがあります。治療中は、獣医さんに確認してください。"),
+         free_b],
+        about=neko_geri_about(), sheet=stool_sheet("neko"),
+        sources=[SRC_CORNELL_CGERI, SRC_ICC_GERI, SRC_CORNELL_LIPID])
+
+    disease_hub("/neko/benpi/", [("猫", "/neko/"), ("便秘", "/neko/benpi/")], "jinzo",
+        "猫の便秘｜何日出ないと病院？原因・治療・おうちでできることと、便の記録表",
+        "猫の便秘について、おしっこが出ない緊急の状態との見分け、何日で受診するか、症状、腎臓病などの原因、検査と治療、トイレと水分の工夫を、大学と学会の資料からまとめました。印刷できる便の記録表つき。",
+        "猫の便秘", "受診の目安・原因・治療の流れと、便の記録表",
+        "猫の便秘について、<b>受診の目安・原因・治療の流れ・おうちでできること</b>を、Cornell大学やInternational Cat Careの資料からまとめました。<br>後半に、出た日と様子を残す<b>便の記録表</b>があります。",
+        [("便が出た日", "出なかった日も、空欄のまま残すと間隔が分かります。"),
+         ("大きさとかたさ", "小さく固いか、いつもどおりか。写真も役立ちます。"),
+         ("いきみ・鳴き声", "動画があると、便かおしっこかの見分けにも役立ちます。"),
+         ("おしっこの固まり", "必ず一緒に確かめます。"),
+         ("水とごはんの量", "ウェットフードに変えた日も書いておきます。")],
+        [N_OSHIKKO, N_INSUI, ("猫の腎臓病（慢性腎臓病）", "/neko/jinzo/", "便秘になりやすい病気。症状・検査・ステージ・治療の流れ", None), N_KUSURI],
+        'うんち・おしっこ・ごはん・体重・皮下点滴をワンタップで記録して、先生に見せるPDFにまとめるなら、<a href="/nyanjin/">にゃん腎ノート</a>（猫の腎臓病の記録アプリ）があります。',
+        [("便秘は、ほうっておくと治りますか？", "くり返すと、腸が広がって動きにくくなることがあります（International Cat Care）。Cornell大学も、進ませないためにしっかり治療することが大切としています。早めに相談してください。"),
+         ("かぼちゃは効きますか？", "食物繊維の一つとして、Cornell大学の資料に名前があります。ただ、足しすぎると下痢になり、栄養の吸収にも影響します。持病のある猫もいるので、あげる前に獣医さんに聞いてください。"),
+         ("ちゅ〜るで水分をとらせてもいいですか？", "水分を増やす考え方は合っていますが、療法食を食べている猫では、ほかの食べ物を避けたほうがよいことがあります。獣医さんに確認してください。"),
+         ("便秘で吐くことはありますか？", "重い便秘では、食欲が落ちて吐くことがあります（International Cat Care）。吐いているときは、早めに受診してください。"),
+         free_b],
+        about=neko_benpi_about(), sheet=stool_sheet("neko"),
+        sources=[SRC_CORNELL_BENPI, SRC_ICC_BENPI, SRC_MERCK_DGI, SRC_AAFP_BEHAV])
+
+    disease_hub("/neko/kaze/", [("猫", "/neko/"), ("猫風邪・くしゃみ", "/neko/kaze/")], "tonyo",
+        "猫風邪・猫のくしゃみ｜症状・治るまでの日数・うつる？治療の流れ",
+        "猫風邪と猫のくしゃみについて、すぐ病院へ行くサイン、原因のウイルス、くしゃみだけのとき、治るまでの日数、治療、ほかの猫や人にうつるか、おうちでできることを、大学と学会の資料からまとめました。",
+        "猫風邪・くしゃみ", "症状・治るまでの日数・うつる？・治療の流れ",
+        "猫風邪と、猫のくしゃみについて、<b>症状・原因・治るまでの日数・うつり方</b>を、Cornell大学やInternational Cat Careの資料などからまとめました。<br>後半に、診察で伝えやすい記録のしかたを載せています。",
+        [("食べた量・飲んだ水", "「いつもの何割」で十分です。いちばん大切な記録です。"),
+         ("くしゃみの回数と時間", "連続で出るときは、動画を撮っておきます。"),
+         ("鼻水・目やにの色", "透明か、黄色や緑か、血が混じるか。片方だけかも。"),
+         ("体温", "測り慣れている猫だけ。無理はしません。"),
+         ("お薬と点眼", "差した時刻と、できなかった回も。")],
+        [N_TAION, ("猫の呼吸数カウンター", "/neko/kokyusu/", "寝ているときの呼吸を30秒タップして数えます", None), N_KUSURI,
+         ("猫の口内炎・歯周病", "/neko/konaien/", "カリシウイルスが関わることもある、口の病気", None)],
+        None,
+        [("猫風邪は、自然に治りますか？", "軽ければ5〜10日ほどで自然におさまることが多いとされています（Merck Veterinary Manual）。ただ、子猫や、食べない猫、目の症状がある猫では重くなることがあるので、受診してください。"),
+         ("くしゃみを連発します。", "何日も続く、鼻水や目やにが出る、血が混じるときは受診してください。たまに続けて出るだけで元気なら、動画を撮って、次の健診で見せる方法もあります。"),
+         ("治ったのに、またくしゃみが出ます。", "猫ヘルペスウイルスは、治ったあともほとんどの猫の体に残り、ストレスなどでまた出ることがあります（International Cat Care）。"),
+         ("室内だけの猫でも、かかりますか？", "かかることがあります。ウイルスを持つ猫との接触のほか、服や物についてくることもあります（International Cat Care）。ワクチンは獣医さんに相談してください。")],
+        about=neko_kaze_about(),
+        sources=[SRC_ICC_FLU, SRC_CORNELL_RESP, SRC_MERCK_FRDC, SRC_MERCK_RHIN, SRC_CORNELL_POISON])
+
+    disease_hub("/neko/konaien/", [("猫", "/neko/"), ("口内炎・歯周病", "/neko/konaien/")], "kojosen",
+        "猫の口内炎・歯周病｜症状・原因・治療の流れ・抜歯でよくなる？",
+        "猫の口内炎（慢性歯肉口内炎）と歯周病について、よだれや食べにくさなどの症状、原因、検査、薬と抜歯の治療の流れ、抜歯のあとの経過、歯みがきの始め方を、大学と学会の資料からまとめました。",
+        "猫の口内炎・歯周病", "症状・原因・治療の流れと、おうちの記録",
+        "猫の口内炎と歯周病について、<b>症状・原因・検査・治療の流れ・抜歯のあと</b>を、Cornell大学やInternational Cat Careの資料などからまとめました。<br>後半に、痛みの変化に気づくための記録のしかたを載せています。",
+        [("食べた量と、フードの種類", "ドライを残してウェットは食べる、なども手がかりです。"),
+         ("食べ方の動画", "首をかしげる、鳴く、こぼす様子は、動画がいちばん伝わります。"),
+         ("体重", "週に1回。口の痛みは、体重に出やすい変化です。"),
+         ("よだれ・口をこする", "気づいた日にひとこと。"),
+         ("お薬", "飲ませた日と、食べ方が変わったかどうか。")],
+        [N_TAIJU, ("猫のカロリー計算", "/neko/calorie/", "体重から1日に必要なカロリーとフードの量", None), N_KUSURI,
+         ("猫エイズ・猫白血病", "/neko/aids-hakketsubyo/", "口内炎と関わることがあるウイルスの病気", None)],
+        None,
+        [("口内炎は、自然に治りますか？", "慢性歯肉口内炎は、数か月から何年も続く病気です。強い痛みがあるので、様子を見ずに受診してください。"),
+         ("市販の薬を使ってもいいですか？", "人用の口内炎の薬や痛み止めは使わないでください。猫では中毒を起こすものがあります。"),
+         ("歯を全部抜いても、食べられますか？", "多くの猫は、とてもよく慣れるとされています（International Cat Care）。手術のあとの食事は、病院の指示に合わせてください。"),
+         ("ほかの猫にうつりますか？", "口内炎そのものではなく、関わるウイルス（カリシウイルス、猫エイズなど）がうつることがあります。多頭飼いでは、検査について相談してください。"),
+         ("治療費はどのくらいですか？", "歯の本数や病院によって大きく違うため、このページでは金額を載せていません。麻酔前の検査、歯のX線、抜歯、入院を含めた見積もりを、先に聞いておくと安心です。")],
+        about=neko_konaien_about(),
+        sources=[SRC_ICC_DENTAL, SRC_CORNELL_DENTAL, SRC_FCGS, SRC_ICC_BRUSH, SRC_CORNELL_POISON])
+
+    disease_hub("/neko/aids-hakketsubyo/", [("猫", "/neko/"), ("猫エイズ・猫白血病", "/neko/aids-hakketsubyo/")], "shinzo",
+        "猫エイズ・猫白血病｜違い・うつり方・検査・一緒に暮らすときの注意",
+        "猫エイズ（FIV）と猫白血病（FeLV）について、2つの違い、うつり方、感染したあとの経過、検査と再検査、ほかの猫との暮らし方、健診の間隔を、学会の指針と大学の資料からまとめました。保護猫を迎える方にも。",
+        "猫エイズ・猫白血病", "違い・うつり方・検査・暮らし方",
+        "猫エイズ（FIV）と猫白血病（FeLV）について、<b>違い・うつり方・検査・暮らし方</b>を、AAFP（全米猫獣医師協会）の指針やCornell大学の資料などからまとめました。<br>検査で陽性と言われた方、陽性の保護猫を迎えようと考えている方にも読んでいただけます。",
+        [("体重", "体調が落ちる最初のサインになることが多いとされています（Cornell大学）。週に1回、同じ体重計で。"),
+         ("食欲と、食べ方", "口の痛みに気づく手がかりになります。"),
+         ("熱っぽさ・元気", "ぐったりする、隠れて出てこない、など。"),
+         ("くり返す症状", "鼻水、目やに、下痢、皮膚。いつ始まり、何日続いたか。"),
+         ("検査の日と結果", "検査の種類と日付を残しておくと、病院が変わっても伝わります。")],
+        [N_TAIJU, N_TAION, N_KUSURI, ("猫の口内炎・歯周病", "/neko/konaien/", "症状・治療の流れ・抜歯のあと", None),
+         ("猫風邪・くしゃみ", "/neko/kaze/", "症状・治るまでの日数・うつり方", None)],
+        None,
+        [("猫エイズは、人にうつりますか？", "うつりません。人のエイズ（HIV）と似た種類のウイルスですが、感染するのは猫の仲間だけで、人への感染や病気の証拠はないとされています（Cornell大学）。"),
+         ("猫エイズや猫白血病は、治りますか？", "ウイルスを体からなくす治療は、今のところありません。ただ、猫白血病では、感染しても免疫が打ち勝つ猫がいます。起きた症状には、それぞれ治療をします。"),
+         ("あとどのくらい生きられますか？", "このページでは扱いません。ウイルスの種類、感染の状態、ほかの病気によって大きく違います。AAFPは、陽性という結果だけで安楽死を決めるべきではないとしています。"),
+         ("陽性の猫を迎えても大丈夫ですか？", "猫エイズだけなら、何年も元気に過ごす猫が多くいます。先に暮らしている猫がいるか、部屋を分けられるか、半年に1回の健診に通えるかを、団体や獣医さんと話してみてください。")],
+        about=neko_retro_about(),
+        sources=[SRC_AAFP_RETRO, SRC_CORNELL_FIV, SRC_ICC_FIV, SRC_ICC_FELV, SRC_JP_FIV, SRC_JP_RETRO])
+
+    disease_hub("/inu/ninchisho/", [("犬", "/inu/"), ("認知症", "/inu/ninchisho/")], "kojosen",
+        "犬の認知症｜症状・夜鳴き・検査・治療の流れと、おうちでできること",
+        "犬の認知症（認知機能不全症候群）について、症状の6つの手がかり、夜鳴きや夜の歩き回りの原因、検査、治療の流れ、日課や寝床の工夫を、大学の資料と国内の調査からまとめました。夜の様子の記録のしかたつき。",
+        "犬の認知症", "症状・夜鳴き・治療の流れと、おうちの工夫",
+        "犬の認知症（認知機能不全症候群）について、<b>症状・夜鳴きの原因・検査・治療の流れ</b>を、Cornell大学の資料と、国内の調査などからまとめました。<br>後半に、夜の様子を診察で伝えるための記録のしかたを載せています。",
+        [("夜に起きた時刻と、続いた長さ", "鳴いた、歩いた、のどちらだったかも。"),
+         ("動画", "歩き方、鳴き方、すみで動けない様子。診察室では見せない姿です。"),
+         ("粗相の回数と場所", "起きてすぐか、寝たままか。"),
+         ("昼の過ごし方", "寝ていた時間、散歩の時間、遊んだか。"),
+         ("お薬や工夫を始めた日", "その前とあとで、夜の様子が変わったかを比べます。")],
+        [OSHIKKO_I, ("犬の年齢 人間換算", "/inu/nenrei/", "小型犬・中型犬・大型犬の早見表と計算ツール", None), KUSURI_I,
+         ("犬のてんかん", "/inu/tenkan/", "けいれんや、ぼんやりする発作があるときに", None)],
+        None,
+        [("犬の認知症は、何歳からですか？", "決まった年齢はありません。国内の調査では、16歳以上でとくに多く見られました。シニアになったら、半年に1回の健診で、行動の変化も一緒に伝えてください。"),
+         ("急に夜鳴きが始まりました。", "認知症はゆっくり進む病気です。急な変化は、痛み、膀胱炎、ホルモンの病気など、別の原因のことがあります。早めに受診してください。"),
+         ("認知症は治りますか？", "治す方法は見つかっていません。食事、薬、暮らしの工夫で、進み方をゆるやかにし、過ごしやすくすることを目指します（Cornell大学）。"),
+         ("サプリメントは効きますか？", "いくつかの成分が使われていますが、研究は少ないとされています（Cornell大学）。始める前に、今の薬との組み合わせを獣医さんに確認してください。"),
+         life],
+        about=inu_ninchi_about(),
+        sources=[SRC_CORNELL_CDS, SRC_CORNELL_SENIOR, SRC_JP_NIGHT, SRC_TOKYO_CCD, SRC_AAHA_CCDS])
 
     # 子どもの食物アレルギー
     disease_hub("/kodomo/allergy/", [("子ども", "/kodomo/"), ("食物アレルギー", "/kodomo/allergy/")], "allergy",
