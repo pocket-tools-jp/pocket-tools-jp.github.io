@@ -36,6 +36,7 @@ COLORS = {
 # 病気のまとめページ → (色, 顔)
 ICON = {
     "/inu/geri/": ("brand", "dog"), "/neko/geri/": ("brand", "cat"), "/neko/benpi/": ("jinzo", "cat"), "/neko/kaze/": ("tonyo", "cat"), "/neko/konaien/": ("kojosen", "cat"), "/neko/aids-hakketsubyo/": ("shinzo", "cat"), "/inu/ninchisho/": ("kojosen", "dog"),
+    "/neko/haku/": ("brand", "cat"), "/inu/haku/": ("brand", "dog"),
     "/inu/cushing/": ("brand", "dog"), "/inu/suien/": ("tonyo", "dog"), "/inu/kikankyodatsu/": ("shinzo", "dog"), "/inu/bokoen/": ("jinzo", "dog"), "/inu/kojosen/": ("kojosen", "dog"), "/inu/addison/": ("brand", "dog"), "/neko/bokoen/": ("jinzo", "cat"),
     "/neko/shinzo/": ("shinzo", "cat"), "/inu/tenkan/": ("kojosen", "dog"),
     "/neko/jinzo/": ("jinzo", "cat"), "/neko/tonyo/": ("tonyo", "cat"), "/neko/kojosen/": ("kojosen", "cat"),
@@ -110,6 +111,18 @@ SPRITE = """<svg class="sprite" aria-hidden="true" focusable="false">
 <symbol id="ic-egg" viewBox="0 0 40 40">
 <path d="M20 5C13.5 5 9 15.5 9 23A11 11 0 0 0 31 23C31 15.5 26.5 5 20 5Z" style="fill:#FFF6E2;stroke:#4A3F35;stroke-width:2.4"/>
 <circle cx="20" cy="24" r="5.2" style="fill:#F4C14F"/>
+</symbol>
+<symbol id="ic-drop" viewBox="0 0 40 40">
+<path d="M20 5C20 5 9 18 9 25A11 11 0 0 0 31 25C31 18 20 5 20 5Z" style="fill:#FBF1D3;stroke:#4A3F35;stroke-width:2.4;stroke-linejoin:round"/>
+<path d="M14.5 26A5.5 5.5 0 0 0 19 31" style="fill:none;stroke:#F5BE3D;stroke-width:2.6;stroke-linecap:round"/>
+</symbol>
+<symbol id="ic-temp" viewBox="0 0 40 40">
+<path d="M16 8A4 4 0 0 1 24 8V22.5A8 8 0 1 1 16 22.5Z" style="fill:#fff;stroke:#4A3F35;stroke-width:2.4"/>
+<circle cx="20" cy="29" r="4.4" style="fill:#E37465"/><path d="M20 28V15" style="stroke:#E37465;stroke-width:3;stroke-linecap:round"/>
+</symbol>
+<symbol id="ic-heart" viewBox="0 0 40 40">
+<path d="M20 34C9 26 5 20 5 14A7.5 7.5 0 0 1 20 12A7.5 7.5 0 0 1 35 14C35 20 31 26 20 34Z" style="fill:#FBE6E2;stroke:#4A3F35;stroke-width:2.4;stroke-linejoin:round"/>
+<path d="M9 20H15L18 15L22 25L25 20H31" style="fill:none;stroke:#E37465;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"/>
 </symbol>
 <symbol id="ic-bowl" viewBox="0 0 40 40">
 <path d="M6 19H34A14 13 0 0 1 6 19Z" style="fill:#FDE7DF;stroke:#4A3F35;stroke-width:2.4;stroke-linejoin:round"/>
@@ -277,6 +290,7 @@ PUBLISHED = {
     "/inu/kusuri/": "2026-12-07", "/inu/tenkan-kirokuhyo/": "2026-12-07", "/neko/tenkan-kirokuhyo/": "2026-12-09",
     "/neko/taion/": "2026-12-19", "/inu/taion/": "2026-12-19", "/neko/oshikko/": "2026-12-19", "/inu/oshikko/": "2026-12-19",
     "/inu/geri/": "2026-12-20", "/neko/geri/": "2026-12-20", "/neko/benpi/": "2026-12-20", "/neko/kaze/": "2026-12-20", "/neko/konaien/": "2026-12-20", "/neko/aids-hakketsubyo/": "2026-12-20", "/inu/ninchisho/": "2026-12-20",
+    "/neko/haku/": "2026-12-20", "/inu/haku/": "2026-12-20",
     "/inu/cushing/": "2026-12-20", "/inu/suien/": "2026-12-20", "/inu/kikankyodatsu/": "2026-12-20", "/inu/bokoen/": "2026-12-20", "/inu/kojosen/": "2026-12-20", "/inu/addison/": "2026-12-20", "/neko/bokoen/": "2026-12-20",
     "/neko/shinzo/": "2026-12-20", "/inu/tenkan/": "2026-12-20", "/inu/jinzo/gohan-kirokuhyo/": "2026-12-20",
     "/neko/shinpakusu/": "2026-12-19", "/inu/shinpakusu/": "2026-12-19", "/inu/shinzo/seki-kirokuhyo/": "2026-12-19", "/neko/jinzo/gohan-kirokuhyo/": "2026-12-19",
@@ -445,7 +459,7 @@ def row_icon(href):
     if "kokyu" in href or "counter" in href:
         return '<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-counter"/></svg>'
     for keys, ic in ((("kirokuhyo", "rinyushoku/check", "kensachi", "tenteki-qa", "hinmoku", "calendar", "hannou"), "sheet"), (("nenrei", "calorie", "insuiryo"), "calc"),
-                     (("bcs", "taiju"), "scale"), (("kusuri",), "pill"), (("tamago", "zenran"), "egg"), (("rinyushoku",), "bowl")):
+                     (("bcs", "taiju"), "scale"), (("kusuri",), "pill"), (("oshikko",), "drop"), (("taion",), "temp"), (("shinpakusu",), "heart"), (("tamago", "zenran"), "egg"), (("rinyushoku",), "bowl")):
         if any(k in href for k in keys):
             return '<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-%s"/></svg>' % ic
     return ""
@@ -619,11 +633,13 @@ LIBRARY = [
     ("犬の気管虚脱", "/inu/kikankyodatsu/", "咳の特徴・グレード・治療の流れと、記録のしかた", "inu"),
     ("犬の甲状腺機能低下症", "/inu/kojosen/", "症状・検査・治療の流れと、記録のしかた", "inu"),
     ("犬のアジソン病", "/inu/addison/", "症状・検査・治療の流れと、急に悪くなったとき", "inu"),
+    ("猫が吐く", "/neko/haku/", "毛玉・黄色い液・毎日吐くとき。病院へ行く目安と記録表", "neko"),
     ("猫の下痢・血便", "/neko/geri/", "病院へ行く目安・原因と、印刷できる便の記録表", "neko"),
     ("猫の便秘", "/neko/benpi/", "何日で受診？原因・治療と、印刷できる便の記録表", "neko jinzo"),
     ("猫風邪・くしゃみ", "/neko/kaze/", "症状・治るまでの日数・うつり方・治療の流れ", "neko"),
     ("猫の口内炎・歯周病", "/neko/konaien/", "症状・原因・治療の流れと、抜歯のあと", "neko"),
     ("猫エイズ・猫白血病", "/neko/aids-hakketsubyo/", "2つの違い・検査・ほかの猫との暮らし方", "neko"),
+    ("犬が吐く", "/inu/haku/", "黄色い液・白い泡・未消化。病院へ行く目安と記録表", "inu"),
     ("犬の下痢・血便", "/inu/geri/", "病院へ行く目安・食事と、印刷できる便の記録表", "inu"),
     ("犬の認知症", "/inu/ninchisho/", "症状・夜鳴きの原因・治療の流れと、おうちの工夫", "inu"),
     ("犬の腎臓病の食事と記録表", "/inu/jinzo/gohan-kirokuhyo/", "療法食・おやつ・食べてはいけないものと、1か月分の記録表", "inu jinzo"),
@@ -720,6 +736,7 @@ def build_animal_hubs():
             ("猫の甲状腺機能亢進症", "/neko/kojosen/", "お薬・体重・T4と腎臓の検査の数値", None),
             ("猫の心臓病", "/neko/shinzo/", "肥大型心筋症の症状・検査・ステージと、呼吸数の記録", None),
             ("猫の膀胱炎・尿路結石", "/neko/bokoen/", "すぐ病院へ行くサイン・原因・療法食はいつまで", None),
+            ("猫が吐く", "/neko/haku/", "毛玉・黄色い液・毎日吐くとき。病院へ行く目安と記録表", None),
             ("猫の下痢・血便", "/neko/geri/", "病院へ行く目安・原因と、印刷できる便の記録表", None),
             ("猫の便秘", "/neko/benpi/", "何日で受診？原因・治療と、印刷できる便の記録表", None),
             ("猫風邪・くしゃみ", "/neko/kaze/", "症状・治るまでの日数・うつり方・治療の流れ", None),
@@ -768,6 +785,7 @@ def build_animal_hubs():
             ("犬の膀胱炎・尿路結石", "/inu/bokoen/", "症状・結石の種類・療法食はいつまで", None),
             ("犬の甲状腺機能低下症", "/inu/kojosen/", "症状・検査の見方・治療の流れ", None),
             ("犬のアジソン病", "/inu/addison/", "症状・急に悪くなったとき・生涯の治療", None),
+            ("犬が吐く", "/inu/haku/", "黄色い液・白い泡・未消化。病院へ行く目安と記録表", None),
             ("犬の下痢・血便", "/inu/geri/", "病院へ行く目安・食事と、印刷できる便の記録表", None),
             ("犬の認知症", "/inu/ninchisho/", "症状・夜鳴きの原因・治療の流れと、おうちの工夫", None),
         ]),
@@ -1532,6 +1550,11 @@ def neko_bokoen_about():
                ("血が混じる", "目で見て分からないこともあります。"),
                ("トイレ以外でする", "叱らないでください。痛みやストレスのサインのことがあります。"),
                ("お腹や陰部をなめ続ける", "毛が薄くなることもあります。")]),
+        sec("血尿が出たとき"),
+        '<p class="intro">赤い、ピンク、茶色っぽいおしっこは、元気があっても受診してください。猫のおしっこの症状でいちばん多いのは特発性膀胱炎ですが、結石や感染、まれに腫瘍のこともあり、<b>見た目では区別できません。</b>おしっこが出ていないときは、すぐに連絡します。</p>',
+        karte([("玉ねぎ・ねぎを食べたかもしれないとき", "血液の赤い成分がこわれて、おしっこが赤くなることがあります（Merck Veterinary Manual）。すぐ連絡してください。"),
+               ("治まっても、受診はする", "特発性膀胱炎の血尿は、自然に消えても、くり返しやすいとされています。"),
+               ("持っていくもの", "写真、いつから、何回。採れたおしっこは、冷蔵庫に入れて早めに持っていきます。")]),
         sec("病院で受ける検査"),
         karte([("尿検査", "採ってから時間がたつと、実際にはない結晶が出ることがあります。家で採るときは、採り方と時間を病院に聞いてください。"),
                ("X線と超音波", "結石がないかを調べます。"),
@@ -1567,6 +1590,11 @@ def inu_bokoen_about():
                ("家の中で失敗する", "急に増えたら、しつけの問題と決めつけずに受診を。"),
                ("血が混じる・においが強い", "色の変化も手がかりになります。"),
                ("陰部をしきりになめる", "症状がほとんど出ない犬もいます。")]),
+        sec("血尿が出たとき"),
+        '<p class="intro">赤い、ピンク、茶色っぽいおしっこは、元気があっても受診してください。膀胱炎や結石のほか、前立腺の病気や腫瘍、血が止まりにくい病気のこともあり、<b>見た目では区別できません。</b></p>',
+        karte([("避妊していないメス", "発情の出血と見分けにくいことがあります。発情のあとに元気がない、水をよく飲むときは、子宮の病気のおそれがあるので、すぐ受診してください。"),
+               ("玉ねぎ・ねぎを食べたかもしれないとき", "血液の赤い成分がこわれて、おしっこが赤くなることがあります。数日たってから出ることもあります（Merck Veterinary Manual）。"),
+               ("持っていくもの", "写真、いつから、出はじめか終わりか。採れたおしっこは、冷蔵庫に入れて早めに持っていきます（Merck Veterinary Manual）。")]),
         sec("病院で受ける検査"),
         karte([("尿検査と、細菌の検査（培養）", "どの細菌に、どの薬が効くかを調べます。膀胱から針で直接採ることもあります（Cornell大学）。"),
                ("X線・超音波", "結石やほかの原因がないかを見ます。")]),
@@ -1914,6 +1942,129 @@ def inu_ninchi_about():
     ]
 
 
+SRC_CORNELL_CHAKU = ("Cornell Feline Health Center「Vomiting」（2021年更新）", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/vomiting",
+                     "受診の目安（週に1回より多い、ほかの症状がある）、原因、検査と治療")
+SRC_CORNELL_HAIR = ("Cornell Feline Health Center「The Danger of Hairballs」", "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/danger-hairballs",
+                    "毛玉を吐く頻度、大きさ、腸に詰まるとき、ブラッシング")
+SRC_JFMS_HAIR = ("Hair Balls in Cats: A normal nuisance or a sign that something is wrong?（J Feline Med Surg 2013）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10816490/", "よく毛玉を吐く猫に隠れている病気、長毛と短毛の違い")
+SRC_MERCK_VOMC = ("Merck Veterinary Manual（飼い主向け）「Vomiting in Cats」", "https://www.merckvetmanual.com/cat-owners/digestive-disorders-of-cats/vomiting-in-cats", "嘔吐と吐き戻しの違い、くわしい検査が必要なとき")
+SRC_ICC_LILY = ("International Cat Care「Lily poisoning in cats」", "https://icatcare.org/articles/lily-poisoning-in-cats", "ユリの危険、症状が出るまでの時間")
+SRC_CORNELL_DHAKU = ("Cornell Riney Canine Health Center「Vomiting」", "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/vomiting", "受診の目安、コーヒーかすのような吐物、吐き戻しとの違い")
+SRC_CORNELL_GDV = ("Cornell Riney Canine Health Center「Gastric dilatation volvulus (GDV) or bloat」", "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat",
+                   "胃がねじれる病気の症状と、なりやすい犬")
+SRC_MERCK_VOMD = ("Merck Veterinary Manual（飼い主向け）「Vomiting in Dogs」（2024年9月更新）", "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/vomiting-in-dogs", "嘔吐と吐き戻しの違い、検査、くわしい検査が必要なとき")
+SRC_IL_BVS = ("University of Illinois「Why Is My Pet Vomiting? Bilious Vomiting Syndrome」", "https://vetmed.illinois.edu/pet-health-columns/bilious-vomiting-syndrome-pet/", "早朝に黄色い液を吐く胆汁嘔吐症候群、寝る前の食事")
+SRC_MERCK_FOOD = ("Merck Veterinary Manual「Food Hazards」", "https://www.merckvetmanual.com/special-pet-topics/poisoning/food-hazards", "チョコレート、ぶどう・レーズン、キシリトールなどの中毒")
+SRC_MERCK_ALLIUM = ("Merck Veterinary Manual「Garlic and Onion (Allium spp) Toxicosis in Animals」", "https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals", "玉ねぎ・ねぎの中毒で、おしっこに赤い色素が出ること")
+
+
+def haku_sheet(who):
+    """吐いたときの記録表（1回1行）。"""
+    cols = ["日付", "時刻", "吐いたもの<br><small>色・形・量</small>", "食べてから<br><small>何時間</small>", "回数", "元気・食欲", "うんち", "気づいたこと"]
+    note = "吐いた1回ごとに1行。続けて吐いたら、まとめて回数に。未消化、泡、黄色い液、血、写真を撮った、拾い食い、お薬、などは分かる範囲で。"
+    if who == "neko":
+        note = note.replace("未消化、", "毛玉、未消化、").replace("拾い食い、", "")
+    top = '名前 <span>&nbsp;</span>　　<span style="min-width:70px">&nbsp;</span> 年 <span style="min-width:50px">&nbsp;</span> 月'
+    return ("吐いたときの記録表（印刷用）", "吐いたときの記録表を印刷する（A4）", blank_sheet(cols, 26, top, note))
+
+
+def neko_haku_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ連絡するとき</h2>',
+        karte([("血が混じる・コーヒーかすのような茶色いものを吐く", "コーヒーかすのような黒っぽい粒は、消化された血のことがあります（Cornell大学の犬の資料）。"),
+               ("何度もえずくのに、何も出ない", "毛玉や異物が詰まっていることがあります。ぜんそくなど、咳の病気のこともあります（Cornell大学）。"),
+               ("1日に何度も吐く・ぐったりしている・食べない", "脱水が進みます。水を飲んでも吐くときは、待たずに連絡してください。"),
+               ("おしっこが出ない・少ししか出ない", '吐く様子と一緒なら、<a href="/neko/bokoen/">尿道が詰まっている</a>おそれがあります。夜間でも連絡してください。'),
+               ("ユリに触れた・食べたかもしれない", "花、葉、花粉、花びんの水まで、少しの量でも命に関わります。症状がなくても、すぐ連絡してください（International Cat Care）。"),
+               ("ひも・リボン・おもちゃ・薬を飲みこんだかもしれない", "口やお尻からひもが見えても、引っぱらないでください。腸を傷つけることがあります。")]),
+        '<p class="aside"><b>家で吐かせようとしないでください。</b>塩やオキシドールを飲ませる方法は危険です。何を、いつ、どのくらい食べたかを電話で伝えます。</p>',
+        sec("元気はあるけれど、吐く"),
+        '<p class="intro">健康な猫も、ときどき吐きます。ただ、Cornell大学は、<b>週に1回より多く吐く猫</b>は、早めに受診するようすすめています。元気があっても、毎日のように吐くのは「体質」と決めつけず、調べてもらってください。</p>',
+        karte([("回数が少なくても受診するとき", "食欲が落ちた、やせてきた、水をたくさん飲む、おしっこが増えた・減った、下痢もある（Cornell大学）。"),
+               ("子猫・シニアの猫・持病のある猫", "体力が落ちやすいので、1回でも早めに相談します。")]),
+        sec("吐いたものの色と、考えられること"),
+        karte([("黄色・黄緑の液", "胆汁という消化液が混じった色です。お腹が空いた時間が長いときに見られることがありますが、ほかの病気でも出ます。"),
+               ("白い泡・透明な液", "胃に食べ物がないときに吐くと、こうなります。水を飲んだすぐあとのこともあります。"),
+               ("茶色", "フードの色のことが多いですが、<b>コーヒーかすのような粒</b>や、便のようなにおいがあれば、すぐ連絡を。"),
+               ("赤・ピンク", "口、食道、胃などの出血のおそれ。写真を撮って、その日のうちに受診します。"),
+               ("未消化のフード", "食べてすぐなら、急いで食べた、食べすぎた、のほか、「吐き戻し」のことがあります（下で説明します）。")]),
+        '<p class="aside">色だけで原因を見分けられるとした大学や学会の資料は、見つけられませんでした。色よりも、<b>回数、食べてからの時間、元気と食欲</b>が大切な手がかりです。吐いたものは、片づける前に写真を撮っておきます。</p>',
+        sec("毛玉を吐く"),
+        '<p class="intro">毛づくろいで飲みこんだ毛が、胃でかたまったものです。細長い筒の形で、長さは2〜3cmほどが多いとされています（Cornell大学）。</p>',
+        karte([("どのくらいの頻度ならいい？", "Cornell大学は、1〜2週間に1回なら珍しくないとしています。一方、猫専門の獣医師の論文（2013年）は、<b>短毛の猫がよく吐くときは、隠れた病気のサイン</b>のことがあるとしています。増えてきたら、頻度にかかわらず相談してください。"),
+               ("隠れていることがある病気", "ノミや皮膚のかゆみによるなめすぎ、痛みや不安、食事が合わないこと、腸の慢性の病気など（同じ論文）。"),
+               ("長毛の猫", "よく毛玉を吐く猫は、短毛の約2倍多く見られました（同じ論文。1つの病院での聞き取り）。"),
+               ("おうちでできること", "毎日ブラッシングをします（Cornell大学）。毛玉用のフードや、毛玉を流す薬は、自己判断で使わず、獣医さんに相談してください。"),
+               ("危ない毛玉", "えずくのに出ない、1〜2日以上食べない、元気がない。腸に詰まると、手術が必要なことがあります（Cornell大学）。")]),
+        sec("食べてすぐ吐く"),
+        '<p class="intro">前ぶれもなく、力まずに、食べたままのフードが出てくるのは<b>「吐き戻し（吐出）」</b>で、嘔吐とは原因が違います（Merck Veterinary Manual）。くり返すときは、食道の病気も調べます。お腹を波打たせて吐く「嘔吐」と見分けるには、動画がいちばん役立ちます。</p>',
+        karte([("急いで食べる猫では", "1回の量を減らして回数を分ける、早食いを防ぐ皿を使う、多頭飼いなら離れた場所で食べさせる、などを試します。"),
+               ("フードを替えたばかりなら", "切り替えはゆっくり、日数をかけて行います。")]),
+        sec("よくある原因"),
+        karte([("食べ物・異物・中毒", "急いで食べた、植物、人の食べ物や薬、ひもなど。"),
+               ("お腹の病気", '慢性の腸の炎症、<a href="/neko/benpi/">便秘</a>、膵炎、寄生虫、腫瘍など。'),
+               ("お腹以外の病気", '<a href="/neko/jinzo/">腎臓病</a>、<a href="/neko/kojosen/">甲状腺機能亢進症</a>、<a href="/neko/tonyo/">糖尿病</a>、肝臓の病気など（Cornell大学）。シニアの猫で吐く回数が増えたら、血液検査と尿検査を相談してください。'),
+               ("お薬", "飲み始めてから吐くようになったら、次に飲ませる前に連絡します。")]),
+        sec("吐いたあとの、ごはんと水"),
+        karte([("水は取り上げない", "点滴などで補わずに水を止めると、脱水が悪くなります（Merck Veterinary Manual）。少しずつ、何回かに分けて。"),
+               ("ごはんは、落ち着いてから少しずつ", "いつもの量に戻すのは、吐かないのを確かめてからです。"),
+               ("長く食べさせないのは避ける", "猫は、食べない状態が続くと、肝臓の病気を起こすことがあります（Cornell大学）。食事を抜くかどうかは、電話で獣医さんに聞いてください。"),
+               ("人の吐き気止めは使わない", "猫に安全とは限りません。")]),
+        sec("病院で受ける検査と治療"),
+        karte([("はじめの検査", "お腹を触る診察、血液検査、便の検査。中毒、寄生虫、内臓の病気を調べます。"),
+               ("X線・超音波", "異物、できもの、腸の様子を見ます。"),
+               ("内視鏡など", "長く続くときに、腸の一部をとって調べることがあります。"),
+               ("治療", "吐き気止め、点滴、消化のよい食事と、原因に合わせた治療をします（Cornell大学）。")]),
+    ]
+
+
+def inu_haku_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ連絡するとき</h2>',
+        karte([("えずくのに、何も出ない・お腹がふくらんでいる", "胃がねじれる病気（胃拡張・胃捻転）のおそれがあります。よだれ、落ち着かない、ぐったりする、も特徴です。大型で胸の深い犬に多く、<b>一刻を争います</b>（Cornell大学）。"),
+               ("血が混じる・コーヒーかすのようなものを吐く", "消化された血のことがあります（Cornell大学）。"),
+               ("24時間より長く吐いている・元気がない・お腹を痛がる・熱がある", "Cornell大学が、連絡するようすすめている様子です。"),
+               ("チョコレート、ぶどう・レーズン、キシリトール、玉ねぎ、薬、異物を食べたかもしれない", "症状が出る前でも、すぐ電話してください。"),
+               ("子犬や、ワクチンが済んでいない犬", "パルボウイルスなどの重い感染症のことがあります。病院に入る前に、電話で伝えてください。")]),
+        '<p class="aside"><b>家で吐かせようとしないでください。</b>塩やオキシドールを飲ませる方法は危険です。何を、いつ、どのくらい食べたかを電話で伝えます。</p>',
+        sec("吐いたけれど、元気はある"),
+        '<p class="intro">草を食べたあとなど、たまに1回吐いて、そのあとけろっとしているなら、その場かぎりのことが多いとされています。ただ、<b>週に1回でも、くり返し吐くなら、病気が隠れていることがあります</b>（Cornell大学）。1日に何度も吐くときは、元気があっても受診してください。</p>',
+        sec("吐いたものの色と、考えられること"),
+        karte([("黄色い液・黄色い泡", "胆汁という消化液の色です。朝早くだけ吐くなら、次の「胆汁嘔吐症候群」が考えられます。"),
+               ("白い泡・透明な液", "胃に食べ物がないときや、水を飲んだすぐあとに見られます。えずくだけで何も出ないときは、胃がねじれる病気を疑い、すぐ連絡を。咳のあとに白い泡を出すこともあります。"),
+               ("茶色", "フードの色のことが多いですが、<b>コーヒーかすのような粒</b>は血のことがあります。便のようなにおいがするときも、すぐ連絡してください。"),
+               ("赤・ピンク", "出血のおそれ。写真を撮って、その日のうちに受診します。"),
+               ("未消化のフード", "食べてすぐか、何時間もたってからかで、考える病気が変わります。")]),
+        '<p class="aside">色だけで原因を見分けられるとした大学や学会の資料は、見つけられませんでした。<b>回数、食べてからの時間、元気と食欲</b>のほうが大切な手がかりです。吐いたものは、片づける前に写真を撮っておきます。</p>',
+        sec("朝、黄色い液を吐く（空腹のとき）"),
+        '<p class="intro">朝早くに黄色い液を吐き、それ以外は元気な犬では、<b>胆汁嘔吐症候群</b>が考えられます。胃が空のあいだに、腸から胆汁が逆流して、胃を荒らすためとされています（Illinois大学）。</p>',
+        karte([("寝る前に、少しだけ食べさせる", "1日の食事の一部を、寝る直前に回します。これでよくなる犬が多いとされています。全体の量は増やしません。"),
+               ("それでも続くとき", "フードを替える、胃の薬を使う、などの方法があります。"),
+               ("ほかの病気がないことが前提です", "寄生虫、異物、慢性の膵炎、腫瘍でも、ときどき吐きます。食欲が落ちた、やせてきた、朝以外にも吐く、なら検査を受けてください（Illinois大学）。")]),
+        sec("フードが未消化のまま出てくる"),
+        karte([("食べてすぐ、力まずに出てくる", "「吐き戻し（吐出）」のことがあります。えずく前ぶれがなく、筒のような形で出ることもあります（Merck Veterinary Manual）。食道の病気で起こるので、くり返すときは受診を。"),
+               ("お腹を波打たせて吐く", "「嘔吐」です。早食い、食べすぎ、食後すぐの運動のほか、胃腸の病気でも起こります。"),
+               ("何時間もたってから、未消化で吐く", "胃から先へ進みにくくなっていることがあります。くり返すなら、早めに相談してください。"),
+               ("早食いの犬では", "1回の量を減らして回数を分ける、早食いを防ぐ皿を使う。")]),
+        '<p class="aside">食べたものをまた食べようとしたら、止めて片づけます。吐いた量と中身も、先に見ておきます。</p>',
+        sec("よくある原因"),
+        karte([("食べたもの", "拾い食い、脂の多いもの、フードの急な切り替え、異物。"),
+               ("お腹の病気", '<a href="/inu/suien/">膵炎</a>、胃腸炎、腸の詰まり、寄生虫など。<a href="/inu/geri/">下痢・血便</a>もあるときは、脱水が早く進みます。'),
+               ("お腹以外の病気", '<a href="/inu/jinzo/">腎臓病</a>、肝臓の病気、<a href="/inu/addison/">アジソン病</a>、<a href="/inu/tonyo/">糖尿病</a>の悪化など。'),
+               ("乗り物酔い・お薬", "決まった場面で吐くなら、病院で相談できます。")]),
+        sec("吐いたあとの、ごはんと水"),
+        karte([("水は取り上げない", "点滴などで補わずに水を止めると、脱水が悪くなります（Merck Veterinary Manual）。少しずつ、何回かに分けて。"),
+               ("食事を抜くかどうか", "1回だけ吐いた犬では、食事を12時間ほど休む方法が紹介されています（Cornell大学）。ただ、子犬、小型犬、糖尿病など持病のある犬では危険なことがあります。<b>電話で確認してから</b>にしてください。"),
+               ("再開するとき", "消化のよいものを少しずつ。Cornell大学は、白いごはんとゆでた鶏肉を2日ほど、としています。長くは続けません。"),
+               ("人の吐き気止めや胃薬は使わない", "犬に安全とは限りません。")]),
+        sec("病院で受ける検査と治療"),
+        karte([("はじめの検査", "お腹と口の中の診察、X線。異物など、命に関わるものを先に調べます（Merck Veterinary Manual）。"),
+               ("血液・尿・便の検査", "内臓の病気、感染症、寄生虫を調べます。"),
+               ("超音波・内視鏡", "長く続く、血が混じる、やせてきた、などのときに行います。"),
+               ("治療", "吐き気止め、点滴、食事の見直しと、原因に合わせた治療をします。")]),
+    ]
+
+
 def neko_jinzo_about():
     return [
         sec("どんな病気か"),
@@ -2257,7 +2408,7 @@ def build_disease_hubs():
         sources=[SRC_CORNELL_TRACHEA, SRC_MERCK_TRACH, SRC_ACVS_TRACH, SRC_IL_TRACH, SRC_TC110, SRC_STENT52])
 
     disease_hub("/neko/bokoen/", [("猫", "/neko/"), ("膀胱炎・尿路結石", "/neko/bokoen/")], "jinzo",
-        "猫の膀胱炎・尿路結石｜症状・原因・治療の流れ・療法食はいつまで",
+        "猫の膀胱炎・血尿・尿路結石｜症状・原因・治療の流れ・療法食はいつまで",
         "猫の膀胱炎（特発性膀胱炎）と尿路結石について、すぐ病院へ行くサイン、症状、原因の割合、検査、治療の流れ、ストルバイトの療法食をいつまで続けるか、トイレや水の工夫を、学会と大学の資料からまとめました。",
         "猫の膀胱炎・尿路結石", "症状・原因・治療の流れと、おうちの記録",
         "猫の膀胱炎と尿路結石について、<b>症状・原因・検査・治療の流れ</b>を、International Cat Careの2025年の指針や大学の資料からまとめました。<br>後半に、再発に早く気づくための記録のしかたを載せています。",
@@ -2276,10 +2427,10 @@ def build_disease_hubs():
          ("ちゅ〜るなどで水分をとらせてもいいですか？", "療法食で治療しているときは、ほかの食べ物で効き目が弱くなることがあります。あげてよいか、獣医さんに確認してください。水の器を増やす、療法食をウェットにする方法もあります。"),
          life, free_s],
         about=neko_bokoen_about(),
-        sources=[SRC_ICC_LUT25, SRC_ICC_FIC, SRC_ICC_FLUTD, SRC_ICC_BLOCK, SRC_CORNELL_FLUTD, SRC_MERCK_UE_CAT, SRC_MERCK_UROCAT, SRC_ACVIM_URO, SRC_OSU_LITTER])
+        sources=[SRC_ICC_LUT25, SRC_ICC_FIC, SRC_ICC_FLUTD, SRC_ICC_BLOCK, SRC_CORNELL_FLUTD, SRC_MERCK_UE_CAT, SRC_MERCK_UROCAT, SRC_ACVIM_URO, SRC_OSU_LITTER, SRC_MERCK_ALLIUM])
 
     disease_hub("/inu/bokoen/", [("犬", "/inu/"), ("膀胱炎・尿路結石", "/inu/bokoen/")], "jinzo",
-        "犬の膀胱炎・尿路結石｜症状・治療の流れ・ストルバイトの食事はいつまで",
+        "犬の膀胱炎・血尿・尿路結石｜症状・治療・ストルバイトの食事はいつまで",
         "犬の膀胱炎と尿路結石について、すぐ病院へ行くサイン、症状、検査、ストルバイトとシュウ酸カルシウムの違い、療法食をいつまで続けるか、おやつの注意を、大学と学会の資料からまとめました。",
         "犬の膀胱炎・尿路結石", "症状・検査・治療の流れと、おうちの記録",
         "犬の膀胱炎と尿路結石について、<b>症状・検査・治療の流れ・食事</b>を、Cornell大学やACVIM（米国獣医内科学会）の指針などからまとめました。<br>後半に、再発に早く気づくための記録のしかたを載せています。",
@@ -2295,7 +2446,7 @@ def build_disease_hubs():
          ("結石は、手術しないと取れませんか？", "種類と大きさによります。ストルバイトは療法食で溶かせることが多く、シュウ酸カルシウムは取り出します。手術以外の方法を選べることもあります（ACVIM）。"),
          life, free_s],
         about=inu_bokoen_about(),
-        sources=[SRC_CORNELL_UTI, SRC_MERCK_CYST, SRC_MERCK_UE_DOG, SRC_ACVIM_URO, SRC_MERCK_URODOG, SRC_UCD_STONE, SRC_TUFTS_STONE, SRC_TUFTS_OXTREAT,
+        sources=[SRC_CORNELL_UTI, SRC_MERCK_CYST, SRC_MERCK_UE_DOG, SRC_ACVIM_URO, SRC_MERCK_URODOG, SRC_UCD_STONE, SRC_TUFTS_STONE, SRC_TUFTS_OXTREAT, SRC_MERCK_ALLIUM,
                  ("Tufts University Petfoodology「Can Diet Prevent or Treat Urinary Tract Infections in Dogs?」（2023年）", "https://sites.tufts.edu/petfoodology/2023/08/14/can-diet-prevent-or-treat-urinary-tract-infections-in-dogs/", "クランベリーについて")])
 
     disease_hub("/inu/kojosen/", [("犬", "/inu/"), ("甲状腺機能低下症", "/inu/kojosen/")], "kojosen",
@@ -2359,6 +2510,7 @@ def build_disease_hubs():
          ("吐いたか・元気・食欲", "時間も一緒に残すと、流れが伝わります。")],
         [("犬の膵炎", "/inu/suien/", "吐く・お腹を痛がる・食べないときに考える病気", None),
          ("犬のアジソン病", "/inu/addison/", "下痢や元気のなさをくり返すときに、調べることがある病気", None),
+         ("犬が吐く", "/inu/haku/", "吐いたものの見かたと、吐いたときの記録表", None),
          OSHIKKO_I, KUSURI_I],
         None,
         [("下痢ですが、元気はあります。病院へ行くべきですか？", "元気も食欲もあり、血も混じらない軽い下痢は、自然におさまることが多いとされています。2日ほど続くとき、血が混じるとき、吐くとき、子犬やシニア犬、持病のある犬では、受診してください。"),
@@ -2379,7 +2531,7 @@ def build_disease_hubs():
          ("食べたもの", "フードを替えた日、新しいおやつも。"),
          ("体重", "週に1回。やせてきたら、早めに伝えます。"),
          ("暮らしの変化", "来客、引っ越し、新しい猫など。")],
-        [N_TAIJU, N_INSUI, ("猫の甲状腺機能亢進症", "/neko/kojosen/", "シニアの猫で、下痢・やせる・よく食べるときに考える病気", None), N_KUSURI],
+        [N_TAIJU, N_INSUI, ("猫が吐く", "/neko/haku/", "吐いたものの見かた・毛玉と、吐いたときの記録表", None), ("猫の甲状腺機能亢進症", "/neko/kojosen/", "シニアの猫で、下痢・やせる・よく食べるときに考える病気", None), N_KUSURI],
         None,
         [("下痢ですが、元気も食欲もあります。", "始まったばかりで軽いなら、様子を見ることもあります。数日続くとき、血が混じるとき、子猫のとき、食欲が落ちたときは、受診してください。"),
          ("ゼリー状のものや、少しの血が混じります。", "腸が荒れているときに見られます。大量でなければ緊急とは限りませんが、受診は必要とされています（International Cat Care）。"),
@@ -2490,6 +2642,52 @@ def build_disease_hubs():
          life],
         about=inu_ninchi_about(),
         sources=[SRC_CORNELL_CDS, SRC_CORNELL_SENIOR, SRC_JP_NIGHT, SRC_TOKYO_CCD, SRC_AAHA_CCDS])
+
+    # ---- 吐く（2026-12-20 追加） ----
+    free_h = ("記録表は無料で使えますか？", "無料で、登録なしで印刷できます。")
+    disease_hub("/neko/haku/", [("猫", "/neko/"), ("吐く", "/neko/haku/")], "brand",
+        "猫が吐く｜毛玉・黄色い液・毎日でも元気なとき・病院へ行く目安と記録表",
+        "猫が吐くときについて、すぐ病院へ行くサイン、元気はあるけれど吐くとき、黄色・白い泡・茶色など吐いたものの見かた、毛玉の頻度、食べてすぐ吐くとき、原因を、大学と学会の資料からまとめました。印刷できる記録表つき。",
+        "猫が吐く", "病院へ行く目安・毛玉・吐いたものの見かたと、記録表",
+        "猫が吐くときについて、<b>すぐ病院へ行くサイン・吐いたものの見かた・毛玉・原因</b>を、Cornell大学やMerck Veterinary Manualの資料などからまとめました。<br>後半に、そのまま診察で見せられる<b>吐いたときの記録表</b>があります。",
+        [("吐いた日と時刻・回数", "「週に何回か」が、受診の大きな目安になります。"),
+         ("吐いたものの写真", "毛玉か、フードか、液だけか。"),
+         ("食べてからの時間", "すぐか、何時間もあとか、空腹のときか。"),
+         ("吐く様子の動画", "嘔吐、吐き戻し、咳の見分けに役立ちます。"),
+         ("体重・食欲・水の量", "じわじわ減る、増える、に気づけます。")],
+        [N_TAIJU, N_INSUI, ("猫の腎臓病（慢性腎臓病）", "/neko/jinzo/", "シニアの猫で、吐く・やせる・水をよく飲むときに考える病気", None),
+         ("猫の甲状腺機能亢進症", "/neko/kojosen/", "よく食べるのにやせる、吐くときに考える病気", None), N_KUSURI],
+        '腎臓病の猫で、吐いた日・ごはん・体重・お薬を続けて残すなら、<a href="/nyanjin/">にゃん腎ノート</a>（猫の腎臓病の記録アプリ）があります。',
+        [("毎日吐きますが、元気も食欲もあります。", "元気があっても、受診してください。Cornell大学は、週に1回より多く吐く猫は早めに診てもらうようすすめています。記録表と写真があると、診察が進みやすくなります。"),
+         ("毛玉を吐くのは、いいことですか？", "1〜2週間に1回ほどなら珍しくないとされていますが（Cornell大学）、吐かないから悪いわけではありません。飲みこんだ毛の多くは、便と一緒に出ます。"),
+         ("毛玉を吐かなくなりました。大丈夫ですか？", "元気と食欲があり、便が出ていれば、ふつうは心配ありません。えずくのに出ない、食べない、便が出ないときは、すぐ受診してください。"),
+         ("吐いたあと、ごはんはいつあげますか？", "何時間と決めた資料はまちまちです。落ち着いてから少しだけ食べさせ、吐かなければ少しずつ戻します。くり返し吐く、食べないときは、先に病院へ連絡してください。"),
+         ("ストレスで吐くことはありますか？", "不安から毛づくろいが増え、毛玉が増えることはあるとされています。ただ、ストレスと決める前に、病気がないかを調べてもらってください。"),
+         free_h],
+        about=neko_haku_about(), sheet=haku_sheet("neko"),
+        sources=[SRC_CORNELL_CHAKU, SRC_CORNELL_HAIR, SRC_JFMS_HAIR, SRC_MERCK_VOMC, SRC_ICC_LILY, SRC_CORNELL_LIPID, SRC_CORNELL_DHAKU])
+
+    disease_hub("/inu/haku/", [("犬", "/inu/"), ("吐く", "/inu/haku/")], "brand",
+        "犬が吐く｜黄色い液・白い泡・未消化・元気なとき・病院へ行く目安と記録表",
+        "犬が吐くときについて、すぐ病院へ行くサイン、元気があるとき、黄色い液や白い泡・茶色など吐いたものの見かた、朝の空腹で吐くとき、未消化のフード、吐いたあとの食事を、大学の資料からまとめました。印刷できる記録表つき。",
+        "犬が吐く", "病院へ行く目安・吐いたものの見かたと、記録表",
+        "犬が吐くときについて、<b>すぐ病院へ行くサイン・吐いたものの見かた・原因・吐いたあとの食事</b>を、Cornell大学やMerck Veterinary Manualの資料などからまとめました。<br>後半に、そのまま診察で見せられる<b>吐いたときの記録表</b>があります。",
+        [("吐いた日と時刻・回数", "朝だけか、食後か、決まった時間か。"),
+         ("吐いたものの写真", "色、量、フードが残っているか。"),
+         ("食べてからの時間", "すぐか、何時間もあとか、空腹のときか。"),
+         ("食べたものすべて", "おやつ、拾い食い、家族の食べ残しも。"),
+         ("吐く様子の動画・便・元気", "嘔吐と吐き戻しの見分けに役立ちます。")],
+        [("犬の下痢・血便", "/inu/geri/", "吐くのと一緒に下痢もあるとき。便の記録表つき", None),
+         ("犬の膵炎", "/inu/suien/", "吐く・食べない・お腹を痛がるときに考える病気", None),
+         INSUI_I, KUSURI_I],
+        None,
+        [("吐いたけれど元気です。様子を見てもいいですか？", "1回だけで、そのあと食欲も元気もいつもどおりなら、様子を見ることもあります。24時間を超えて吐く、1日に何度も吐く、週に1回でもくり返すときは、受診してください。"),
+         ("吐いたあと、ごはんはいつあげますか？", "Cornell大学は、1回だけ吐いた犬では12時間ほど休ませてから、消化のよい食事を、としています。子犬、小型犬、持病のある犬は、先に病院へ電話してください。"),
+         ("ストレスで吐くことはありますか？", "留守番や通院などのあとに吐く犬はいますが、色や回数だけでストレスと決めることはできません。くり返すときは、ほかの原因を調べてもらってください。"),
+         ("草を食べて吐きます。", "たまになら、その場かぎりのことが多いとされています（Cornell大学）。回数が増えた、ほかの症状もあるときは受診してください。農薬や除草剤のかかった草は、食べさせないでください。"),
+         free_h],
+        about=inu_haku_about(), sheet=haku_sheet("inu"),
+        sources=[SRC_CORNELL_DHAKU, SRC_MERCK_VOMD, SRC_IL_BVS, SRC_CORNELL_GDV, SRC_MERCK_FOOD, SRC_TUFTS_BLAND])
 
     # 子どもの食物アレルギー
     disease_hub("/kodomo/allergy/", [("子ども", "/kodomo/"), ("食物アレルギー", "/kodomo/allergy/")], "allergy",

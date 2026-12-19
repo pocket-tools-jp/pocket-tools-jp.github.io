@@ -164,6 +164,7 @@ a.row:hover{border-color:var(--main)}
 .karte li::before{content:"";width:18px;height:18px;border:2.5px solid var(--accent);border-radius:6px;margin-top:6px;background:#fff}
 .karte b{display:block;color:var(--ai);font-size:16.5px;line-height:1.55}
 .karte p{font-size:14.5px;color:#6A5E52;line-height:1.8;margin-top:2px}
+.karte p b{display:inline;font-size:inherit;line-height:inherit}
 .aside{font-size:14px;color:var(--muted);margin-top:12px}
 
 /* ---- アプリの案内 ---- */
