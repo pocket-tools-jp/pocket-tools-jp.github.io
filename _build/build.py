@@ -34,6 +34,7 @@ COLORS = {
 }
 # 病気のまとめページ → (色, 顔)
 ICON = {
+    "/inu/cushing/": ("brand", "dog"), "/inu/suien/": ("tonyo", "dog"), "/inu/kikankyodatsu/": ("shinzo", "dog"), "/inu/bokoen/": ("jinzo", "dog"), "/inu/kojosen/": ("kojosen", "dog"), "/inu/addison/": ("brand", "dog"), "/neko/bokoen/": ("jinzo", "cat"),
     "/neko/shinzo/": ("shinzo", "cat"), "/inu/tenkan/": ("kojosen", "dog"),
     "/neko/jinzo/": ("jinzo", "cat"), "/neko/tonyo/": ("tonyo", "cat"), "/neko/kojosen/": ("kojosen", "cat"),
     "/inu/shinzo/": ("shinzo", "dog"), "/inu/jinzo/": ("jinzo", "dog"), "/inu/tonyo/": ("tonyo", "dog"),
@@ -273,6 +274,7 @@ PUBLISHED = {
     "/kodomo/rinyushoku/calendar/": "2026-12-07", "/kodomo/allergy/hannou/": "2026-12-07",
     "/inu/kusuri/": "2026-12-07", "/inu/tenkan-kirokuhyo/": "2026-12-07", "/neko/tenkan-kirokuhyo/": "2026-12-09",
     "/neko/taion/": "2026-12-19", "/inu/taion/": "2026-12-19", "/neko/oshikko/": "2026-12-19", "/inu/oshikko/": "2026-12-19",
+    "/inu/cushing/": "2026-12-20", "/inu/suien/": "2026-12-20", "/inu/kikankyodatsu/": "2026-12-20", "/inu/bokoen/": "2026-12-20", "/inu/kojosen/": "2026-12-20", "/inu/addison/": "2026-12-20", "/neko/bokoen/": "2026-12-20",
     "/neko/shinzo/": "2026-12-20", "/inu/tenkan/": "2026-12-20", "/inu/jinzo/gohan-kirokuhyo/": "2026-12-20",
     "/neko/shinpakusu/": "2026-12-19", "/inu/shinpakusu/": "2026-12-19", "/inu/shinzo/seki-kirokuhyo/": "2026-12-19", "/neko/jinzo/gohan-kirokuhyo/": "2026-12-19",
 }
@@ -606,6 +608,13 @@ LIBRARY = [
     ("犬の糖尿病と、おうちの記録", "/inu/tonyo/", "インスリンの時刻と単位、打った場所、食べた量、血糖値", "inu tonyo"),
     ("猫の心臓病（肥大型心筋症）", "/neko/shinzo/", "症状・検査・ステージ・治療の流れと、寝ているときの呼吸数", "neko shinzo"),
     ("犬のてんかん", "/inu/tenkan/", "原因・発作の様子・検査・治療の流れと、記録のしかた", "inu"),
+    ("猫の膀胱炎・尿路結石", "/neko/bokoen/", "症状・原因・治療の流れと、ストルバイトの療法食", "neko"),
+    ("犬の膀胱炎・尿路結石", "/inu/bokoen/", "症状・結石の種類・治療の流れと、療法食", "inu"),
+    ("犬のクッシング症候群", "/inu/cushing/", "症状・検査・治療の流れと、記録のしかた", "inu"),
+    ("犬の膵炎", "/inu/suien/", "症状・検査・治療の流れと、低脂肪の食事", "inu"),
+    ("犬の気管虚脱", "/inu/kikankyodatsu/", "咳の特徴・グレード・治療の流れと、記録のしかた", "inu"),
+    ("犬の甲状腺機能低下症", "/inu/kojosen/", "症状・検査・治療の流れと、記録のしかた", "inu"),
+    ("犬のアジソン病", "/inu/addison/", "症状・検査・治療の流れと、急に悪くなったとき", "inu"),
     ("犬の腎臓病の食事と記録表", "/inu/jinzo/gohan-kirokuhyo/", "療法食・おやつ・食べてはいけないものと、1か月分の記録表", "inu jinzo"),
     ("子どもの食物アレルギーと、おうちの記録", "/kodomo/allergy/", "食べたもの・症状・負荷試験と自宅での摂取の経過", "kodomo allergy"),
     ("猫の薬の飲ませ方と、投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順、飲ませたあとの水。印刷できるチェック表", "neko jinzo kojosen"),
@@ -699,6 +708,7 @@ def build_animal_hubs():
             ("猫の糖尿病", "/neko/tonyo/", "インスリン・血糖値・食べた量・体重", None),
             ("猫の甲状腺機能亢進症", "/neko/kojosen/", "お薬・体重・T4と腎臓の検査の数値", None),
             ("猫の心臓病", "/neko/shinzo/", "肥大型心筋症の症状・検査・ステージと、呼吸数の記録", None),
+            ("猫の膀胱炎・尿路結石", "/neko/bokoen/", "すぐ病院へ行くサイン・原因・療法食はいつまで", None),
         ]),
         sec("ブラウザで使える道具"),
         cards([
@@ -736,6 +746,12 @@ def build_animal_hubs():
             ("犬の腎臓病", "/inu/jinzo/", "皮下点滴・ごはん・体重・検査の数値", "アプリは準備中"),
             ("犬の糖尿病", "/inu/tonyo/", "インスリン・血糖値・食べた量・体重", "アプリは準備中"),
             ("犬のてんかん", "/inu/tenkan/", "原因・検査・治療の流れと、発作の記録", None),
+            ("犬のクッシング症候群", "/inu/cushing/", "症状・検査・治療の流れと、薬が効きすぎたサイン", None),
+            ("犬の膵炎", "/inu/suien/", "症状・検査・治療の流れと、低脂肪の食事", None),
+            ("犬の気管虚脱", "/inu/kikankyodatsu/", "咳の特徴・グレード・治療の流れと、おうちの工夫", None),
+            ("犬の膀胱炎・尿路結石", "/inu/bokoen/", "症状・結石の種類・療法食はいつまで", None),
+            ("犬の甲状腺機能低下症", "/inu/kojosen/", "症状・検査の見方・治療の流れ", None),
+            ("犬のアジソン病", "/inu/addison/", "症状・急に悪くなったとき・生涯の治療", None),
         ]),
         sec("ブラウザで使える道具"),
         cards([
@@ -1225,6 +1241,339 @@ def inu_jinzo_about():
     ]
 
 
+_RINEY = "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/"
+_MERCK_OWN_H = "https://www.merckvetmanual.com/dog-owners/hormonal-disorders-of-dogs/"
+SRC_CORNELL_CUSH = ("Cornell Riney Canine Health Center「Cushing's syndrome」", _RINEY + "canine-health-information/cushings-syndrome",
+                    "原因の割合、症状、検査、治療の種類、薬が効きすぎたときの様子")
+SRC_CORNELL_ADD = ("Cornell Riney Canine Health Center「Addison's disease」", _RINEY + "canine-health-information/addisons-disease",
+                   "原因、症状、急に悪くなったとき、生涯の治療")
+SRC_CORNELL_HYPO = ("Cornell Riney Canine Health Center「Hypothyroidism」", _RINEY + "canine-health-information/hypothyroidism",
+                    "原因、年齢、検査、治療")
+SRC_MERCK_PIT = ("Merck Veterinary Manual（飼い主向け）「Disorders of the Pituitary Gland in Dogs」", _MERCK_OWN_H + "disorders-of-the-pituitary-gland-in-dogs", "クッシング症候群の原因、犬種、症状")
+SRC_MERCK_ADR = ("Merck Veterinary Manual（飼い主向け）「Disorders of the Adrenal Glands in Dogs」", _MERCK_OWN_H + "disorders-of-the-adrenal-glands-in-dogs", "アジソン病で脈が遅くなること")
+SRC_MERCK_THY = ("Merck Veterinary Manual（飼い主向け）「Disorders of the Thyroid Gland in Dogs」", _MERCK_OWN_H + "disorders-of-the-thyroid-gland-in-dogs", "原因、年齢、犬種、症状、治療の効果が出るまで")
+SRC_MERCK_PDH = ("Merck Veterinary Manual「Cushing Disease (Pituitary-Dependent Hyperadrenocorticism) in Animals」",
+                 "https://www.merckvetmanual.com/endocrine-system/the-pituitary-gland/cushing-disease-pituitary-dependent-hyperadrenocorticism-in-animals",
+                 "検査の限界、家で採った尿、糖尿病との関係、ステロイド薬はゆっくり減らすこと")
+SRC_MERCK_HYPO = ("Merck Veterinary Manual「Hypothyroidism in Animals」", "https://www.merckvetmanual.com/endocrine-system/the-thyroid-gland/hypothyroidism-in-animals",
+                  "T4だけでは決まらないこと、ほかの病気や薬の影響、薬が効きすぎたときの様子、検査の間隔")
+SRC_AAHA_ENDO = ("AAHA「2023 Selected Endocrinopathies of Dogs and Cats Guidelines」",
+                 "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2023-aaha-selected-endocrinopathies-of-dogs-and-cats-guidelines/resources/aaha-selected-endocrinopathies-of-dogs-and-cats-guidelines.pdf",
+                 "検査と診断の考え方、具合が悪いときの薬の扱い、検査の間隔")
+SRC_TRILO = ("Update on the use of trilostane in dogs（2018）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5855282/", "トリロスタンの副作用、食事と一緒に飲ませること")
+SRC_IL_CUSH = ("University of Illinois「Cushing's Disease in Dogs: It's Not Normal Aging」", "https://vetmed.illinois.edu/pet-health-columns/when-aging-isnt-the-answer-cushings-disease-in-dogs/",
+               "年のせいと間違えやすいこと、生涯の治療、落ち着いたあとの検査の間隔")
+SRC_IL_ADD = ("University of Illinois「Understanding Addison's Disease in Dogs」", "https://vetmed.illinois.edu/pet-health-columns/addisons-disease-dogs/",
+              "かかる割合、急に悪くなったとき、ストレスへの備え")
+SRC_LATHAN = ("Lathan P, Thompson AL. Management of hypoadrenocorticism (Addison's disease) in dogs. Vet Med (Auckl) 2018", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6055912/",
+              "年齢、症状が出たり消えたりすること、薬を抜かないこと、検査の間隔")
+SRC_ADDCRISIS = ("Canine hypoadrenocorticism: Insights into the Addisonian crisis（84頭の研究）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150554/", "急に悪くなる前にあったきっかけ")
+SRC_IODINE = ("ヨウ素不足による甲状腺機能低下症の症例報告（チワワ）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13518154/", "栄養の補いのない手作り食で起こった例")
+
+
+def inu_cushing_about():
+    return [
+        sec("どんな病気か"),
+        '<p class="intro"><b>クッシング症候群</b>（副腎皮質機能亢進症）は、副腎から出るコルチゾールというホルモンが、長いあいだ多すぎる状態です（Cornell大学）。</p>',
+        table(["原因", "資料にある内容"],
+              [("脳の下垂体", "およそ8〜9割。多くは小さな良性の腫瘍（Cornell大学、Merck Veterinary Manual）"),
+               ("副腎の腫瘍", "およそ1〜2割。良性と悪性が半分ずつ（Cornell大学）"),
+               ("ステロイド薬", "長く使った薬の影響で、同じ症状が出ることがある。目や耳、皮膚に塗る薬も含まれる（AAHA）")], " stg"),
+        karte([("多い年齢と犬種", "中年から高齢の犬に多く、7〜12歳が中心です。プードル（とくにミニチュア）、ダックスフンド、ヨークシャー・テリア、ボクサーなどが挙げられています（Merck Veterinary Manual）。")]),
+        sec("よくある症状"),
+        karte([("水をたくさん飲む・おしっこが増える", "80〜90％の犬に見られます（Cornell大学）。夜中に起きる、家の中で失敗する、で気づくこともあります。"),
+               ("食欲が増える・ハアハアする", "涼しくても、よくハアハアと息をする。"),
+               ("お腹がふくらむ・筋肉が落ちる", "足が細くなり、お腹がたるんで見えます。"),
+               ("毛が薄くなる・皮膚が薄くなる", "左右同じように抜けるのが特徴です。皮膚や膀胱の感染をくり返すこともあります。")]),
+        '<p class="aside"><b>「年のせい」と間違えやすい病気です</b>（Illinois大学）。なお、食欲がない、吐く、下痢をする、はこの病気だけでは起こりにくく、ほかの病気や合併症を調べる必要があるとされています（AAHA）。</p>',
+        sec("病院で受ける検査"),
+        karte([("ホルモンの検査", "低用量デキサメタゾン抑制試験、ACTH刺激試験、尿のコルチゾール／クレアチニン比などを組み合わせます。"),
+               ("1つで決まる検査はありません", "どの検査も100％正確ではありません（Merck Veterinary Manual）。結果がはっきりしないときは、3〜6か月後に調べ直すことがあります。"),
+               ("家で採った尿を使うことがある", "病院での緊張で数値が上がるため、家で採るようすすめられています（Merck Veterinary Manual、AAHA）。"),
+               ("超音波・CT・MRI", "原因が下垂体か副腎かを見分けるために行います。")]),
+        sec("治療の流れ"),
+        karte([("薬", "多くはトリロスタンという、コルチゾールを減らす飲み薬を使います（Merck Veterinary Manual）。ごはんと一緒に飲ませ、ふつうは生涯続けます。"),
+               ("手術・放射線", "副腎の腫瘍では手術が第一の選択肢になりますが、危険も伴います。下垂体の腫瘍では、限られた施設で放射線や手術が行われます（Cornell大学）。"),
+               ("ステロイド薬が原因のとき", "獣医さんの指示で、数週間かけて少しずつ減らします。<b>急にやめないでください</b>（Merck Veterinary Manual）。"),
+               ("よくなるまで", "水や食欲の変化は数週間、皮膚や毛は数か月かかります（Cornell大学）。")]),
+        '<h2 class="h2s">薬を始めたあと、すぐ連絡するとき</h2>',
+        '<p class="intro"><b>食欲が落ちた、吐く、下痢、ぐったりする、力が入らない。</b>薬が効きすぎて、コルチゾールが足りなくなったサインのことがあります（Cornell大学）。AAHAは、<b>具合が悪いときはトリロスタンを飲ませない</b>よう書いています。どうするかを、前もって獣医さんに聞いておき、こうした様子があればすぐ連絡してください。</p>',
+        sec("検査の間隔"),
+        '<p class="intro">トリロスタンでは、始めて2週間後、その1か月後、以後3〜6か月ごとが目安です。薬が合っているかは、<b>おうちでの症状</b>がいちばんの手がかりとされています（AAHA）。</p>',
+        sec("一緒に起こりやすい病気"),
+        '<p class="intro">糖尿病（およそ10％・Merck Veterinary Manual）、高血圧、膀胱や皮膚の感染、血栓、胆嚢の病気が挙げられています（Cornell大学）。</p>',
+    ]
+
+
+def inu_addison_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ行くとき</h2>',
+        '<p class="intro"><b>急に力が入らなくなった、激しく吐く・下痢をする、倒れた。</b>「アジソンクリーゼ」と呼ばれる緊急の状態のおそれがあり、すぐに治療が必要です（Cornell大学）。数時間から1日で命に関わることがあります（Illinois大学）。</p>',
+        sec("どんな病気か"),
+        '<p class="intro"><b>アジソン病</b>（副腎皮質機能低下症）は、副腎のホルモンが足りなくなる病気です。ストレスに対応するコルチゾールと、多くの場合、体の塩分を調整するアルドステロンが不足します。</p>',
+        karte([("原因", "多くは、免疫が自分の副腎をこわしてしまうことによります（Cornell大学、AAHA）。長く使ったステロイド薬を急にやめたときや、クッシング症候群の薬で起こることもあります。"),
+               ("かかる割合", "犬全体では0.5％未満と、まれな病気です（Illinois大学）。"),
+               ("年齢と犬種", "若い犬から中年に多く、平均は4歳ごろです。スタンダード・プードル、グレート・デーン、ウェスト・ハイランド・ホワイト・テリアなどが挙げられています。雑種にも起こります。")]),
+        sec("よくある症状"),
+        karte([("なんとなく元気がない・食欲がない", "はっきりしない症状が、よくなったり悪くなったりします。半数近くの犬で、出たり消えたりするとされています（Lathan 2018）。"),
+               ("吐く・下痢・やせる", "「お腹の弱い子」と思われていることもあります（Illinois大学）。"),
+               ("ふるえる・力が入らない", "水を飲む量やおしっこが増えることもあります（Cornell大学）。"),
+               ("ストレスのあとに悪くなる", "84頭の研究では、きっかけが分かった22頭のうち36％が、飼い主の留守でほかの人に世話を任せていたとき、18％が新しい動物や赤ちゃんを迎えたあとでした。")]),
+        '<p class="aside">ほかの病気にとてもよく似るため、「まねの名人」とも呼ばれます。くり返す不調は、日付と一緒に記録しておくと、気づく手がかりになります。</p>',
+        sec("病院で受ける検査"),
+        karte([("血液検査", "ナトリウムとカリウムの値に変化が出ます。変化が出ない「非定型」が25〜30％あります（AAHA）。"),
+               ("ACTH刺激試験", "診断を確かめる検査です（Cornell大学、AAHA）。"),
+               ("腎臓病との見分け", "血液検査の結果が腎臓病に似ることがあります（Washington州立大学、Merck Veterinary Manual）。")]),
+        sec("治療の流れ"),
+        karte([("足りないホルモンを、生涯補います", "プレドニゾロンなどの飲み薬と、およそ月1回の注射（DOCP）または毎日の飲み薬（フルドロコルチゾン）を使います（Cornell大学）。治療を続ければ、多くの犬がよい状態で暮らせるとされています。"),
+               ("薬を抜かない・間隔をのばさない", "自己判断で抜いたり、注射の間隔をのばしたりすると、急に悪くなることがあります（Lathan 2018）。"),
+               ("ストレスのあるときの備え", "旅行、預けるとき、手術、来客、病気のときなどに、薬を一時的に増やすことがあります（AAHA、Illinois大学）。<b>どんなときに、どうするかを、前もって獣医さんと決めて書いておきます。</b>")]),
+        karte([("薬が足りないサイン", "食欲がない、元気がない、吐く、下痢、血の混じった便や黒い便（AAHA）。"),
+               ("ステロイド薬が多すぎるサイン", "水・おしっこ・食欲が増える、ハアハアする、毛が抜ける、筋肉が落ちる（AAHA、Merck Veterinary Manual）。")]),
+        '<p class="aside">お薬の量は、このページには載せていません。どちらのサインも、気づいたら獣医さんに連絡してください。</p>',
+        sec("検査の間隔"),
+        '<p class="intro">注射を始めたころは、およそ10〜14日後と25日後に血液検査をします（AAHA）。落ち着いたら3〜6か月ごとが目安です（Lathan 2018）。</p>',
+    ]
+
+
+def inu_kojosen_about():
+    return [
+        sec("どんな病気か"),
+        '<p class="intro"><b>甲状腺機能低下症</b>は、首にある甲状腺のホルモンが足りなくなり、体の働き全体がゆっくりになる病気です。9割以上は、甲状腺そのものがこわれたり縮んだりして起こります（Cornell大学、Merck Veterinary Manual）。</p>',
+        karte([("多い年齢", "4〜10歳に多く、平均は6〜7歳です（Cornell大学）。"),
+               ("多い犬", "中型から大型の犬に多く、小型犬では少ないとされています。ゴールデン・レトリーバー、ドーベルマン、ダックスフンド、コッカー・スパニエルなどが挙げられています（Merck Veterinary Manual）。")]),
+        sec("よくある症状"),
+        karte([("元気がない・よく寝る", "ぼんやりして見える、散歩に行きたがらない。"),
+               ("食べる量は同じなのに太る", "暖かい場所を探すようになることもあります。"),
+               ("毛が薄くなる", "およそ3分の2の犬に見られます（Merck Veterinary Manual）。胴体やしっぽ、鼻すじで、かゆみなく左右同じように薄くなります。刈った毛が生えそろわないことも。"),
+               ("皮膚や耳の感染をくり返す", "皮膚が黒ずむこともあります。"),
+               ("まれに、神経の症状", "顔の片側が下がる、ふらつくなど。")]),
+        '<p class="aside"><b>これらは、年齢やほかの病気でも起こります。</b>症状だけでは分かりません。</p>',
+        sec("病院で受ける検査"),
+        karte([("甲状腺ホルモンの血液検査", "T4、フリーT4、TSHなどを組み合わせます。"),
+               ("T4が低いだけでは決まりません", "ほかの病気があると、甲状腺に問題がなくても数値が下がります。実際より多く診断されやすい病気ともいわれています（Merck Veterinary Manual、AAHA）。"),
+               ("飲んでいる薬を、すべて伝える", "ステロイド薬やてんかんの薬（フェノバルビタール）などで、数値が下がります（Merck Veterinary Manual）。")]),
+        sec("治療の流れ"),
+        karte([("甲状腺ホルモンを、飲み薬で補います", "レボチロキシンという薬を、ふつうは生涯続けます。"),
+               ("飲ませる条件をそろえる", "空腹のときのほうがよく吸収されます。ごはんと一緒に飲ませている子は、検査の日も同じようにします（Merck Veterinary Manual、AAHA）。飲ませ方は、獣医さんの指示に合わせてください。"),
+               ("よくなるまで", "元気は2週間ほどで戻りはじめ、皮膚や体重は3か月ほどかかります（Merck Veterinary Manual）。よくならないときは、診断を見直すことがあります。"),
+               ("薬が多すぎるサイン", "まれですが、水やおしっこが増える、やせる、落ち着かない、ハアハアする、脈が速い、など（Merck Veterinary Manual）。")]),
+        '<p class="aside">お薬の量は、このページには載せていません。</p>',
+        sec("検査の間隔"),
+        '<p class="intro">始めて4週間ほどで最初の検査、落ち着いたら6〜12か月ごとが目安です（AAHA）。薬を飲んでから4〜6時間後に採血するため、<b>何時に飲ませたか</b>を書いておくと役立ちます。</p>',
+        sec("食べ物について"),
+        karte([("さつまいもは食べてもいいですか？", "よく検索されていますが、今回調べた犬の資料には、さつまいもについての記載が見つかりませんでした。よいとも悪いとも言えません。"),
+               ("キャベツや大豆は？", "動物全般の資料では、大豆やキャベツの仲間に甲状腺の働きをじゃまする成分があるとされています。加熱するとこわれ、おとなの動物で問題になることはふつう少ない、とも書かれています（Merck Veterinary Manual）。"),
+               ("手作り食は、栄養の補いを忘れずに", "ビタミンとミネラルを補わない手作り食を続け、ヨウ素が足りなくなって甲状腺の働きが落ちた犬の報告があります。まれな例ですが、手作りにするときは獣医さんに相談してください。")]),
+    ]
+
+
+SRC_MERCK_PANC_OWN = ("Merck Veterinary Manual（飼い主向け）「Pancreatitis and Other Disorders of the Pancreas in Dogs」（2024年12月更新）",
+                      "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/pancreatitis-and-other-disorders-of-the-pancreas-in-dogs",
+                      "きっかけ、犬種、症状、治療、糖尿病や消化の病気につながること")
+SRC_MERCK_PANC = ("Merck Veterinary Manual「Pancreatitis in Dogs and Cats」（2025年9月）", "https://www.merckvetmanual.com/digestive-system/the-exocrine-pancreas/pancreatitis-in-dogs-and-cats",
+                  "検査の組み合わせ、痛みの見え方、早めに食べさせること、低脂肪の目安")
+SRC_TUFTS_PANC = ("Tufts University Petfoodology「Pancreatitis: A Real Pain in the Abdomen」", "https://sites.tufts.edu/petfoodology/2020/12/01/pancreatitis/",
+                  "原因が分からないことが多い、低脂肪食を続ける犬と戻せる犬")
+SRC_TUFTS_FAT = ("Tufts University Petfoodology「The Skinny on Fat: Part 1」", "https://sites.tufts.edu/petfoodology/2018/03/15/the-skinny-on-fat-part-1/",
+                 "フードの袋の脂肪％は重さの割合で、カロリーの割合ではないこと")
+SRC_TUFTS_BLAND = ("Tufts University Petfoodology「Does My Pet Need a 'Bland Diet'?」", "https://sites.tufts.edu/petfoodology/2022/02/22/does-my-pet-need-a-bland-diet/",
+                   "鶏むね肉とごはんは短い期間だけ、長く続けると栄養が足りないこと")
+SRC_CRIDGE = ("Cridge H, et al. New insights into the etiology, risk factors, and pathogenesis of pancreatitis in dogs. J Vet Intern Med 2022", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9151489/",
+              "ゴミあさりや食卓の残り物との関係、低脂肪の目安")
+SRC_PANC_ZURICH = ("膵炎で入院した犬106頭の退院後の経過（2025）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12314540/", "再検査の時期、数値だけ高く症状のない犬がいること、一時的な手作り食")
+SRC_CORNELL_DIET = ("Cornell Riney Canine Health Center「Re-evaluating your dog's diet」",
+                    "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/re-evaluating-your-dogs-diet", "おやつの量と、低カロリーの野菜")
+SRC_MERCK_TRACH = ("Merck Veterinary Manual（飼い主向け）「Tracheal Collapse in Dogs」（2024年9月更新）", "https://www.merckvetmanual.com/dog-owners/lung-and-airway-disorders-of-dogs/tracheal-collapse-in-dogs",
+                   "悪くする要因、体重を減らす大切さ")
+SRC_ACVS_TRACH = ("American College of Veterinary Surgeons「Tracheal Collapse」", "https://www.acvs.org/small-animal/tracheal-collapse/",
+                  "犬種、検査、手術とステントの効果と合併症、たばこの煙")
+SRC_IL_TRACH = ("University of Illinois「Tracheal Stents」（2026年）", "https://vetmed.illinois.edu/pet-health-columns/tracheal-stents-the-next-step-in-treating-tracheal-collapse/",
+                "透視検査、ステントのあとも薬が続くこと")
+SRC_TC110 = ("小型犬の気管虚脱110例の研究（2024）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11349713/", "症状の割合、咳の強さと重さは一致しないこと、薬の効き方")
+SRC_STENT52 = ("気管ステントを入れた犬52頭の研究（2019）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6766514/", "ステントの合併症の割合")
+
+
+def inu_suien_about():
+    return [
+        '<h2 class="h2s first">早めに病院へ連絡するとき</h2>',
+        '<p class="intro"><b>何度も吐く、食べない、ぐったりしている、お腹を痛がる。</b>膵炎は、重いと命に関わり、入院して点滴などの治療が必要になることがあります（Merck Veterinary Manual）。早い治療が、合併症を防ぐ助けになります。様子を見ずに連絡してください。</p>',
+        sec("どんな病気か"),
+        '<p class="intro"><b>膵炎</b>は、食べ物を消化する酵素が膵臓の中で働きだし、膵臓そのものを傷つけてしまう病気です（Tufts大学）。急に起こるものと、長く続いてくり返すもの（慢性膵炎）があります。</p>',
+        karte([("原因は分からないことが多い", "多くの犬では、はっきりした原因が見つかりません（Merck Veterinary Manual、Tufts大学）。"),
+               ("関係があるとされているもの", "ゴミあさり、食卓の残り物、ふだん食べない脂っこい食べ物、太りすぎ、血液中の中性脂肪が高いこと、クッシング症候群、一部の薬など。"),
+               ("多い犬種", "ミニチュア・シュナウザーにとくに多く、ヨークシャー・テリア、コッカー・スパニエル、ダックスフンド、プードルも挙げられています（Merck Veterinary Manual）。若い犬にも起こります。")]),
+        sec("よくある症状"),
+        karte([("急に起こったとき", "食欲がなくなる、吐く、元気がない、お腹を痛がる、下痢、脱水。"),
+               ("おいのりのような姿勢", "前足を伸ばして胸を下げ、お尻を上げる姿勢は、お腹の痛みのサインとされています（Merck Veterinary Manual）。"),
+               ("軽いとき・慢性のとき", "食欲が落ちる、なんとなく元気がない、ときどき下痢をする、だけのこともあります。痛みがはっきり見えない犬も多くいます。")]),
+        sec("病院で受ける検査"),
+        karte([("1つの検査では決まりません", "症状、血液検査、画像を組み合わせて診断します（Merck Veterinary Manual）。"),
+               ("膵臓の酵素を調べる血液検査（リパーゼ）", "犬膵特異的リパーゼ（cPLI、Spec cPL）が、いちばん役立つ血液検査とされています。"),
+               ("超音波・X線", "超音波は膵臓の様子を、X線はほかの病気がないかを見るために行います。")]),
+        sec("治療の流れ"),
+        karte([("体を支える治療が中心です", "点滴、吐き気を止める薬、痛み止め。痛そうに見えなくても、痛みがあるものとして治療します（Merck Veterinary Manual）。"),
+               ("早めに食べさせる", "絶食は、吐き気が抑えられないときに限るとされています（Merck Veterinary Manual）。<b>家で自己判断の絶食はしないでください。</b>"),
+               ("続けて起こるとき", "くり返す場合は、食事の見直しや、薬の追加を考えます。")]),
+        sec("食事のこと"),
+        karte([("低脂肪のフード", "犬の膵炎では、低脂肪の食事が大切とされています。目安は、1,000kcalあたり脂肪20g未満です（Merck Veterinary Manual）。"),
+               ("袋の「脂質◯％」だけでは分かりません", "書かれているのは重さの割合です。ドライフードの脂質20％は、カロリーでは40％を超えます（Tufts大学）。低脂肪かどうかは、獣医さんに確かめてください。"),
+               ("ずっと続けるかどうか", "中性脂肪が高い犬や、くり返す犬では、長く続けます。一度きりで中性脂肪も正常なら、回復後に元のフードへ戻せることもあります（Tufts大学）。"),
+               ("避けたいもの", "ゴミ、食卓の残り物、脂っこい食べ物（Merck Veterinary Manual）。"),
+               ("おやつ", "おやつも低脂肪のものに替えます（Merck Veterinary Manual）。一般的な量の目安は、1日のカロリーの10％ほどです（Cornell大学）。")]),
+        sec("よく調べられている食べ物"),
+        karte([("鶏のささみ・むね肉", "「ささみ」と書いた資料は見つかりませんでした。退院直後の食事として、皮のない鶏むね肉とごはんなどを、獣医師のもとで短い期間だけ使った研究があります。栄養が足りないので、続けるのは1〜2日ほどまでで、何週間も続けると体に害があるとされています（Tufts大学）。"),
+               ("さつまいも", "膵炎の犬とさつまいもについての記載は、見つかりませんでした。よいとも悪いとも言えません。")]),
+        '<p class="aside">どちらも、あげてよいかは、その子の状態で変わります。先にかかりつけの獣医さんに確認してください。</p>',
+        sec("あとから気をつけること"),
+        '<p class="intro">慢性膵炎が続くと、<b>糖尿病</b>や、消化の酵素が足りなくなる病気（膵外分泌不全）につながることがあります（Merck Veterinary Manual）。水をたくさん飲む、食べているのにやせる、白っぽくてゆるい便が続く、と気づいたら、相談してください。</p>',
+        '<p class="aside">退院後の再検査では、数値が高いままでも、症状のない犬が多くいました（2025年の研究）。数値だけで判断せず、食欲や元気の記録と一緒に見てもらってください。</p>',
+    ]
+
+
+def inu_kikan_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ行くとき</h2>',
+        '<p class="intro"><b>呼吸が苦しそう、歯ぐきや舌が青っぽい、失神した。</b>Cornell大学は、こうしたときはすぐに受診するよう書いています。</p>',
+        sec("どんな病気か"),
+        '<p class="intro"><b>気管虚脱</b>は、空気の通り道である気管を支える軟骨が弱くなり、つぶれて狭くなる病気です。少しずつ進み、治すことはできませんが、多くの犬は治療と暮らし方の工夫で症状を抑えられます（Cornell大学）。</p>',
+        karte([("多い犬種", "ヨークシャー・テリア、ポメラニアン、プードル、チワワなどの小型犬（米国獣医外科学会）。"),
+               ("年齢", "中年から高齢に多いものの、若い犬にも起こります（Illinois大学）。"),
+               ("悪くする要因", "太りすぎ、心臓病、慢性気管支炎（Merck Veterinary Manual）。興奮、運動、暑さと湿気、煙、首への圧迫でも咳が出やすくなります（Cornell大学）。")]),
+        sec("よくある症状"),
+        karte([("ガーガーという乾いた咳", "ガチョウの鳴き声にたとえられます。110頭の研究では、98％に長引く咳がありました。"),
+               ("咳が出やすい場面", "抱き上げたとき、首輪が引かれたとき、興奮したとき、食べたり飲んだりしたとき。"),
+               ("息を吸うときの音", "ゼーゼーという音がすることがあります。")]),
+        '<p class="aside"><b>咳の強さと、気管のつぶれ具合は、一致しませんでした</b>（110頭の研究）。咳が軽くても、検査を受ける意味があります。また、咳は心臓病や気管支炎でも出ます。<a href="/inu/shinzo/seki-kirokuhyo/">咳の記録表</a>に、ほかの原因もまとめています。</p>',
+        sec("病院で受ける検査"),
+        karte([("X線", "心臓や肺も一緒に見られます。ただし一瞬の写真なので、見つからないことがあります（Cornell大学）。"),
+               ("透視検査", "動くX線で、息を吸うときと吐くときの気管の様子を見ます。多くは麻酔なしで行えます（Illinois大学）。"),
+               ("内視鏡", "いちばんくわしく見られますが、麻酔が必要です（Cornell大学、米国獣医外科学会）。")]),
+        sec("グレード"),
+        table(["グレード", "気管の狭くなり方"], [("1", "およそ25％"), ("2", "およそ50％"), ("3", "およそ75％"), ("4", "ほぼ完全につぶれる")], " stg"),
+        '<p class="aside">区切り方は、資料によって少し違います。</p>',
+        sec("治療の流れ"),
+        karte([("まずは、薬と暮らしの工夫", "咳止め、炎症をおさえる薬、気管支を広げる薬、落ち着かせる薬などを組み合わせます（Cornell大学）。"),
+               ("目標は、咳を減らすこと", "110頭の研究では、治療で87％がよくなりましたが、咳がまったく出なくなったのは10％でした。"),
+               ("手術・ステント", "薬で抑えられないときや、呼吸の危険があるときに考えます。気管の中に入れるステントでは95％がすぐによくなるとされています（米国獣医外科学会）。"),
+               ("合併症もあります", "52頭の研究では、ステントの破損が25％、組織の増殖が19％に見られました。入れたあとも、薬の治療は続きます。よい点と危険の両方を、専門の獣医さんに聞いてください。")]),
+        sec("おうちでできること"),
+        karte([("首輪ではなく、ハーネスに", "首への圧迫を避けます（Cornell大学）。"),
+               ("体重を減らす", "太っている犬では、とても大切とされています（Merck Veterinary Manual）。進め方は獣医さんと決めます。"),
+               ("煙を避ける", "たばこの煙は、服や髪についたものも含めて避けます（米国獣医外科学会）。"),
+               ("暑さと湿気を避ける", "蒸し暑い時間の散歩を避け、夏は室温にも気をつけます。"),
+               ("興奮しすぎない工夫", "来客や散歩の前など、咳が出やすい場面を知っておくと備えられます。")]),
+        sec("食事について"),
+        '<p class="intro">気管虚脱によいとされる特別な食事やサプリメントは、今回調べた大学や学会の飼い主向け資料には見つかりませんでした。食事で大切なのは、<b>適正な体重を保つこと</b>です。<a href="/inu/calorie/">犬のカロリー計算</a>と<a href="/inu/bcs/">体型の早見表</a>が使えます。</p>',
+    ]
+
+
+SRC_ICC_LUT25 = ("2025 iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats（J Feline Med Surg 2025）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11816079/",
+                 "原因の割合、検査、特発性膀胱炎の治療と環境の見直し、尿道の詰まり、結石")
+SRC_ICC_FIC = ("International Cat Care「Feline idiopathic cystitis (FIC) in cats」（2025年11月更新）", "https://icatcare.org/articles/feline-idiopathic-cystitis-fic-in-cats",
+               "きっかけになるストレス、抗生物質が要らないこと、食事の切り替え")
+SRC_ICC_FLUTD = ("International Cat Care「Feline lower urinary tract disease」", "https://icatcare.org/articles/feline-lower-urinary-tract-disease", "かかる割合、なりやすい猫、症状")
+SRC_MERCK_UROCAT = ("Merck Veterinary Manual「Urolithiasis in Cats」", "https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urolithiasis-in-cats",
+                    "ストルバイトを溶かす食事の期間、再発を防ぐ食事")
+SRC_OSU_LITTER = ("Ohio State University Indoor Pet Initiative「Litter Boxes」", "https://indoorpet.osu.edu/cats/basicneeds/litterboxes", "トイレの数、置き場所、砂、掃除")
+SRC_MERCK_URODOG = ("Merck Veterinary Manual「Urolithiasis in Dogs」", "https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urolithiasis-in-dogs",
+                    "ストルバイトを溶かす期間、ほかの食べ物をあげないこと、シュウ酸カルシウムの再発")
+SRC_MERCK_CYST = ("Merck Veterinary Manual「Bacterial Cystitis in Small Animals」",
+                  "https://www.merckvetmanual.com/urinary-system/infectious-diseases-of-the-urinary-system-in-small-animals/bacterial-cystitis-in-small-animals", "細菌性膀胱炎、くり返す膀胱炎の考え方")
+SRC_ACVIM_URO = ("ACVIM Small Animal Consensus Recommendations on the Treatment and Prevention of Uroliths in Dogs and Cats（J Vet Intern Med 2016）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5032870/",
+                 "溶かせる結石と溶かせない結石、取り出す方法、水分の多い食事、感染の管理")
+SRC_UCD_STONE = ("犬の結石10,444個の分析（California大学Davis校、2021）", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8162591/", "結石の種類の割合、性別、年齢、犬種")
+SRC_TUFTS_STONE = ("Tufts University Petfoodology「Dietary treatment of bladder stones」", "https://sites.tufts.edu/petfoodology/2017/07/26/dietary-treatment-of-bladder-stones/",
+                   "結晶と結石の違い、療法食が要らなくなる場合、サプリメントの注意")
+SRC_TUFTS_OXTREAT = ("Tufts University Petfoodology「What Treats Can I Give my Dog with Calcium Oxalate Stones?」（2022年）", "https://sites.tufts.edu/petfoodology/2022/10/27/what-treats-can-i-give-my-dog-with-calcium-oxalate-stones/",
+                     "シュウ酸カルシウム結石の犬のおやつ")
+
+
+def neko_bokoen_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ行くとき</h2>',
+        '<p class="intro"><b>何度もトイレに行くのに、出ない・少ししか出ない。</b>鳴く、陰部をしきりになめる、ぐったりする、吐く。とくに<b>オスの猫</b>では、尿道が詰まっているおそれがあります。治療しないと、2〜3日で命に関わるとされています（International Cat Care、Merck Veterinary Manual）。様子を見ずに、夜間でも連絡してください。</p>',
+        '<p class="aside">いきむ姿が、便秘に見えることがあります。おしっこが出ているかどうかを、トイレの固まりで確かめてください。</p>',
+        sec("猫の膀胱炎は、ほとんどが細菌のせいではありません"),
+        '<p class="intro">膀胱や尿道の病気をまとめて「猫の下部尿路疾患（FLUTD）」と呼びます。1年に猫の1〜3％がかかるとされています（International Cat Care）。</p>',
+        table(["原因", "割合と特徴"],
+              [("特発性膀胱炎", "半分以上（55〜65％）。検査をしても原因が見つからず、ストレスが関わるとされている"),
+               ("尿路結石", "10〜23％。ストルバイトとシュウ酸カルシウムで、およそ9割"),
+               ("細菌の感染", "健康なおとなの猫では3％未満。高齢の猫や、腎臓病・糖尿病のある猫では増える")], " stg"),
+        '<p class="aside">割合は、International Cat Careの2025年の指針によります。</p>',
+        sec("なりやすい猫"),
+        '<p class="intro">中年、避妊・去勢済み、太りぎみ、あまり動かない、室内だけで暮らす、ドライフードが中心、の猫に多いとされています（International Cat Care）。特発性膀胱炎では、<b>一緒に暮らす猫とのあつれき</b>が、いちばん多いストレスとされ、気づきにくいとも書かれています。</p>',
+        sec("よくある症状"),
+        karte([("何度もトイレに行く・少ししか出ない", "固まりが小さく、数が増えます。"),
+               ("いきむ・鳴く", "おしっこのときに痛がる様子。"),
+               ("血が混じる", "目で見て分からないこともあります。"),
+               ("トイレ以外でする", "叱らないでください。痛みやストレスのサインのことがあります。"),
+               ("お腹や陰部をなめ続ける", "毛が薄くなることもあります。")]),
+        sec("病院で受ける検査"),
+        karte([("尿検査", "採ってから時間がたつと、実際にはない結晶が出ることがあります。家で採るときは、採り方と時間を病院に聞いてください。"),
+               ("X線と超音波", "結石がないかを調べます。"),
+               ("細菌の検査（培養）", "感染が疑われるときに行います。"),
+               ("特発性膀胱炎は、消去法で診断します", "この病気を確かめられる検査はなく、結石や感染がないことを確かめて診断します（International Cat Care）。")]),
+        sec("治療の流れ"),
+        karte([("特発性膀胱炎", "多くは2〜7日でおさまりますが、くり返しやすい病気です。痛み止めと、暮らしの環境の見直しが中心です（2025年の指針）。細菌の感染ではないため、抗生物質は要りません（International Cat Care）。"),
+               ("ストルバイト結石", "専用の療法食で、2〜5週間ほどで溶けるとされています。2〜4週間たっても変わらないときは、別の種類の結石を考えます（Merck Veterinary Manual）。"),
+               ("シュウ酸カルシウム結石", "食事では溶けません。手術などで取り出します。"),
+               ("尿道の詰まり", "麻酔をかけて管を入れ、詰まりを取ります。数日の入院が必要です。")]),
+        sec("ストルバイトの療法食は、いつまで？"),
+        '<p class="intro">終わりの時期を数字で示した資料は、見つけられませんでした。猫のストルバイトは再発しやすいため、溶けたあとも、<b>水分の多い、再発を防ぐための療法食</b>を続けることがすすめられています（Merck Veterinary Manual）。やめる・替えるは、尿検査の結果を見て獣医さんが決めます。</p>',
+        '<p class="aside">療法食は、結石の種類によって逆の働きをすることがあります。<b>種類が分からないまま、自分で「尿路ケア」のフードを選ばないでください。</b></p>',
+        sec("おうちでできる予防"),
+        karte([("水分を増やす", "ウェットフードにする、水の器を何か所かに置く。"),
+               ("トイレは「頭数＋1」個", "階ごとに置き、1日1〜2回掃除します。香りのない、細かい砂が好まれます（Ohio州立大学）。"),
+               ("落ち着ける場所を作る", "高い所の休み場所、隠れられる場所、毎日の遊び。猫どうしが顔を合わせずに、ごはんやトイレに行けるようにします。"),
+               ("体重を保つ", "太りすぎは、危険を高めます。"),
+               ("フードの切り替えはゆっくり", "膀胱炎の症状が出ているあいだは、切り替えを避けます（International Cat Care）。")]),
+    ]
+
+
+def inu_bokoen_about():
+    return [
+        '<h2 class="h2s first">すぐ病院へ行くとき</h2>',
+        '<p class="intro"><b>何度もいきむのに、出ない・ぽたぽたとしか出ない。</b>鳴く、吐く、力が入らない、お腹が張って痛がる。結石が尿道に詰まっているおそれがあり、緊急です。オスに多いとされています（Merck Veterinary Manual）。</p>',
+        sec("犬の膀胱炎は、細菌によるものが多い"),
+        '<p class="intro">猫と違い、犬の膀胱炎の多くは<b>細菌の感染</b>です。大腸菌がいちばん多く、メスに多く見られます（Cornell大学）。</p>',
+        karte([("なりやすくなる病気など", "膀胱の結石、尿もれ、糖尿病、クッシング症候群、椎間板の病気、腎臓病など（Cornell大学）。くり返すときは、隠れた原因を調べます。"),
+               ("くり返す膀胱炎", "6か月に2回以上、または1年に3回以上起こるものをいいます（Cornell大学、Merck Veterinary Manual）。")]),
+        sec("よくある症状"),
+        karte([("少しずつ何度もする・いきむ", "散歩中に何度も止まる、出にくそうにする。"),
+               ("家の中で失敗する", "急に増えたら、しつけの問題と決めつけずに受診を。"),
+               ("血が混じる・においが強い", "色の変化も手がかりになります。"),
+               ("陰部をしきりになめる", "症状がほとんど出ない犬もいます。")]),
+        sec("病院で受ける検査"),
+        karte([("尿検査と、細菌の検査（培養）", "どの細菌に、どの薬が効くかを調べます。膀胱から針で直接採ることもあります（Cornell大学）。"),
+               ("X線・超音波", "結石やほかの原因がないかを見ます。")]),
+        sec("膀胱炎の治療"),
+        '<p class="intro">細菌に合った抗生物質と、痛みをやわらげる薬を使います（Cornell大学）。<b>症状が消えても、処方された分は指示どおりに飲みきってください。</b>前に余った薬を、自己判断で使わないようにします。</p>',
+        sec("結石の種類で、治療が変わります"),
+        table(["", "ストルバイト", "シュウ酸カルシウム"],
+              [("原因", "多くは細菌の感染", "体質など"),
+               ("多い犬", "メス（81％）", "オス（75％）、7歳以上"),
+               ("食事で溶ける？", "溶ける", "溶けない"),
+               ("治療", "専用の療法食と抗生物質", "取り出す")], " stg"),
+        '<p class="aside">犬の結石10,444個の分析では、シュウ酸カルシウムを含むものが47％、ストルバイトを含むものが44％でした。シュウ酸カルシウムは、ポメラニアン、マルチーズ、ミニチュア・シュナウザーなどの小型犬に多く見られました（California大学Davis校）。</p>',
+        karte([("ストルバイトを溶かすとき", "ふつう1〜2か月かかります（Merck Veterinary Manual）。療法食で溶けきるとは限らず、1か月ほどで小さくならないときは、別の種類を考えます。"),
+               ("取り出す方法", "手術のほか、体の負担が少ない方法（水で流し出す、レーザーで砕くなど）もあります（ACVIM）。できる病院は限られるので、相談してください。")]),
+        sec("ストルバイトの療法食は、いつまで？"),
+        '<p class="intro">感染が原因のストルバイトでは、<b>結石がなくなり、感染も治ったあとは、療法食を続ける必要はない</b>とされています（Tufts大学、Merck Veterinary Manual）。再発を防ぐ決め手は、食事より<b>感染を防ぐこと</b>です。いつ終えるかは、尿検査と画像を見て、獣医さんが決めます。</p>',
+        '<p class="aside">シュウ酸カルシウムは再発しやすく、再発を防ぐ食事は生涯続けます（Tufts大学）。</p>',
+        sec("おやつ・食べ物"),
+        karte([("ストルバイトを溶かしているあいだは、療法食だけ", "ほかの食べ物やおやつを足すと、溶けにくくなります（Merck Veterinary Manual）。さつまいも、野菜、果物も同じです。あげたいものがあるときは、先に獣医さんに聞いてください。"),
+               ("さつまいも", "結石とさつまいもについての記載は、今回調べた資料に見つかりませんでした。"),
+               ("シュウ酸カルシウムの犬では", "Tufts大学は「おやつはなしがいちばん」としたうえで、少しなら、りんご、バナナ、ブルーベリー、きゅうり、ゆでたブロッコリーなどを挙げています。ピーナッツバターは避けます。"),
+               ("サプリメント", "ビタミンC・ビタミンD・カルシウムを含むものや、尿の酸性度を変えるものは、結石の危険を高めることがあります（Tufts大学）。")]),
+        sec("おうちでできる予防"),
+        karte([("水分を増やす", "ウェットフードにする、ドライフードに水を足す（ACVIM）。"),
+               ("おしっこを我慢させない", "外へ出る機会を、こまめに作ります。"),
+               ("変化に早く気づく", "回数・量・色を記録しておくと、再発に気づきやすくなります。")]),
+        '<p class="aside">「尿に結晶がある」と言われても、結石があるとは限りません。感染のない犬では、ストルバイトの結晶だけなら、ふつう治療は要らないとされています（Tufts大学）。</p>',
+    ]
+
+
 def neko_jinzo_about():
     return [
         sec("どんな病気か"),
@@ -1496,6 +1845,159 @@ def build_disease_hubs():
          ("無料で使えますか？", "記録表は無料で、登録なしで使えます。")],
         about=inu_tenkan_about(),
         sources=[SRC_CORNELL_IE, SRC_CORNELL_SZ, SRC_IVETF, SRC_IVETF_DX, SRC_IVETF_TX, SRC_ACVIM_SZ, SRC_MERCK_EPI, SRC_TUFTS_EPI, SRC_TUFTS_EPIDIET])
+
+    # ---- アプリのない病気（2026-12-20 追加） ----
+    life = ("あとどのくらい生きられますか？", "このページでは扱いません。経過はその子によって大きく違います。")
+    free_s = ("無料で使えますか？", "記録表とカウンターは無料で、登録なしで使えます。")
+    OSHIKKO_I = ("犬のおしっこの回数と記録表", "/inu/oshikko/", "間隔と量の目安と、1か月分の記録表", None)
+    INSUI_I = ("犬の飲水量の測り方と計算", "/inu/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None)
+    KUSURI_I = ("薬の飲ませ方と投薬チェック表", "/inu/kusuri/", "おやつで包む・直接飲ませる手順と、印刷できるチェック表", None)
+
+    disease_hub("/inu/cushing/", [("犬", "/inu/"), ("クッシング症候群", "/inu/cushing/")], "brand",
+        "犬のクッシング症候群｜症状・検査・治療の流れと、おうちの記録",
+        "犬のクッシング症候群（副腎皮質機能亢進症）について、水をたくさん飲む・お腹がふくらむなどの症状、原因、検査、薬による治療の流れ、薬が効きすぎたときのサインを、大学と学会の資料からまとめました。",
+        "犬のクッシング症候群", "症状・検査・治療の流れと、おうちの記録",
+        "犬のクッシング症候群について、<b>症状・原因・検査・治療の流れ</b>を、Cornell大学やAAHA（米国動物病院協会）の指針などからまとめました。<br>後半に、薬が合っているかを見るための記録のしかたを載せています。",
+        [("水を飲む量", "薬が合っているかの、大きな手がかりになります。1日の量を測ります。"),
+         ("おしっこの回数・夜中のおしっこ", "減ってきたか、失敗がなくなったかを残します。"),
+         ("食欲", "増えすぎがおさまったか。<b>急に落ちたときは、すぐ連絡を。</b>"),
+         ("ハアハアする・元気", "気づいた日にひとこと。"),
+         ("毛と皮膚、お腹の写真", "月に1回、同じ向きで撮っておくと、変化が見えます。"),
+         ("使っている薬すべて", "飲み薬だけでなく、目・耳・皮膚の薬も伝えます。")],
+        [INSUI_I, OSHIKKO_I, KUSURI_I, ("犬の糖尿病", "/inu/tonyo/", "一緒に起こることがある病気。症状・検査・治療の流れ", None)],
+        None,
+        [("クッシング症候群は治りますか？", "多くは、薬で抑えながら生涯続ける治療になります。副腎の腫瘍を手術で取りのぞけた場合は、薬が要らなくなることがあります（Washington州立大学）。"),
+         ("食事は変えたほうがいいですか？", "クッシング症候群のための食事をすすめる資料は、今回調べた大学や学会の資料には見つかりませんでした。血液中の脂肪が高い子もいるので、フードは獣医さんに相談してください。"),
+         ("ステロイドの塗り薬でもなりますか？", "長く使うと、目や耳、皮膚に使う薬でも、同じ症状が出ることがあります（AAHA）。自己判断で急にやめず、獣医さんに相談してください。"),
+         life, free_s],
+        about=inu_cushing_about(),
+        sources=[SRC_CORNELL_CUSH, SRC_AAHA_ENDO, SRC_MERCK_PDH, SRC_MERCK_PIT, SRC_TRILO, SRC_IL_CUSH,
+                 ("Washington State University「What is Cushing's Disease?」", "https://hospital.vetmed.wsu.edu/2020/04/20/what-is-cushings-disease/", "副腎の腫瘍を手術したあと")])
+
+    disease_hub("/inu/suien/", [("犬", "/inu/"), ("膵炎", "/inu/suien/")], "tonyo",
+        "犬の膵炎｜症状・検査・治療の流れ・低脂肪の食事と、おうちの記録",
+        "犬の膵炎について、吐く・食べない・お腹を痛がるなどの症状、検査、治療の流れ、低脂肪の食事の目安、おやつや食べ物の注意を、大学などの資料からまとめました。食べた量と症状の記録のしかたつき。",
+        "犬の膵炎", "症状・検査・治療の流れ・食事と、おうちの記録",
+        "犬の膵炎について、<b>症状・検査・治療の流れ・食事</b>を、Merck Veterinary ManualやTufts大学の資料などからまとめました。<br>後半に、再発に早く気づくための記録のしかたを載せています。",
+        [("食べたものすべて", "フード、おやつ、拾い食い、食卓から落ちたものまで。"),
+         ("食べた量", "「いつもの何割」で十分です。"),
+         ("吐いた回数と便の様子", "日付と時刻、色や形も。"),
+         ("お腹を痛がる姿勢・元気", "背中を丸める、触られるのを嫌がる、おいのりの姿勢など。"),
+         ("体重と、水を飲む量", "やせてきた、水が増えたは、糖尿病などに気づく手がかりになります。")],
+        [("犬の食事の記録表（腎臓病用のページ）", "/inu/jinzo/gohan-kirokuhyo/", "朝夜に食べた種類と割合を1か月分。印刷できます", None),
+         INSUI_I, ("犬の糖尿病", "/inu/tonyo/", "膵炎のあとに起こることがある病気", None), KUSURI_I],
+        None,
+        [("膵炎は治りますか？", "軽いものは回復することが多いとされています。くり返す子や、慢性の子では、食事などで長く付き合っていきます。"),
+         ("絶食させたほうがいいですか？", "家で自己判断の絶食はしないでください。絶食は、吐き気が抑えられないときに限るとされ、早めに食べさせるほうがよいとされています（Merck Veterinary Manual）。"),
+         ("低脂肪のフードは、一生続けますか？", "中性脂肪が高い子や、くり返す子では長く続けます。一度きりなら、元のフードに戻せることもあります（Tufts大学）。時期は獣医さんと決めてください。"),
+         life, free_s],
+        about=inu_suien_about(),
+        sources=[SRC_MERCK_PANC_OWN, SRC_MERCK_PANC, SRC_TUFTS_PANC, SRC_TUFTS_FAT, SRC_TUFTS_BLAND, SRC_CRIDGE, SRC_PANC_ZURICH, SRC_CORNELL_DIET])
+
+    disease_hub("/inu/kikankyodatsu/", [("犬", "/inu/"), ("気管虚脱", "/inu/kikankyodatsu/")], "shinzo",
+        "犬の気管虚脱｜咳の特徴・検査・グレード・治療の流れと、おうちの記録",
+        "犬の気管虚脱について、ガーガーという咳の特徴、検査とグレード1〜4、薬・ステントなどの治療の流れ、ハーネスや体重管理などおうちでできることを、大学と学会の資料からまとめました。咳の記録のしかたつき。",
+        "犬の気管虚脱", "咳の特徴・検査・グレード・治療の流れ",
+        "犬の気管虚脱について、<b>咳の特徴・検査・グレード・治療の流れ</b>を、Cornell大学や米国獣医外科学会の資料などからまとめました。<br>後半に、咳の記録のしかたを載せています。",
+        [("咳の動画", "診察室では出ないこともあるので、家で撮っておくと、そのまま見せられます。"),
+         ("咳が出た時間ときっかけ", "興奮、食事や水、首輪、暑さ、散歩など。"),
+         ("回数と、続いた長さ", "「多い・少ない」でも十分です。"),
+         ("体重", "週に1回。減量中は、とくに大切な記録です。"),
+         ("お薬", "飲ませた時刻と、咳が減ったかどうか。")],
+        [("咳の記録表", "/inu/shinzo/seki-kirokuhyo/", "咳が出た時間帯・きっかけを1か月分。気管虚脱の子にも使えます", None),
+         ("犬のカロリー計算", "/inu/calorie/", "体重から1日に必要なカロリーとフードの量", None),
+         ("体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None),
+         ("犬の心臓病（僧帽弁閉鎖不全症）", "/inu/shinzo/", "咳の原因になるほかの病気。症状・検査・ステージ", None)],
+        None,
+        [("気管虚脱は治りますか？", "つぶれた軟骨が元に戻ることはなく、少しずつ進む病気とされています。多くの犬は、薬と暮らしの工夫で咳を減らせます（Cornell大学）。"),
+         ("散歩はしてもいいですか？", "歩いてよい時間や強さは、その子の状態で変わるので、獣医さんに確認してください。暑い時間を避け、首輪ではなくハーネスを使います。"),
+         ("手術は必要ですか？", "多くは、まず薬と体重管理で治療します。抑えられないときや、呼吸の危険があるときに、手術やステントを考えます。"),
+         life, free_s],
+        about=inu_kikan_about(),
+        sources=[SRC_CORNELL_TRACHEA, SRC_MERCK_TRACH, SRC_ACVS_TRACH, SRC_IL_TRACH, SRC_TC110, SRC_STENT52])
+
+    disease_hub("/neko/bokoen/", [("猫", "/neko/"), ("膀胱炎・尿路結石", "/neko/bokoen/")], "jinzo",
+        "猫の膀胱炎・尿路結石｜症状・原因・治療の流れ・療法食はいつまで",
+        "猫の膀胱炎（特発性膀胱炎）と尿路結石について、すぐ病院へ行くサイン、症状、原因の割合、検査、治療の流れ、ストルバイトの療法食をいつまで続けるか、トイレや水の工夫を、学会と大学の資料からまとめました。",
+        "猫の膀胱炎・尿路結石", "症状・原因・治療の流れと、おうちの記録",
+        "猫の膀胱炎と尿路結石について、<b>症状・原因・検査・治療の流れ</b>を、International Cat Careの2025年の指針や大学の資料からまとめました。<br>後半に、再発に早く気づくための記録のしかたを載せています。",
+        [("おしっこの固まりの数と大きさ", "ふだんの数を知っておくと、再発に早く気づけます。"),
+         ("最後にしっかり出た時刻", "出にくいときに、病院で必ず聞かれる大事な記録です。"),
+         ("いきむ・鳴く・血が混じる", "動画や写真も役立ちます。"),
+         ("食べたものと、水の量", "療法食以外に食べたものも残します。"),
+         ("暮らしの変化", "来客、引っ越し、新しい猫、工事など。くり返す子では、きっかけが見えてくることがあります。")],
+        [("猫のおしっこの回数と記録表", "/neko/oshikko/", "1日何回？目安と、1か月分のトイレの記録表", None),
+         ("猫の飲水量の測り方と計算", "/neko/insuiryo/", "1日に飲んだ水を測って、体重1kgあたりの量を出します", None),
+         ("猫の薬の飲ませ方と投薬チェック表", "/neko/kusuri/", "おやつで包む・直接飲ませる手順", None),
+         ("猫の腎臓病（慢性腎臓病）", "/neko/jinzo/", "症状・検査・ステージ・治療の流れ", None)],
+        None,
+        [("膀胱炎は、自然に治りますか？", "特発性膀胱炎は、治療をしてもしなくても、多くは2〜7日でおさまるとされています。ただ、痛みが強く、オスでは尿道が詰まる危険があります。結石や感染との見分けも必要なので、受診してください。"),
+         ("抗生物質は要りませんか？", "特発性膀胱炎では要りません（International Cat Care）。感染が確かめられたときに使います。"),
+         ("ちゅ〜るなどで水分をとらせてもいいですか？", "療法食で治療しているときは、ほかの食べ物で効き目が弱くなることがあります。あげてよいか、獣医さんに確認してください。水の器を増やす、療法食をウェットにする方法もあります。"),
+         life, free_s],
+        about=neko_bokoen_about(),
+        sources=[SRC_ICC_LUT25, SRC_ICC_FIC, SRC_ICC_FLUTD, SRC_ICC_BLOCK, SRC_CORNELL_FLUTD, SRC_MERCK_UE_CAT, SRC_MERCK_UROCAT, SRC_ACVIM_URO, SRC_OSU_LITTER])
+
+    disease_hub("/inu/bokoen/", [("犬", "/inu/"), ("膀胱炎・尿路結石", "/inu/bokoen/")], "jinzo",
+        "犬の膀胱炎・尿路結石｜症状・治療の流れ・ストルバイトの食事はいつまで",
+        "犬の膀胱炎と尿路結石について、すぐ病院へ行くサイン、症状、検査、ストルバイトとシュウ酸カルシウムの違い、療法食をいつまで続けるか、おやつの注意を、大学と学会の資料からまとめました。",
+        "犬の膀胱炎・尿路結石", "症状・検査・治療の流れと、おうちの記録",
+        "犬の膀胱炎と尿路結石について、<b>症状・検査・治療の流れ・食事</b>を、Cornell大学やACVIM（米国獣医内科学会）の指針などからまとめました。<br>後半に、再発に早く気づくための記録のしかたを載せています。",
+        [("おしっこの回数と量", "少しずつ何度もしていないか。"),
+         ("色・におい・血", "気になる日は写真も。"),
+         ("いきむ・痛がる", "最後にしっかり出た時刻も残します。"),
+         ("お薬", "飲みきったかどうか。飲ませ忘れも、そのまま書きます。"),
+         ("食べたものと水の量", "療法食以外に食べたものも残します。")],
+        [OSHIKKO_I, INSUI_I, KUSURI_I, ("犬の糖尿病", "/inu/tonyo/", "膀胱炎をくり返す原因のひとつ", None)],
+        None,
+        [("膀胱炎は、ほうっておいても治りますか？", "治療しないと、細菌が腎臓に広がったり、結石の原因になったりすることがあります（Merck Veterinary Manual）。受診してください。"),
+         ("クランベリーは効きますか？", "資料によって評価が分かれています。Tufts大学は大腸菌には期待できるかもしれないとし、Merck Veterinary Manualは根拠が弱いとしています。治療の代わりにはなりません。"),
+         ("結石は、手術しないと取れませんか？", "種類と大きさによります。ストルバイトは療法食で溶かせることが多く、シュウ酸カルシウムは取り出します。手術以外の方法を選べることもあります（ACVIM）。"),
+         life, free_s],
+        about=inu_bokoen_about(),
+        sources=[SRC_CORNELL_UTI, SRC_MERCK_CYST, SRC_MERCK_UE_DOG, SRC_ACVIM_URO, SRC_MERCK_URODOG, SRC_UCD_STONE, SRC_TUFTS_STONE, SRC_TUFTS_OXTREAT,
+                 ("Tufts University Petfoodology「Can Diet Prevent or Treat Urinary Tract Infections in Dogs?」（2023年）", "https://sites.tufts.edu/petfoodology/2023/08/14/can-diet-prevent-or-treat-urinary-tract-infections-in-dogs/", "クランベリーについて")])
+
+    disease_hub("/inu/kojosen/", [("犬", "/inu/"), ("甲状腺機能低下症", "/inu/kojosen/")], "kojosen",
+        "犬の甲状腺機能低下症｜症状・検査・治療の流れと、おうちの記録",
+        "犬の甲状腺機能低下症について、元気がない・太る・毛が薄くなるなどの症状、検査の見方、薬による治療の流れ、薬が多すぎるサイン、食べ物の疑問を、大学と学会の資料からまとめました。",
+        "犬の甲状腺機能低下症", "症状・検査・治療の流れと、おうちの記録",
+        "犬の甲状腺機能低下症について、<b>症状・検査・治療の流れ</b>を、Cornell大学やAAHA（米国動物病院協会）の指針などからまとめました。<br>後半に、薬が合っているかを見るための記録のしかたを載せています。",
+        [("お薬を飲ませた時刻", "ごはんの前か後かも一緒に。検査の日に役立ちます。"),
+         ("体重", "週に1回、同じ体重計で。"),
+         ("元気・散歩の様子", "はじめの変化は、ここに出やすいとされています。"),
+         ("毛と皮膚の写真", "月に1回、同じ場所を撮っておくと、変化が見えます。"),
+         ("ほかに飲んでいる薬", "検査の数値に影響するものがあります。")],
+        [KUSURI_I, ("犬のカロリー計算", "/inu/calorie/", "体重から1日に必要なカロリーとフードの量", None),
+         ("体型の早見表（BCS）", "/inu/bcs/", "肋骨・くびれ・お腹の線で、体型を9段階で見ます", None), INSUI_I],
+        None,
+        [("甲状腺機能低下症は治りますか？", "足りないホルモンを薬で補う治療を、ふつうは生涯続けます。薬が合えば、元気や毛並みは戻ってくることが多いとされています。"),
+         ("よくなったので、薬をやめてもいいですか？", "薬でホルモンを補っているので、よくなった状態が保たれています。自己判断でやめず、獣医さんに相談してください。"),
+         ("猫の甲状腺の病気と同じですか？", "逆の病気です。猫では、ホルモンが出すぎる「甲状腺機能亢進症」が多く見られます。"),
+         life, free_s],
+        about=inu_kojosen_about(),
+        sources=[SRC_CORNELL_HYPO, SRC_MERCK_THY, SRC_MERCK_HYPO, SRC_AAHA_ENDO, SRC_IODINE,
+                 ("Merck Veterinary Manual「Goiter in Animals」", "https://www.merckvetmanual.com/endocrine-system/the-thyroid-gland/goiter-in-animals", "大豆やキャベツの仲間と甲状腺")])
+
+    disease_hub("/inu/addison/", [("犬", "/inu/"), ("アジソン病", "/inu/addison/")], "brand",
+        "犬のアジソン病｜症状・検査・治療の流れ・急に悪くなったときと、おうちの記録",
+        "犬のアジソン病（副腎皮質機能低下症）について、すぐ病院へ行くサイン、はっきりしない症状、検査、生涯続ける治療、ストレスのあるときの備えを、大学と学会の資料からまとめました。",
+        "犬のアジソン病", "症状・検査・治療の流れと、おうちの記録",
+        "犬のアジソン病について、<b>症状・検査・治療の流れ・急に悪くなったとき</b>を、Cornell大学やAAHA（米国動物病院協会）の指針などからまとめました。<br>後半に、毎日の薬と注射の記録のしかたを載せています。",
+        [("お薬を飲ませた時刻", "吐き出した、飲めなかったも、そのまま残します。"),
+         ("注射の日と、次の予定日", "間隔がのびないように、カレンダーにも書いておきます。"),
+         ("食欲・便・元気", "足りないサインは、ここに出やすいとされています。"),
+         ("水を飲む量", "多すぎるサインの手がかりになります。"),
+         ("ストレスのあった日", "留守番、来客、旅行、トリミングなど。薬をどうしたかも一緒に。")],
+        [KUSURI_I, INSUI_I, OSHIKKO_I, ("犬の腎臓病（慢性腎臓病）", "/inu/jinzo/", "血液検査の結果が似ることがある病気", None)],
+        None,
+        [("アジソン病は治りますか？", "治すことはできませんが、足りないホルモンを補う治療を続ければ、多くの犬がよい状態で暮らせるとされています（Cornell大学）。"),
+         ("散歩や運動はしてもいいですか？", "運動をどのくらいしてよいかを示した資料は、見つけられませんでした。その子の状態によるので、獣医さんに確認してください。"),
+         ("塩分を足したほうがいいですか？", "食事や塩分についてのすすめは、今回調べた資料には見つかりませんでした。自己判断で足さず、獣医さんに聞いてください。"),
+         life, free_s],
+        about=inu_addison_about(),
+        sources=[SRC_CORNELL_ADD, SRC_AAHA_ENDO, SRC_LATHAN, SRC_IL_ADD, SRC_ADDCRISIS, SRC_MERCK_ADR,
+                 ("Washington State University「What is Addison's disease?」", "https://hospital.vetmed.wsu.edu/2021/06/28/what-is-addisons-disease/", "腎臓病と似ること")])
 
     # 子どもの食物アレルギー
     disease_hub("/kodomo/allergy/", [("子ども", "/kodomo/"), ("食物アレルギー", "/kodomo/allergy/")], "allergy",
@@ -3568,7 +4070,7 @@ def build_seki():
         karte([("心不全で、肺に水がたまる", "Tufts大学は、心臓病の咳は、肺やそのまわりに水がたまって起こることが多いとしています。利尿薬を使っている子の咳がひどくなるのは、心不全が悪くなっているサインのことがあります。"),
                ("大きくなった心臓が、気管支を押す", "ACVIMの指針は、肺に水がなくても、大きくなった心臓がそばの気管支を押して咳が出ることがある、としています。"),
                ("気管や気管支の病気", "僧帽弁の病気になりやすい犬は、気管や気管支の病気も一緒に持っていることが多く、咳があるからといって心不全とは限りません（ACVIM）。Merck Veterinary Manualは、咳と心雑音のある犬の多くは心不全ではなく、慢性気管支炎によることが多いとしています。"),
-               ("気管虚脱", "小型犬に多く、ガーガーという乾いた咳が特徴です。興奮・運動・暑さと湿気・首への圧迫で悪くなります（Cornell大学）。")]),
+               ("気管虚脱", "小型犬に多く、ガーガーという乾いた咳が特徴です。興奮・運動・暑さと湿気・首への圧迫で悪くなります（Cornell大学）。くわしくは<a href=\"/inu/kikankyodatsu/\">犬の気管虚脱</a>へ。")]),
         '<p class="aside">どれが原因かは、X線などの検査で獣医さんが見分けます。<b>おうちでできるのは、咳の様子をそのまま残すこと</b>です。</p>',
         sec("残しておくとよいこと", "Tufts大学が、獣医師に伝える材料として挙げているものです。"),
         karte([("動画", "咳をしているところを撮っておきます。音と姿勢が、そのまま伝わります。"),
